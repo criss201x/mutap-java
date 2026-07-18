@@ -1,0 +1,37 @@
+MuTAP-on-ChatTester — reimplementation of MuTAP's oracle-generation and
+surviving-mutant feedback loop over ChatTester's Java validation harness, for a
+research study on test oracles.
+
+This repository contains ONLY original code and documents authored for this
+study. It does not redistribute any third-party source code. Third-party
+components are referenced (not vendored) and are reconstructed at build time from
+their canonical upstreams as recorded in THIRD_PARTY.md.
+
+────────────────────────────────────────────────────────────────────────────────
+Third-party works this study builds upon or uses as experimental subjects
+────────────────────────────────────────────────────────────────────────────────
+
+MuTAP
+  Dakhel et al., "Effective Test Generation Using Pre-trained Large Language
+  Models and Mutation Testing", Information and Software Technology, 2024
+  (arXiv:2308.16557). Source: github.com/ExpertiseModel/MuTAP
+  No license file published by the authors — referenced as academic prior work;
+  its source is NOT redistributed here.
+
+ChatTester
+  Yuan et al., "No More Manual Tests? Evaluating and Improving ChatGPT for Unit
+  Test Generation", FSE 2024 (arXiv:2305.04207). Source:
+  github.com/FudanSELab/ChatTester
+  No license file published by the authors — referenced as academic prior work;
+  its source is NOT redistributed here.
+
+Experimental subjects (Java projects used as compilation/execution targets):
+  - Zappos zappos-json — Apache License 2.0 — github.com/Zappos/zappos-json
+  - jInstagram        — MIT License        — github.com/sachin-handiekar/jInstagram
+  - tabula-java        — MIT License        — github.com/tabulapdf/tabula-java
+
+Tooling dependency:
+  - JavaParser (javaparser-core 3.24.7) — dual Apache-2.0 / LGPL-3.0 — resolved
+    via Maven, not vendored into this repository.
+
+All trademarks and copyrights are the property of their respective owners.

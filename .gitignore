@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Estrategia: repo con SOLO nuestro código. Terceros y material con copyright NO
+# se versionan; se reconstruyen vía THIRD_PARTY.md (URL + SHA). Ver FASE_0_ENTORNO.md §4.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Árboles de terceros sin licencia (MuTAP, ChatTester = all rights reserved).
+# Son además repos git embebidos (tienen su propio .git); se ignoran por completo.
+# Nuestros informes de análisis se movieron a docs/ para poder rastrearlos sin
+# entrar en conflicto con esos repos embebidos. Provenance: ver THIRD_PARTY.md.
+MuTAP/
+ChatTester/
+
+# Papers con copyright (arXiv / editor) — nunca al repo.
+*.pdf
+
+# Workspace efímero del contenedor (sandbox de sujetos).
+work/
+
+# Resultados de corridas: se ignoran salvo evidencia commiteada a propósito.
+out/*
+!out/.gitkeep
+
+# Caches / artefactos de build.
+.m2/
+**/__pycache__/
+*.pyc
+**/target/
+*.class
+.idea/
+.vscode/

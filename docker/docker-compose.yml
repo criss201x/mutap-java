@@ -1,0 +1,48 @@
+# Single-service core (a reproducible toolchain runner). Compose is used as the
+# envelope that carries env, volumes, locale and network, and leaves room for a
+# future local-LLM service on a shared network. See FASE_0_ENTORNO.md §3.1.
+#
+# Run from the repo root or with -f docker/docker-compose.yml. Build context is the
+# repo root so the image can COPY our code; third-party trees are bind-mounted RO.
+
+name: mutap-on-chattester
+
+services:
+  runner:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: mutap-on-chattester:jdk8
+    environment:
+      LANG: en_US.UTF-8
+      LC_ALL: en_US.UTF-8
+      JAVA_TOOL_OPTIONS: "-Duser.language=en -Duser.country=US"
+      # LLM injection point — deferred. Defaults to the deterministic fixture double.
+      LLM_PROVIDER: "${LLM_PROVIDER:-fixture}"
+      LLM_MODEL: "${LLM_MODEL:-}"
+      LLM_BASE_URL: "${LLM_BASE_URL:-}"
+      LLM_API_KEY: "${LLM_API_KEY:-}"
+      LLM_TEMPERATURE: "${LLM_TEMPERATURE:-0}"
+    volumes:
+      - m2-cache:/root/.m2                                   # warmed once, persists
+      - ../out:/opt/mutap/out                                # results survive teardown
+      - ../ChatTester:/opt/thirdparty/ChatTester:ro          # subjects + harness (RO)
+      - ../MuTAP:/opt/thirdparty/MuTAP:ro                     # reference (RO)
+      # Dev convenience: live-edit our code without rebuilding (uncomment).
+      # - ../mutap_java:/opt/mutap/mutap_java
+    working_dir: /opt/mutap
+    networks: [mutap-net]
+
+  # Future local LLM service (kept commented until model choice is made).
+  # llm:
+  #   image: ollama/ollama
+  #   networks: [mutap-net]
+  #   volumes: [ollama:/root/.ollama]
+  #   # then set on runner:  LLM_PROVIDER=local  LLM_BASE_URL=http://llm:11434
+
+networks:
+  mutap-net:
+
+volumes:
+  m2-cache:
+  # ollama:

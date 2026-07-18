@@ -1,0 +1,14 @@
+# Python deps for the orchestrator and the reused ChatTester harness.
+# Pinned for the image's Python 3.10 (Ubuntu 22.04 base). The Phase-0 FixtureLLM
+# gate itself needs none of these (stdlib only); these support the harness reused
+# from Phase 1 onward.
+pandas==2.2.3
+tqdm==4.66.5
+beautifulsoup4==4.12.3
+lxml==5.3.0
+
+# LLM SDK deferred (model choice postponed by design). Add the chosen provider's
+# SDK here when leaving the fixture double, e.g.:
+#   anthropic==<pinned>
+#   openai==<pinned>
+# tiktoken is intentionally omitted until a real tokenizer is needed.
