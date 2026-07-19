@@ -1,0 +1,15 @@
+# Keep the build context small and third-party code OUT of the image.
+# The Dockerfile only COPYs requirements.txt, mutap_java/ and docker/ scripts;
+# everything else is either bind-mounted at runtime or irrelevant to the build.
+MuTAP/
+ChatTester/
+out/
+work/
+.git/
+docs/
+*.md
+*.pdf
+**/__pycache__/
+*.pyc
+.idea/
+.vscode/

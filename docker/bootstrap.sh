@@ -20,15 +20,23 @@ mkdir -p "$(dirname "$WORK")"
 cp -r "$SRC" "$WORK"
 cd "$WORK"
 
+# We use a plain JUnit shell and never EvoSuite; its runtime isn't on Central, so
+# strip it from the sandbox pom or dependency resolution fails (see FASE_0 §6 I3).
+python3 /opt/mutap/docker/strip_evosuite.py "$WORK/pom.xml"
+
 # Ephemeral git sandbox (reset point), independent of our repo.
 git init -q
 git add -A
 git -c user.email=sandbox@mutap -c user.name=sandbox commit -q -m "sandbox baseline" || true
 
+# Plugins bound to release/verify phases are irrelevant to `mvn test`; skip them so
+# the baseline isn't blocked by unrelated tooling.
+SKIPS="-Dcheckstyle.skip=true -Denforcer.skip=true -Dgpg.skip=true -Dmaven.javadoc.skip=true"
+
 echo "-- resolving dependencies (needs network on first run; then cached in m2-cache)"
-mvn -q -Dcheckstyle.skip=true dependency:go-offline test-compile
+mvn -q $SKIPS dependency:go-offline test-compile
 
 echo "-- offline test (baseline lifecycle on JDK 8)"
-mvn -o -q -Dcheckstyle.skip=true test
+mvn -o -q $SKIPS test
 
 echo "BASELINE OK: ${SUBJECT} compiles and the test lifecycle runs green on JDK 8."

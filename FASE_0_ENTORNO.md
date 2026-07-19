@@ -208,7 +208,7 @@ class LLM(Protocol):
 |---|---|---|
 | I1 | JDK 8 no ejecuta `java Fichero.java`; ChatTester invoca tools con `java -cp Clase` | Compilar `Java_Analyzer` + nuestras tools a `.class` en el build (`mvn compile`); invocar por classpath |
 | I2 | `mvn test-compile` podría chocar con los tests EvoSuite | **No aplica**: `src/test` prístino vacío; nuestro test plano es la única fuente. Confirmado |
-| I3 | `evosuite-standalone-runtime` (scope test) debe resolver aunque no se use | Warm-up lo verifica; si no está en Central, cachear el jar en `m2-cache` y documentarlo |
+| I3 | `evosuite-standalone-runtime` (scope test) **no está en Maven Central** → bloquea toda la resolución de dependencias | **Confirmado y resuelto en la ejecución.** Como usamos shell JUnit plano y `src/test` está vacío, no necesitamos EvoSuite: `docker/strip_evosuite.py` (namespace-aware, lxml) elimina la dependencia/plugin EvoSuite de la copia **sandbox** del pom antes de compilar. junit4 sí resuelve de Central. El pom del host queda intacto |
 | I4 | RepoData con rutas absolutas `/Users/zhi/...` | Re-basar a rutas locales al cargar el JSON (solo se usan como nombre de archivo + clave relativa) |
 | I5 | `Compile_Test_INFO` filtra por el literal `"Prompt2Testing"` en rutas | Parametrizar el literal (o garantizar que las rutas de trabajo lo contengan); se decide al integrar en F1 |
 | I6 | `subprocess.run` de Maven sin `timeout` | Añadir `timeout≈120s` (Maven es lento; MuTAP usaba 10s para Python) en la extracción del ejecutor |
@@ -219,13 +219,15 @@ class LLM(Protocol):
 
 ## 7. Checklist de compuertas de F0
 
-- [ ] Imagen construye (Temurin 8 + Maven pineado + Python + locale en_US) y pinea base por digest
-- [ ] `Java_Analyzer` y las tools nuevas compilan a `.class` en la imagen e invocan por `java -cp`
-- [ ] `m2-cache` calentado; `evosuite-standalone-runtime` y deps resuelven
-- [ ] `mvn -o test` **verde** en Zappos prístino dentro del contenedor **(compuerta principal)**
-- [ ] `FixtureLLM.complete()` devuelve un método Java que `AssertionSplitter` parsea sin error **(segunda compuerta)**
-- [ ] Repo nuestro inicializado con `.gitignore` estricto; `THIRD_PARTY.md` + `NOTICE` presentes; `git status` no muestra terceros ni PDFs
-- [ ] Sandbox: `git init` + commit/restore/clean funciona en un `/work/Repos/<subject>` efímero sin tocar el host
+- [x] Imagen construye (Temurin 8 + Maven 3.9.9 + Python + locale en_US). *Pendiente menor:* pinear base por digest antes de publicar (TODO en el Dockerfile)
+- [~] Compilación de tools Java a `.class` e invocación por `java -cp` — **diferido a F2/F4**: F0 no necesita ninguna tool Java (las tools nuevas se escriben en esas fases); la toolchain quedó probada compilando el sujeto
+- [x] `m2-cache` calentado; dependencias resuelven tras neutralizar EvoSuite (no está en Central) vía `strip_evosuite.py`
+- [x] `mvn -o test` **verde** en Zappos dentro del contenedor **(compuerta principal)** → `BASELINE OK`
+- [x] `FixtureLLM.complete()` devuelve un método Java estructuralmente válido (compuerta 2, `GATE-LLM OK`). *Nota:* el parseo con `AssertionSplitter` se validará en F2 cuando exista; F0 usa chequeo estructural
+- [x] Repo nuestro inicializado (`main`, commit `51f0612`) con `.gitignore`/`.dockerignore` estrictos; `THIRD_PARTY.md` + `NOTICE` presentes; `git status` no muestra terceros ni PDFs
+- [x] Sandbox efímero en `/work` sin tocar el host (verificado: pom del host intacto, `work/` inexistente en host)
+
+**Resultado F0: compuertas principales superadas.** El entorno reproducible funciona end-to-end (build → baseline verde → doble LLM determinista). Quedan como pulido no bloqueante: pinear la imagen por digest y (en F2) el pin de checksum de Maven.
 
 ---
 

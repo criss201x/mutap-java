@@ -44,8 +44,8 @@ RUN pip3 install --no-cache-dir -r /opt/mutap/requirements.txt
 
 # Our own code (licensed by us — fine to bake). Third-party is NOT copied here.
 COPY mutap_java/ /opt/mutap/mutap_java/
-COPY docker/entrypoint.sh docker/bootstrap.sh /opt/mutap/docker/
-RUN chmod +x /opt/mutap/docker/*.sh
+COPY docker/entrypoint.sh docker/bootstrap.sh docker/strip_evosuite.py /opt/mutap/docker/
+RUN chmod +x /opt/mutap/docker/*.sh /opt/mutap/docker/*.py
 
 WORKDIR /opt/mutap
 ENTRYPOINT ["/opt/mutap/docker/entrypoint.sh"]
