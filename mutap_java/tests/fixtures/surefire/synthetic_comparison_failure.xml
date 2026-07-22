@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.0.2" name="com.example.StringMutapTest" time="0.01" tests="1" errors="0" skipped="0" failures="1">
+  <properties/>
+  <testcase name="probe_string_diff" classname="com.example.StringMutapTest" time="0.001">
+    <failure message="expected:&lt;[abc]&gt; but was:&lt;[abd]&gt;" type="org.junit.ComparisonFailure">org.junit.ComparisonFailure: expected:&lt;[abc]&gt; but was:&lt;[abd]&gt;
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.example.StringMutapTest.probe_string_diff(StringMutapTest.java:9)
+</failure>
+  </testcase>
+</testsuite>

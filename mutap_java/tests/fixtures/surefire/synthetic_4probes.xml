@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.0.2" name="com.zappos.json.util.StringsMutapTest" time="0.02" tests="4" errors="1" skipped="0" failures="2">
+  <properties/>
+  <testcase name="probe_pass" classname="com.zappos.json.util.StringsMutapTest" time="0.001"/>
+  <testcase name="probe_assert_boolean" classname="com.zappos.json.util.StringsMutapTest" time="0.001">
+    <failure message="null" type="java.lang.AssertionError">java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.zappos.json.util.StringsMutapTest.probe_assert_boolean(StringsMutapTest.java:11)
+</failure>
+  </testcase>
+  <testcase name="probe_assert_values" classname="com.zappos.json.util.StringsMutapTest" time="0.001">
+    <failure message="expected:&lt;false&gt; but was:&lt;true&gt;" type="java.lang.AssertionError">java.lang.AssertionError: expected:&lt;false&gt; but was:&lt;true&gt;
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.zappos.json.util.StringsMutapTest.probe_assert_values(StringsMutapTest.java:15)
+</failure>
+  </testcase>
+  <testcase name="probe_error" classname="com.zappos.json.util.StringsMutapTest" time="0.001">
+    <error message="Cannot invoke &quot;String.length()&quot; because &quot;s&quot; is null" type="java.lang.NullPointerException">java.lang.NullPointerException: Cannot invoke "String.length()" because "s" is null
+	at com.zappos.json.util.StringsMutapTest.probe_error(StringsMutapTest.java:20)
+</error>
+  </testcase>
+</testsuite>
