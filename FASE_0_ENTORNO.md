@@ -1,8 +1,8 @@
 # Fase 0 — Entorno reproducible: plan y decisiones
 
-Companion de [PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md](PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md) §12 (fila F0). Este documento **planifica** F0 y **resuelve las inquietudes de implementación** antes de escribir un solo Dockerfile o pipeline. No ejecuta nada todavía: al final se listan los archivos concretos a materializar como paso de ejecución.
+Companion de [PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md](PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md) §12 (fila F0). Las secciones 1-7 **planifican** F0 (decisiones y su porqué); la sección 8 narra **la ejecución real** (2026-07-18), incluyendo un obstáculo no previsto en el plan original y su resolución.
 
-**Compuerta de salida de F0** (del plan): `mvn test` verde en un sujeto prístino dentro del contenedor, y una llamada del LLM (o su doble de fixtures) devuelve un método Java parseable.
+**Compuerta de salida de F0** (del plan): `mvn test` verde en un sujeto prístino dentro del contenedor, y una llamada del LLM (o su doble de fixtures) devuelve un método Java parseable. **Estado: ambas compuertas superadas** — ver §7 (checklist) y §8.6 (evidencia de ejecución).
 
 ---
 
@@ -224,14 +224,116 @@ class LLM(Protocol):
 - [x] `m2-cache` calentado; dependencias resuelven tras neutralizar EvoSuite (no está en Central) vía `strip_evosuite.py`
 - [x] `mvn -o test` **verde** en Zappos dentro del contenedor **(compuerta principal)** → `BASELINE OK`
 - [x] `FixtureLLM.complete()` devuelve un método Java estructuralmente válido (compuerta 2, `GATE-LLM OK`). *Nota:* el parseo con `AssertionSplitter` se validará en F2 cuando exista; F0 usa chequeo estructural
-- [x] Repo nuestro inicializado (`main`, commit `51f0612`) con `.gitignore`/`.dockerignore` estrictos; `THIRD_PARTY.md` + `NOTICE` presentes; `git status` no muestra terceros ni PDFs
+- [x] Repo nuestro inicializado (`main`, commits `fb8f6d1` → `3d0e8f5`) con `.gitignore`/`.dockerignore` estrictos; `THIRD_PARTY.md` + `NOTICE` presentes; `git status` no muestra terceros ni PDFs
 - [x] Sandbox efímero en `/work` sin tocar el host (verificado: pom del host intacto, `work/` inexistente en host)
 
 **Resultado F0: compuertas principales superadas.** El entorno reproducible funciona end-to-end (build → baseline verde → doble LLM determinista). Quedan como pulido no bloqueante: pinear la imagen por digest y (en F2) el pin de checksum de Maven.
 
 ---
 
-## 8. Próximo paso (ejecución de F0)
+## 8. Detalles de implementación — qué se ejecutó realmente
+
+Las secciones 1-7 son el plan y sus decisiones; esta sección narra **la ejecución** (2026-07-18): la estructura resultante en disco, por qué el manejo del repositorio quedó como quedó, y el obstáculo real que no estaba previsto en el plan.
+
+### 8.1 Árbol final y qué es "nuestro repo" vs. qué no
+
+```
+experimento_oraculos_de_prueba/          ← raíz = NUESTRO repo git (main, 2 commits)
+│
+├── .git/                                 git propio, autor único: criss201x
+├── .gitignore / .dockerignore            terceros y binarios fuera
+├── README.md · NOTICE · THIRD_PARTY.md   identidad, atribución, procedencia
+├── PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md plan general
+├── FASE_0_ENTORNO.md                     este documento
+│
+├── docs/                                 ← NUESTROS informes (movidos aquí, ver §8.2)
+│   ├── INFORME_ANALISIS_MuTAP.md
+│   └── INFORME_ARQUITECTURA_CHATTESTER.md
+│
+├── docker/                               ← toolchain reproducible
+│   ├── Dockerfile          Temurin JDK8 + Maven 3.9.9 + Python + locale en_US
+│   ├── docker-compose.yml  envoltorio: volúmenes, red, env, servicio LLM futuro
+│   ├── entrypoint.sh       despachador de comandos del contenedor
+│   ├── bootstrap.sh        Compuerta 1: warm-up + baseline Maven
+│   └── strip_evosuite.py   parche puntual (ver §8.3)
+│
+├── mutap_java/                           ← NUESTRO código Python (arranca aquí)
+│   ├── llm.py               fachada LLM + FixtureLLM
+│   ├── fixtures/*.java      dobles deterministas de "salida del LLM"
+│   └── tests/test_fixture_llm.py   Compuerta 2
+│
+├── out/                                  resultados de corridas (vacío, .gitkeep)
+│
+├── MuTAP/          ← IGNORADO por git (repo git ajeno embebido, sin licencia)
+└── ChatTester/     ← IGNORADO por git (repo git ajeno embebido, sin licencia)
+```
+
+La línea divisoria más importante del proyecto es esa última: todo lo de arriba es nuestro repo; `MuTAP/`/`ChatTester/` son mundos aparte que git ni siquiera puede mirar dentro.
+
+### 8.2 Por qué la separación resultó tan tajante (manejo real del repositorio)
+
+Al correr `git init` en la raíz apareció un hecho que el análisis de código previo no había detectado: **`MuTAP/` y `ChatTester/` son ellos mismos repositorios git** (cada uno con su propio `.git`, clonados por sus autores). Git no puede versionar archivos que viven dentro de un repo git ajeno — lo trata como *repo embebido* y se niega a rastrear su contenido salvo que se lo convierta en submódulo, que es justo lo que no queríamos: **ni MuTAP ni ChatTester publican licencia** (sin `LICENSE`, sin mención en el README), lo que por defecto significa *"todos los derechos reservados"* — su código no se puede redistribuir en ningún repo nuestro.
+
+Esto forzó a mover los dos informes de análisis, que vivían *dentro* de esos árboles, a `docs/`: si se quedaban donde estaban, quedaban atrapados en el repo ajeno y nuestro git jamás los vería, por más que estuvieran "des-ignorados" en el `.gitignore`. Al moverlos, sus enlaces relativos al código (`](ExperimentCode/...)`) se re-basaron a `](../ChatTester/ExperimentCode/...)` para que sigan resolviendo.
+
+Ventaja colateral del hallazgo: los `.git` embebidos permitieron leer la procedencia exacta sin adivinar — `git -C MuTAP remote get-url origin` / `rev-parse HEAD` dieron directamente los SHA que hoy están fijados en `THIRD_PARTY.md` (MuTAP `57c38c0`, ChatTester `af8ea1c`), en vez de tener que buscarlos a mano.
+
+**Sobre la autoría de los commits:** el primer intento incluía un trailer `Co-Authored-By: Claude...`, que fue rechazado explícitamente por tratarse de un experimento científico sujeto a revisión por pares — la integridad del registro de autoría en el historial de git importa ahí. Se corrigió con `git commit --amend` en el commit raíz y se omitió en el siguiente; verificado: autor único (`criss201x`), cero menciones a Claude/Anthropic/coautoría en los mensajes, cero remotos configurados. Regla fijada para el resto del proyecto: **nunca coautoría de la IA en los commits, nunca `git push` sin pedirlo explícitamente.**
+
+### 8.3 El obstáculo real no previsto: `evosuite-standalone-runtime` no existe en Maven Central
+
+El plan (§2, fila I3) ya sospechaba que un artefacto EvoSuite podía faltar en Central; en la ejecución se confirmó al pie de la letra. La primera corrida de la Compuerta 1 falló con:
+
+```
+Could not find artifact org.evosuite:evosuite-standalone-runtime:jar:1.2.0 in central
+```
+
+El pom de Zappos declara esa dependencia (scope `test`) porque el proyecto trae tests generados por EvoSuite — pero nuestro diseño **no usa esos tests en absoluto**: inyectamos un test JUnit plano propio, y ya se había verificado que `src/test/java` está vacío en los sujetos prístinos (los tests EvoSuite viven en carpetas hermanas `_evosuite-tests`, fuera del proyecto). El artefacto simplemente no está publicado en Central y bloqueaba *toda* la resolución de dependencias, aunque nunca lo fuéramos a necesitar.
+
+Solución quirúrgica: `docker/strip_evosuite.py`, un script con `lxml` consciente del namespace XML de Maven, que recibe la ruta de un `pom.xml` y elimina cualquier `<dependency>`/`<plugin>` cuyo `artifactId` contenga "evosuite". `bootstrap.sh` lo invoca **solo sobre la copia efímera en `/work`**, nunca sobre el pom original — verificado después de la corrida que el pom del host seguía intacto (`grep -c evosuite` daba 2, sin cambios) y que no quedaba ningún `work/` residual fuera del contenedor.
+
+### 8.4 Flujo de ejecución de la Compuerta 1 (para visualizar el proceso)
+
+```
+docker compose run --rm runner bootstrap Zappos_zappos-json
+        │
+        ▼
+entrypoint.sh recibe "bootstrap" → delega a bootstrap.sh
+        │
+        ▼
+bootstrap.sh:
+  1. cp ChatTester/Repos/Zappos_zappos-json  →  /work/Repos/Zappos_zappos-json
+  2. strip_evosuite.py sobre el pom de /work   (host intacto)
+  3. git init + commit  en /work/...            (sandbox transaccional, aislado
+                                                   de nuestro repo y del de ChatTester)
+  4. mvn dependency:go-offline test-compile     (puebla m2-cache, primera vez con red)
+  5. mvn -o test                                (offline; BASELINE OK si BUILD SUCCESS)
+```
+
+Este es el mismo patrón (copia efímera + sandbox git transaccional) que el arnés real de ChatTester (`adhoc_excute`, con `commit`/`restore`/`clean`) usará en fases posteriores cuando se inyecten tests generados de verdad y se hagan swaps de mutantes.
+
+### 8.5 Qué reutiliza y qué reimplementa el único código funcional de F0 (`llm.py`)
+
+La única pieza de lógica (no de infraestructura pura) que ya existe en F0 es la fachada LLM, y vale la pena precisar su relación con el código original:
+
+- **Qué reutiliza conceptualmente:** el patrón de ChatTester de tener *un único punto de contacto* con el modelo — su clase `Unit`, ya identificada en el informe de arquitectura como el sitio correcto para intercambiar proveedores.
+- **Qué reimplementa distinto:** en ChatTester el proveedor está hardcodeado (`if "gpt-3.5" in model_path` esparcido en varios métodos, API vieja `openai.ChatCompletion` muerta desde 2023). La fachada nueva resuelve el proveedor **por variable de entorno** (`LLM_PROVIDER=fixture|openai|anthropic|local`) sin ningún ID de modelo en la lógica — cambiar de modelo el día que quede obsoleto es cambiar una variable, no tocar código.
+- **La pieza sin equivalente en ninguno de los dos originales:** `FixtureLLM`, un doble determinista que lee métodos de test Java ya escritos desde `mutap_java/fixtures/*.java` en vez de llamar a un modelo real. Es lo que permite construir y **verificar todo el arnés sin gastar tokens ni depender de que un modelo concreto siga disponible** — la elección de LLM queda genuinamente diferida sin bloquear el trabajo de ingeniería.
+
+Nada del comportamiento algorítmico de MuTAP (behavior repair, generación de mutantes, bucle de augmentación) se tocó en F0 — eso empieza en F1/F2.
+
+### 8.6 Resultado verificado de las dos compuertas
+
+| Compuerta | Qué ejecuta | Qué demuestra | Resultado |
+|---|---|---|---|
+| **1 — `bootstrap.sh`** | copia Zappos a `/work`, quita EvoSuite del pom sandbox, sandbox git transaccional, `mvn dependency:go-offline` + `mvn test` | un proyecto Java real de 2015 compila y corre su ciclo de test en JDK 8 **dentro del contenedor**, con caché de Maven funcionando | `BASELINE OK` |
+| **2 — `gate-llm`** (`test_fixture_llm.py`) | pide a `FixtureLLM` un test para `isNumber`; valida `@Test` + método `void` + aserción + llaves balanceadas + determinismo entre llamadas + ruteo correcto por palabra clave | la fachada LLM funciona end-to-end **sin ningún modelo real** | `GATE-LLM OK` |
+
+Ambas corrieron dentro del contenedor (no solo en el host) — es la prueba real de reproducibilidad: es indiferente qué tenga instalada la máquina anfitriona, el contenedor trae su propio JDK 8 y Maven. Imagen resultante: `mutap-on-chattester:jdk8`, 777 MB.
+
+---
+
+## 9. Próximo paso (ejecución de F0)
 
 Con el plan aprobado, la ejecución produce en orden: (1) mover informes a `docs/` + `git init` + `.gitignore`/`NOTICE`/`THIRD_PARTY.md`; (2) `docker/Dockerfile` + `requirements.txt`; (3) `bootstrap.sh` de warm-up + baseline; (4) `docker-compose.yml` + `entrypoint.sh`; (5) `mutap_java/llm.py` con `FixtureLLM`; (6) correr las dos compuertas. Nada de esto invoca un LLM real ni escribe en los árboles de terceros.
 
