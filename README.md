@@ -14,6 +14,8 @@ replication (LLM drift makes exact numbers unreachable by design).
 
 - [PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md](PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md) — overall migration plan (what is reused / reimplemented / discarded).
 - [FASE_0_ENTORNO.md](FASE_0_ENTORNO.md) — Phase 0: reproducible environment plan and locked decisions.
+- [FASE_1_ARNES.md](FASE_1_ARNES.md) — Phase 1: minimal inject-compile-execute-classify harness, no LLM.
+- [FASE_2_MUTANTES.md](FASE_2_MUTANTES.md) — Phase 2: mutant generation (JavaParser) + Mutation Score.
 - [THIRD_PARTY.md](THIRD_PARTY.md) / [NOTICE](NOTICE) — provenance and attribution of referenced third-party work.
 - Source-analysis reports (Spanish): [docs/INFORME_ANALISIS_MuTAP.md](docs/INFORME_ANALISIS_MuTAP.md), [docs/INFORME_ARQUITECTURA_CHATTESTER.md](docs/INFORME_ARQUITECTURA_CHATTESTER.md) (moved out of the third-party trees, which are embedded git repos and `.gitignore`d).
 
@@ -45,3 +47,36 @@ docker compose -f docker/docker-compose.yml run --rm runner gate-llm
 The LLM is deferred: by default `LLM_PROVIDER=fixture` (a canned, deterministic
 double) so the whole harness can be built and verified with no real model and no
 cost. Real providers are selected later purely via environment variables.
+
+## Phase 1 — harness gate (real subject, no LLM)
+
+```bash
+# Host-only unit tests: model / surefire parser / shell / maven timeout / mutation
+# aggregation. No Maven, no mounted subjects, no network -- pure Python + stdlib.
+docker compose -f docker/docker-compose.yml run --rm runner unit
+
+# End-to-end: injects synthetic probes into Strings.isNumber (Zappos), compiles
+# and runs them with real Maven, and checks the Surefire verdicts (pass /
+# assertion failure with expected-actual / runtime error) and the compile-failure
+# path. Prints GATE-F1 PASS (10/10) on success.
+docker compose -f docker/docker-compose.yml run --rm runner gate-f1
+```
+
+## Phase 2 — mutant generation + Mutation Score
+
+```bash
+# Generates ~35 one-operator mutants of Strings.isNumber with our JavaParser tool,
+# filters out the ones that don't compile, measures the Mutation Score with the
+# FixtureLLM's seed test, and checks three hand-picked mutants against a verdict
+# reasoned from the source. Prints GATE-F2 PASS (8/8) on success.
+docker compose -f docker/docker-compose.yml run --rm runner gate-f2
+```
+
+## Inspecting results
+
+Every gate writes its artifacts under `out/<gate>/<UTC-timestamp>/` (bind-mounted
+to the host, gitignored except for evidence explicitly frozen as test fixtures):
+compile/test logs, generated `.java` sources, the raw Surefire XML, the mutants
+and `signal_set.json` (F2), and a `gate-result.json` with the pass/fail of every
+individual check. `docker compose -f docker/docker-compose.yml run --rm runner help`
+lists every available command.
