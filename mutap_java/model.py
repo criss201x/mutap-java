@@ -22,6 +22,20 @@ class Verdict(str, Enum):
     SKIPPED = "SKIPPED"  # <skipped> -- not expected in this study; reported as anomaly
 
 
+class MutantVerdict(str, Enum):
+    """A whole mutant's fate against the current suite (F2). One HarnessResult --
+    several @Test methods -- aggregates to exactly one of these, per the
+    precedence rule in FASE_2_MUTANTES.md D2.3 (KILLED > PROBLEMATIC > SURVIVED).
+    STILLBORN is decided earlier, at generation time (F2 §4): a mutant that never
+    compiled never reaches the measurement loop at all.
+    """
+
+    KILLED = "KILLED"  # some @Test failed by assertion -- the suite caught it
+    SURVIVED = "SURVIVED"  # every @Test passed -- the suite missed it
+    PROBLEMATIC = "PROBLEMATIC"  # infra_error, or only RUNTIME_ERROR (no clean assertion signal)
+    STILLBORN = "STILLBORN"  # discarded before measurement: didn't compile
+
+
 @dataclass
 class TestCaseResult:
     method: str

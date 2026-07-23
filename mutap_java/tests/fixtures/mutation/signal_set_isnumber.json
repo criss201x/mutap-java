@@ -1,0 +1,322 @@
+{
+  "subject": "Zappos_zappos-json",
+  "focal_class": "com.zappos.json.util.Strings",
+  "focal_method": "isNumber(String s)",
+  "generated_at": "2026-07-23T03:23:50.237472+00:00",
+  "mutator_version": "v1",
+  "mutants_dir": "/opt/mutap/out/f2-gate/20260723T032248Z/mutants",
+  "total_generated": 35,
+  "total_stillborn": 4,
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "LCR",
+      "line": 112,
+      "original": "s == null || s.length() == 0",
+      "mutated": "s == null && s.length() == 0",
+      "file": "mutant_m001.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null && s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m002",
+      "operator": "ROR",
+      "line": 112,
+      "original": "s == null",
+      "mutated": "s != null",
+      "file": "mutant_m002.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s != null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m007",
+      "operator": "ROR",
+      "line": 112,
+      "original": "s.length() == 0",
+      "mutated": "s.length() != 0",
+      "file": "mutant_m007.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() != 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m008",
+      "operator": "ROR",
+      "line": 112,
+      "original": "s.length() == 0",
+      "mutated": "s.length() < 0",
+      "file": "mutant_m008.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() < 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m009",
+      "operator": "ROR",
+      "line": 112,
+      "original": "s.length() == 0",
+      "mutated": "s.length() <= 0",
+      "file": "mutant_m009.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() <= 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m010",
+      "operator": "ROR",
+      "line": 112,
+      "original": "s.length() == 0",
+      "mutated": "s.length() > 0",
+      "file": "mutant_m010.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() > 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m011",
+      "operator": "ROR",
+      "line": 112,
+      "original": "s.length() == 0",
+      "mutated": "s.length() >= 0",
+      "file": "mutant_m011.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() >= 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m012",
+      "operator": "LCR",
+      "line": 113,
+      "original": "!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-'",
+      "mutated": "!Character.isDigit(s.charAt(0)) || s.charAt(0) != '-'",
+      "file": "mutant_m012.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) || s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m013",
+      "operator": "ROR",
+      "line": 113,
+      "original": "s.charAt(0) != '-'",
+      "mutated": "s.charAt(0) == '-'",
+      "file": "mutant_m013.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) == '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m014",
+      "operator": "ROR",
+      "line": 113,
+      "original": "s.charAt(0) != '-'",
+      "mutated": "s.charAt(0) < '-'",
+      "file": "mutant_m014.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) < '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m015",
+      "operator": "ROR",
+      "line": 113,
+      "original": "s.charAt(0) != '-'",
+      "mutated": "s.charAt(0) <= '-'",
+      "file": "mutant_m015.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) <= '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m016",
+      "operator": "ROR",
+      "line": 113,
+      "original": "s.charAt(0) != '-'",
+      "mutated": "s.charAt(0) > '-'",
+      "file": "mutant_m016.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) > '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m017",
+      "operator": "ROR",
+      "line": 113,
+      "original": "s.charAt(0) != '-'",
+      "mutated": "s.charAt(0) >= '-'",
+      "file": "mutant_m017.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) >= '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m018",
+      "operator": "ROR",
+      "line": 116,
+      "original": "i < s.length()",
+      "mutated": "i == s.length()",
+      "file": "mutant_m018.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i == s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m019",
+      "operator": "ROR",
+      "line": 116,
+      "original": "i < s.length()",
+      "mutated": "i != s.length()",
+      "file": "mutant_m019.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i != s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m020",
+      "operator": "ROR",
+      "line": 116,
+      "original": "i < s.length()",
+      "mutated": "i <= s.length()",
+      "file": "mutant_m020.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i <= s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m021",
+      "operator": "ROR",
+      "line": 116,
+      "original": "i < s.length()",
+      "mutated": "i > s.length()",
+      "file": "mutant_m021.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i > s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m022",
+      "operator": "ROR",
+      "line": 116,
+      "original": "i < s.length()",
+      "mutated": "i >= s.length()",
+      "file": "mutant_m022.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i >= s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m023",
+      "operator": "ROR",
+      "line": 119,
+      "original": "c == '.'",
+      "mutated": "c != '.'",
+      "file": "mutant_m023.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c != '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m024",
+      "operator": "ROR",
+      "line": 119,
+      "original": "c == '.'",
+      "mutated": "c < '.'",
+      "file": "mutant_m024.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c < '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m025",
+      "operator": "ROR",
+      "line": 119,
+      "original": "c == '.'",
+      "mutated": "c <= '.'",
+      "file": "mutant_m025.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c <= '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m026",
+      "operator": "ROR",
+      "line": 119,
+      "original": "c == '.'",
+      "mutated": "c > '.'",
+      "file": "mutant_m026.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c > '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m027",
+      "operator": "ROR",
+      "line": 119,
+      "original": "c == '.'",
+      "mutated": "c >= '.'",
+      "file": "mutant_m027.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c >= '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m028",
+      "operator": "ROR",
+      "line": 120,
+      "original": "decimal == 1",
+      "mutated": "decimal != 1",
+      "file": "mutant_m028.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal != 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m029",
+      "operator": "ROR",
+      "line": 120,
+      "original": "decimal == 1",
+      "mutated": "decimal < 1",
+      "file": "mutant_m029.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal < 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m030",
+      "operator": "ROR",
+      "line": 120,
+      "original": "decimal == 1",
+      "mutated": "decimal <= 1",
+      "file": "mutant_m030.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal <= 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m031",
+      "operator": "ROR",
+      "line": 120,
+      "original": "decimal == 1",
+      "mutated": "decimal > 1",
+      "file": "mutant_m031.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal > 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m032",
+      "operator": "ROR",
+      "line": 120,
+      "original": "decimal == 1",
+      "mutated": "decimal >= 1",
+      "file": "mutant_m032.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal >= 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m033",
+      "operator": "COD",
+      "line": 113,
+      "original": "!Character.isDigit(s.charAt(0))",
+      "mutated": "Character.isDigit(s.charAt(0))",
+      "file": "mutant_m033.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m034",
+      "operator": "INC",
+      "line": 116,
+      "original": "i++",
+      "mutated": "i--",
+      "file": "mutant_m034.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i--) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal++;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m035",
+      "operator": "INC",
+      "line": 121,
+      "original": "decimal++",
+      "mutated": "decimal--",
+      "file": "mutant_m035.java",
+      "mutated_method_src": "/**\n * @param s the string object\n * @return boolean indicating whether specified string is number\n */\npublic static boolean isNumber(String s) {\n    if (s == null || s.length() == 0)\n        return false;\n    if (!Character.isDigit(s.charAt(0)) && s.charAt(0) != '-')\n        return false;\n    int decimal = 0;\n    for (int i = 1; i < s.length(); i++) {\n        char c = s.charAt(i);\n        if (Character.isDigit(c))\n            continue;\n        if (c == '.') {\n            if (decimal == 1)\n                return false;\n            decimal--;\n            continue;\n        }\n        return false;\n    }\n    return true;\n}",
+      "compiles": true
+    }
+  ]
+}

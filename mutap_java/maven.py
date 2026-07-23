@@ -75,6 +75,21 @@ def _find_surefire_report(workspace_root: Path, test_class: str) -> Path | None:
     return candidates[0] if candidates else None
 
 
+def compile_only(
+    workspace_root: Path, out_dir: Path, timeout: int = DEFAULT_TIMEOUT
+) -> tuple[bool, Path]:
+    """Just `mvn test-compile` -- no test execution. Used by F2's stillborn filter
+    (FASE_2_MUTANTES.md §4), where all we need to know is whether a candidate
+    mutant compiles; running the full test phase for every discarded candidate
+    would be wasted work.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rc, out, err, timed_out = _run_mvn(["test-compile"], workspace_root, timeout)
+    log = out_dir / "mvn-compile.log"
+    log.write_text(out + "\n" + err, encoding="utf-8")
+    return (not timed_out and rc == 0), log
+
+
 def compile_and_test(
     workspace_root: Path,
     test_class: str,
