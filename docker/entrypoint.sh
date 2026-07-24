@@ -24,6 +24,9 @@ case "$cmd" in
   gate-f3)
     exec python3 -m mutap_java.gate_f3
     ;;
+  gate-f4)
+    exec python3 -m mutap_java.gate_f4
+    ;;
   bash|sh)
     exec bash
     ;;
@@ -32,10 +35,11 @@ case "$cmd" in
 mutap-on-chattester runner
   bootstrap [subject]   warm .m2 + green baseline (default: Zappos_zappos-json)
   gate-llm              deterministic LLM double returns a parseable Java method
-  unit                  host-only unit tests (model/surefire/shell/maven-timeout/mutation-score/behavior-repair)
+  unit                  host-only unit tests (all pure logic, no Maven)
   gate-f1               end-to-end harness gate against Strings.isNumber (Zappos)
   gate-f2               mutant generation + Mutation Score gate (Strings.isNumber)
   gate-f3               behavior repair gate (KEEP/FLIP/REWRITE/DISCARD, Strings.isNumber)
+  gate-f4               augmentation loop gate (Algorithm 1, scripted LLM, Strings.isNumber)
   bash                  interactive shell
   <cmd...>              run an arbitrary command
 EOF

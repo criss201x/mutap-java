@@ -60,6 +60,28 @@ class FixtureLLM:
         return default
 
 
+class ScriptedLLM:
+    """Deterministic multi-turn double for the F4 loop: unlike FixtureLLM (which
+    always returns the same fixture for a given keyword), this returns a
+    DIFFERENT scripted answer per round, keyed by a substring of the prompt --
+    the augmented prompt contains the surviving mutant's mutated source verbatim,
+    so keying on that text routes each round to its intended answer. This lets the
+    whole loop (and verification pattern 3: successive rounds strengthen the
+    suite) be built and gated with no real model. See FASE_4_BUCLE.md §7.
+    """
+
+    def __init__(self, routes: "list[tuple[str, str]]", fallback: str) -> None:
+        # routes: (substring-to-match-in-prompt, response). First match wins.
+        self.routes = routes
+        self.fallback = fallback
+
+    def complete(self, system: str, user: str) -> str:
+        for needle, response in self.routes:
+            if needle in user:
+                return response
+        return self.fallback
+
+
 class _DeferredAdapter:
     """Placeholder for a real provider. Wiring a concrete SDK is a later, env-selected
     step; the point is that swapping models never touches the orchestrator logic."""

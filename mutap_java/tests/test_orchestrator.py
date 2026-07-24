@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Pure loop logic: survivor selection, stop conditions, and the monotonicity
+predicates the F4 gate relies on. Host-only, no Maven (compuerta 8a)."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from mutap_java.orchestrator import (  # noqa: E402
+    LoopState,
+    StopReason,
+    compile_repair,
+    extract_method,
+    has_strict_increase,
+    is_monotonic_nondecreasing,
+    killed_sets_are_nested,
+    rename_test_method,
+    should_stop,
+)
+
+
+def main() -> int:
+    checks: list[tuple[str, bool]] = []
+
+    def check(label: str, ok: bool) -> None:
+        checks.append((label, ok))
+
+    ids = ["m1", "m2", "m3", "m4"]
+
+    # --- next_survivor: signal-set order, skips used ---
+    st = LoopState(ids)
+    st.set_verdicts(killed={"m1"}, survived={"m2", "m3"}, problematic={"m4"})
+    check("next_survivor picks first survivor in order", st.next_survivor() == "m2")
+    st.used.add("m2")
+    check("next_survivor skips a used survivor", st.next_survivor() == "m3")
+    st.used.add("m3")
+    check("next_survivor -> None when all survivors used", st.next_survivor() is None)
+
+    # --- ms ---
+    st2 = LoopState(ids)
+    st2.set_verdicts(killed={"m1"}, survived={"m2", "m3"}, problematic={"m4"})
+    check("ms excludes problematic from denominator (1/3)", abs(st2.ms() - 1 / 3) < 1e-9)
+
+    # --- should_stop ---
+    st3 = LoopState(ids)
+    st3.set_verdicts(killed={"m1"}, survived={"m2"}, problematic=set())
+    check("should_stop: None while an unused survivor remains", should_stop(st3, 1, 10) is None)
+    st3.used.add("m2")
+    check("should_stop: NO_UNUSED_SURVIVORS on exhaustion", should_stop(st3, 2, 10) == StopReason.NO_UNUSED_SURVIVORS)
+
+    st4 = LoopState(ids)
+    st4.set_verdicts(killed=set(ids), survived=set(), problematic=set())
+    check("should_stop: MS_100 when nothing survives", should_stop(st4, 1, 10) == StopReason.MS_100)
+
+    st5 = LoopState(ids)
+    st5.set_verdicts(killed={"m1"}, survived={"m2"}, problematic=set())
+    check("should_stop: ROUND_BUDGET at r_max", should_stop(st5, 10, 10) == StopReason.ROUND_BUDGET)
+
+    # --- monotonicity predicates ---
+    check("monotonic: nondecreasing series accepted", is_monotonic_nondecreasing([0.74, 0.74, 0.78, 0.89]))
+    check("monotonic: a decrease is rejected", not is_monotonic_nondecreasing([0.78, 0.74]))
+    check("monotonic: None values ignored", is_monotonic_nondecreasing([None, 0.74, 0.78]))
+    check("strict increase: present", has_strict_increase([0.74, 0.74, 0.78]))
+    check("strict increase: flat series has none", not has_strict_increase([0.74, 0.74, 0.74]))
+
+    check("killed nested: growing sets accepted", killed_sets_are_nested([["m1"], ["m1", "m2"], ["m1", "m2", "m3"]]))
+    check("killed nested: a lost kill is rejected", not killed_sets_are_nested([["m1", "m2"], ["m1"]]))
+
+    # --- compile_repair (fakes for compile_fn/reprompt_fn: no Maven) ---
+    r = compile_repair("good", compile_fn=lambda t: (True, ""), reprompt_fn=lambda t, e: t)
+    check("compile_repair: compiles first try -> attempts==1", r.test == "good" and r.attempts == 1 and r.last_error is None)
+
+    # fails once (v0), then the re-prompt yields something that compiles (v1)
+    seq = {"v0": (False, "cannot find symbol"), "v1": (True, "")}
+    r = compile_repair("v0", compile_fn=lambda t: seq[t], reprompt_fn=lambda t, e: "v1", budget=2)
+    check("compile_repair: fixed on the first re-prompt -> attempts==2", r.test == "v1" and r.attempts == 2)
+
+    # never compiles: budget=2 means 3 tries, then None with the last error persisted
+    calls = {"n": 0}
+    def always_fail(t):
+        calls["n"] += 1
+        return (False, f"err#{calls['n']}")
+    r = compile_repair("bad", compile_fn=always_fail, reprompt_fn=lambda t, e: "bad", budget=2)
+    check("compile_repair: budget exhausted -> None", r.test is None)
+    check("compile_repair: made budget+1 == 3 compile attempts", calls["n"] == 3 and r.attempts == 3)
+    check("compile_repair: persists the last compiler error (D4.4 visibility)", r.last_error == "err#3")
+
+    # --- extract_method / rename_test_method ---
+    check("extract_method: strips ```java fences", extract_method("```java\n@Test void t(){}\n```") == "@Test void t(){}")
+    check("extract_method: strips bare ``` fences", extract_method("```\n@Test void t(){}\n```") == "@Test void t(){}")
+    check("extract_method: bare method passes through", extract_method("@Test void t(){}") == "@Test void t(){}")
+    renamed = rename_test_method("@Test\npublic void seed() { assertTrue(true); }", "test_round_2")
+    check("rename_test_method: renames the method identifier", "void test_round_2(" in renamed and "seed(" not in renamed)
+    check("rename_test_method: leaves the body untouched", "assertTrue(true)" in renamed)
+
+    for label, ok in checks:
+        print(f"  [{'OK' if ok else 'FAIL'}] {label}")
+    all_ok = all(ok for _, ok in checks)
+    print(f"test_orchestrator: {'PASS' if all_ok else 'FAIL'} ({sum(ok for _, ok in checks)}/{len(checks)})")
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

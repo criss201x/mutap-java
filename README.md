@@ -17,6 +17,7 @@ replication (LLM drift makes exact numbers unreachable by design).
 - [FASE_1_ARNES.md](FASE_1_ARNES.md) — Phase 1: minimal inject-compile-execute-classify harness, no LLM.
 - [FASE_2_MUTANTES.md](FASE_2_MUTANTES.md) — Phase 2: mutant generation (JavaParser) + Mutation Score.
 - [FASE_3_REPARACION.md](FASE_3_REPARACION.md) — Phase 3: behavior repair (Intended Behavior Repair) on the AST.
+- [FASE_4_BUCLE.md](FASE_4_BUCLE.md) — Phase 4: the augmentation loop (Algorithm 1), surviving-mutant feedback.
 - [THIRD_PARTY.md](THIRD_PARTY.md) / [NOTICE](NOTICE) — provenance and attribution of referenced third-party work.
 - Source-analysis reports (Spanish): [docs/INFORME_ANALISIS_MuTAP.md](docs/INFORME_ANALISIS_MuTAP.md), [docs/INFORME_ARQUITECTURA_CHATTESTER.md](docs/INFORME_ARQUITECTURA_CHATTESTER.md) (moved out of the third-party trees, which are embedded git repos and `.gitignore`d).
 
@@ -85,6 +86,24 @@ docker compose -f docker/docker-compose.yml run --rm runner gate-f2
 # GATE-F3 PASS (10/10) on success.
 docker compose -f docker/docker-compose.yml run --rm runner gate-f3
 ```
+
+## Phase 4 — augmentation loop (Algorithm 1)
+
+```bash
+# Runs the full loop with a deterministic scripted LLM (no real model): generate
+# an initial suite, measure MS over the frozen signal set, then round by round
+# take a surviving mutant, inject it into the prompt, refine the new test against
+# the original PUT, add it to the suite, and re-measure. Verifies the surviving
+# mutants get injected (pattern 2) and MS rises monotonically round to round
+# (pattern 3), stopping when unused survivors are exhausted (MS 0.741 -> 0.889,
+# ceiling < 1.0 due to equivalent mutants). Prints GATE-F4 PASS (10/10). Slow:
+# several MS measurements over the signal set.
+docker compose -f docker/docker-compose.yml run --rm runner gate-f4
+```
+
+The real-LLM run is a later step: model choice is deferred, so the loop is built
+and verified with the scripted double first; wiring a real provider changes only
+the quality of the generated tests, not the machinery.
 
 ## Inspecting results
 
