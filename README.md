@@ -16,6 +16,7 @@ replication (LLM drift makes exact numbers unreachable by design).
 - [FASE_0_ENTORNO.md](FASE_0_ENTORNO.md) — Phase 0: reproducible environment plan and locked decisions.
 - [FASE_1_ARNES.md](FASE_1_ARNES.md) — Phase 1: minimal inject-compile-execute-classify harness, no LLM.
 - [FASE_2_MUTANTES.md](FASE_2_MUTANTES.md) — Phase 2: mutant generation (JavaParser) + Mutation Score.
+- [FASE_3_REPARACION.md](FASE_3_REPARACION.md) — Phase 3: behavior repair (Intended Behavior Repair) on the AST.
 - [THIRD_PARTY.md](THIRD_PARTY.md) / [NOTICE](NOTICE) — provenance and attribution of referenced third-party work.
 - Source-analysis reports (Spanish): [docs/INFORME_ANALISIS_MuTAP.md](docs/INFORME_ANALISIS_MuTAP.md), [docs/INFORME_ARQUITECTURA_CHATTESTER.md](docs/INFORME_ARQUITECTURA_CHATTESTER.md) (moved out of the third-party trees, which are embedded git repos and `.gitignore`d).
 
@@ -70,6 +71,19 @@ docker compose -f docker/docker-compose.yml run --rm runner gate-f1
 # FixtureLLM's seed test, and checks three hand-picked mutants against a verdict
 # reasoned from the source. Prints GATE-F2 PASS (8/8) on success.
 docker compose -f docker/docker-compose.yml run --rm runner gate-f2
+```
+
+## Phase 3 — behavior repair (Intended Behavior Repair)
+
+```bash
+# Splits an adversarial control test method into per-assertion probes, runs them
+# against the pristine (unmutated) Strings.isNumber, and repairs/discards each
+# assertion from the real verdict: a correct one is kept, a divergent boolean is
+# flipped, a divergent assertEquals is rewritten with the real observed value,
+# and one that throws is discarded. Checks the reconstructed method compiles and
+# PASSES against the original PUT (the regression-oracle invariant). Prints
+# GATE-F3 PASS (10/10) on success.
+docker compose -f docker/docker-compose.yml run --rm runner gate-f3
 ```
 
 ## Inspecting results

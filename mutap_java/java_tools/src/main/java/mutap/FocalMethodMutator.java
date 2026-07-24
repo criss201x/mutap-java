@@ -41,7 +41,7 @@ import java.util.stream.Collectors;
  * files and sidesteps JavaParser's clone()-vs-lexical-preservation pitfalls
  * entirely (see FASE_2_MUTANTES.md RF2-1).
  *
- * Usage: java -jar mutator.jar <Focal.java> <methodNameOrSignature> <outDir>
+ * Usage: java -cp javatools.jar mutap.FocalMethodMutator <Focal.java> <methodNameOrSignature> <outDir>
  * Output: one mutant_<id>.java per mutant in <outDir>, and a JSON manifest on stdout.
  */
 public final class FocalMethodMutator {

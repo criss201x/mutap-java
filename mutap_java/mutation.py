@@ -1,10 +1,11 @@
 """Generates and freezes the signal set for one focal method.
 
-Invokes the Java mutator (java_tools/target/mutator.jar), dedups mutants whose
-full mutated source is byte-identical (two operators can occasionally collide),
-filters out mutants that fail to compile -- a real step in Java, unlike MuTAP's
-Python where every MutPy mutant is directly "executable" (see
-docs/INFORME_ANALISIS_MuTAP.md §11.3) -- and writes the frozen `signal_set.json`.
+Invokes the Java mutator (mutap.FocalMethodMutator, in the shared javatools.jar
+-- see javatools_client.py), dedups mutants whose full mutated source is
+byte-identical (two operators can occasionally collide), filters out mutants
+that fail to compile -- a real step in Java, unlike MuTAP's Python where every
+MutPy mutant is directly "executable" (see docs/INFORME_ANALISIS_MuTAP.md
+§11.3) -- and writes the frozen `signal_set.json`.
 
 Once written, the signal set is never regenerated: F4's rounds are measured
 against the exact same mutants so kill sets are comparable round to round
@@ -13,20 +14,12 @@ against the exact same mutants so kill sets are comparable round to round
 from __future__ import annotations
 
 import hashlib
-import json
-import os
-import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
 from mutap_java import maven
+from mutap_java.javatools_client import run_tool_json
 from mutap_java.sandbox import Workspace
-
-DEFAULT_MUTATOR_JAR = Path("/opt/mutap/mutap_java/java_tools/target/mutator.jar")
-
-
-def mutator_jar() -> Path:
-    return Path(os.environ.get("MUTAP_MUTATOR_JAR", str(DEFAULT_MUTATOR_JAR)))
 
 
 def run_mutator(focal_java: Path, method_name: str, out_dir: Path, timeout: int = 60) -> list[dict]:
@@ -34,13 +27,7 @@ def run_mutator(focal_java: Path, method_name: str, out_dir: Path, timeout: int 
     NOT yet deduped or compile-filtered).
     """
     out_dir.mkdir(parents=True, exist_ok=True)
-    proc = subprocess.run(
-        ["java", "-jar", str(mutator_jar()), str(focal_java), method_name, str(out_dir)],
-        capture_output=True, text=True, timeout=timeout,
-    )
-    if proc.returncode != 0:
-        raise RuntimeError(f"mutator failed (rc={proc.returncode}): {proc.stderr}")
-    return json.loads(proc.stdout)
+    return run_tool_json("FocalMethodMutator", [focal_java, method_name, out_dir], timeout=timeout)
 
 
 def dedup(manifest: list[dict], mutants_dir: Path) -> list[dict]:

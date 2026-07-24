@@ -36,6 +36,20 @@ class MutantVerdict(str, Enum):
     STILLBORN = "STILLBORN"  # discarded before measurement: didn't compile
 
 
+class RepairAction(str, Enum):
+    """What behavior repair (F3) does to one assertion, decided from its probe's
+    verdict against the ORIGINAL (unmutated) focal method -- see
+    FASE_3_REPARACION.md §4. MuTAP's IntendedBehaviorFixer treats the PUT as the
+    specification: a divergent value gets rewritten to match it, not discarded;
+    only assertions that can't be evaluated cleanly are dropped.
+    """
+
+    KEEP = "KEEP"  # the probe passed: the assertion already matches the PUT
+    FLIP = "FLIP"  # assertTrue/assertFalse failed: swap the call
+    REWRITE = "REWRITE"  # assertEquals failed: replace the expected literal with the real value
+    DISCARD = "DISCARD"  # unreparable: OTHER-kind failure, runtime error, or infra failure
+
+
 @dataclass
 class TestCaseResult:
     method: str

@@ -47,12 +47,13 @@ COPY mutap_java/ /opt/mutap/mutap_java/
 COPY docker/entrypoint.sh docker/bootstrap.sh docker/strip_evosuite.py /opt/mutap/docker/
 RUN chmod +x /opt/mutap/docker/*.sh /opt/mutap/docker/*.py
 
-# F2's mutator: our own Java tool (mutap_java/java_tools/, NOT ChatTester's
-# Java_Analyzer -- see FASE_2_MUTANTES.md D2.1), built as a self-contained fat
-# jar at image-build time (network access to Maven Central available here; the
-# resulting jar needs neither Maven nor the m2-cache volume at runtime).
+# Our own Java tools (mutap_java/java_tools/, NOT ChatTester's Java_Analyzer --
+# see FASE_2_MUTANTES.md D2.1 / FASE_3_REPARACION.md D3.1), built as one
+# self-contained fat jar (javatools.jar) at image-build time (network access to
+# Maven Central available here; the resulting jar needs neither Maven nor the
+# m2-cache volume at runtime). Several tool classes share this one jar.
 RUN mvn -f /opt/mutap/mutap_java/java_tools/pom.xml -q package \
-    && test -f /opt/mutap/mutap_java/java_tools/target/mutator.jar
+    && test -f /opt/mutap/mutap_java/java_tools/target/javatools.jar
 
 WORKDIR /opt/mutap
 ENTRYPOINT ["/opt/mutap/docker/entrypoint.sh"]

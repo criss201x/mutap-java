@@ -6,10 +6,14 @@
   ChatTester/Java_Analyzer/pom.xml (same JDK 8 target, same JavaParser version)
   as a behavioral reference, not copied from it.
 
-  Packaged as a self-contained fat jar (jar-with-dependencies): at container
-  runtime, "java -jar mutator.jar" needs neither Maven nor the m2-cache volume,
-  since JavaParser and Gson are bundled in at image-build time, when network
-  access to Maven Central is available.
+  Packaged as a single self-contained fat jar (jar-with-dependencies) shared by
+  every tool class in this module (FocalMethodMutator for F2, AssertionSplitter/
+  AssertionRepairer for F3, ...): at container runtime, "java -cp javatools.jar
+  mutap.<Class> args..." needs neither Maven nor the m2-cache volume, since
+  JavaParser and Gson are bundled in at image-build time, when network access to
+  Maven Central is available. No single Main-Class is declared since the jar
+  hosts several independent tools; callers always name the class explicitly
+  (see FASE_3_REPARACION.md D3.1).
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -41,7 +45,7 @@
     </dependencies>
 
     <build>
-        <finalName>mutator</finalName>
+        <finalName>javatools</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -52,11 +56,6 @@
                         <descriptorRef>jar-with-dependencies</descriptorRef>
                     </descriptorRefs>
                     <appendAssemblyId>false</appendAssemblyId>
-                    <archive>
-                        <manifest>
-                            <mainClass>mutap.FocalMethodMutator</mainClass>
-                        </manifest>
-                    </archive>
                 </configuration>
                 <executions>
                     <execution>

@@ -1,0 +1,4 @@
+{"index": 0, "kind": "TRUE", "assertion_original": "assertTrue(Strings.isNumber(\"123\"));", "verdict": "PASS", "action": "KEEP", "new_value": null, "assertion_final": "assertTrue(Strings.isNumber(\"123\"));"}
+{"index": 1, "kind": "TRUE", "assertion_original": "assertTrue(Strings.isNumber(\"12.3.4\"));", "verdict": "ASSERT_FAIL", "action": "FLIP", "new_value": null, "assertion_final": "assertFalse(Strings.isNumber(\"12.3.4\"));"}
+{"index": 2, "kind": "EQUALS", "assertion_original": "assertEquals(true, Strings.isNumber(\"12.3.4\"));", "verdict": "ASSERT_FAIL", "action": "REWRITE", "new_value": "false", "assertion_final": "assertEquals(false, Strings.isNumber(\"12.3.4\"));"}
+{"index": 3, "kind": "TRUE", "assertion_original": "assertTrue(Strings.isNumber(\"abc\".substring(10)));", "verdict": "RUNTIME_ERROR", "action": "DISCARD", "new_value": null, "assertion_final": null}
