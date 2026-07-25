@@ -2,7 +2,7 @@
 
 Companion de [PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md](PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md) §8-§9 (fila F5 del §12), continuación de [FASE_4_BUCLE.md](FASE_4_BUCLE.md). F5 es la fase **culminante**: correr el experimento real con el LLM sobre 1-2 sujetos y **redactar el informe de evidencia** que confirma (o explica desviaciones de) los tres patrones de verificación contra la fuente. Las secciones 1-8 planifican; la sección 9 narra **la ejecución real** de la parte determinista (2026-07-25); las corridas con LLM real quedan pendientes de que el usuario las ejecute.
 
-**Compuerta de salida de F5** (del plan general): los 3 patrones confirmados sobre los sujetos, o desviaciones explicadas contra la fuente, en un informe de evidencia citable. **Estado: código generalizado y behavior repair de String demostrado (`F5-REPAIR-GATE PASS 9/9`); corridas reales con LLM pendientes** — ver §9.
+**Compuerta de salida de F5** (del plan general): los 3 patrones confirmados sobre los sujetos, o desviaciones explicadas contra la fuente, en un informe de evidencia citable. **Estado: ambos sujetos tienen corridas reales con el 14B; un bug real de extracción de valores (JUnit trunca su propio mensaje + regex perezoso) se encontró, se corrigió y se reverificó contra el modelo real** — ver §9. Falta redactar `docs/INFORME_EVIDENCIA.md` y, si se quiere el mínimo de 3 repeticiones de las fuentes, 1 corrida más de `isNumber`.
 
 ---
 
@@ -226,6 +226,35 @@ Aunque la segunda corrida terminó siendo un duplicado accidental de `isNumber`,
 **Lectura honesta:** el 14B razona correctamente sobre **qué zona del código cambió** en ambos casos fallidos, pero no siempre realiza el paso de **comparación ordinal de caracteres** (ASCII) necesario para construir el input discriminante — consistente con lo que el usuario anticipó ("falta probarlo con el razonamiento que exige el experimento"). El mecanismo (inyección del mutante, patrón 2; fortalecimiento monótono, patrón 3) funciona exactamente como se diseñó independientemente de si el modelo acierta cada vez — el MS por debajo del techo razonado es información sobre la **capacidad del modelo**, no un fallo del **mecanismo**.
 
 Patrón 2 confirmado también en las corridas reales: el `prompt.txt` de la ronda 2 contiene literalmente el fragmento del método mutado (`mutated_method_src` de m014) en la sección `# Instruction`.
+
+### 9.9 Un bug real y serio, encontrado analizando la primera corrida de MapUtils, corregido y reverificado contra el LLM real
+
+La corrida corregida de `run-f4-real` sobre `MapUtils.toString` dio `MS=1.0` en 1 sola ronda — exactamente el bucle fino predicho en §2. Pero al inspeccionar el `final_suite.java` con detalle (no solo el número final), la segunda aserción del modelo se veía sospechosa:
+
+```java
+assertEquals("{[ ]one -", MapUtils.toString(mapWithElements));
+```
+
+Ese `"{[ ]one -"` no es un valor Java plausible — parecía un valor truncado a medias. Investigado a fondo (no asumido), la causa real tiene **dos capas independientes**:
+
+1. **JUnit trunca su propio mensaje.** `ComparisonFailure` usa un "compactador" que, cuando expected/actual comparten un prefijo/sufijo largo, muestra solo el fragmento distinto entre corchetes y **recorta el resto con `"..."`** — el mensaje real observado fue: `expected:<{[]one -> 1 , two -> 2 ...> but was:<{[ ]one -> 1 , two -> 2 ...>`. El valor completo **nunca llega** al mensaje; ningún regex puede recuperarlo de ahí.
+2. **El propio regex de extracción (F1, `surefire.py`) se cortaba antes de tiempo.** Al ser `.*?` (perezoso), se detenía en el **primer** `>` que encontrara — y el formato de `MapUtils.toString` usa flechas `"->"`, que contienen un `>` literal. El regex nunca fue puesto a prueba contra un valor que contuviera su propio carácter delimitador.
+
+**Verificación empírica de la gravedad** (no se asumió, se comprobó): se inyectó el `final_suite.java` de esa corrida contra el `MapUtils.java` **prístino** (sin mutar) en un contenedor aislado — **falló** (`ComparisonFailure`). Es decir: la suite generada **violaba el invariante central del mecanismo** (que behavior repair produzca un oráculo de regresión que pase contra el PUT original) — el `MS=1.0` reportado era válido por la mutación (el mutante sí murió), pero la aserción que sobrevivió en la suite era **fácticamente falsa** independientemente del mutante.
+
+**Corrección aplicada** (`surefire.py::extract_expected_actual` / nueva `_clean_compacted_value`):
+- El regex pasa de perezoso a **codicioso** (arregla la capa 2: ahora ancla correctamente en el *último* `>` del mensaje, no el primero).
+- Se añade una función que **detecta la señal de truncamiento** de JUnit (`"..."` en el valor capturado, o corchetes `[`/`]` que no envuelven el valor completo — señal de compactación parcial) y, si la detecta, devuelve `None` en vez de un valor corrupto. `decide_action` (F3, ya existente) ya sabía qué hacer con `actual=None`: cae a **DISCARD** en vez de `REWRITE`. No hizo falta tocar la política de decisión, solo negarse a mentir sobre el valor extraído.
+
+Es exactamente el límite que el plan de F3 (D3.4) ya había anticipado como razón para un "v2 con captura de `println`" — ahora con evidencia real y concreta de cuándo se dispara (valores String no triviales, con contexto compartido largo o que contienen su propio delimitador).
+
+**Verificación de la corrección, en dos niveles:**
+1. **Sin regresión:** las 10 suites de `unit` (149 chequeos) y las 5 compuertas (F1 10/10, F2 8/8, F3 10/10, F4 10/10, F5-repair 9/9) siguen en verde.
+2. **Contra el LLM real, de nuevo:** se repitió la corrida real de `MapUtils.toString`. Mismo resultado superficial (`MS=1.0`, 1 ronda), pero ahora el registro de reparaciones muestra `{'KEEP': 2, 'DISCARD': 1}` (antes: `{'KEEP': 2, 'REWRITE': 1}` con el valor corrupto) — la aserción problemática se **descarta** en vez de repararse con un valor falso, y el mutante se sigue matando **correctamente** vía la aserción del mapa vacío (que siempre fue válida). Se verificó **empíricamente** (inyección directa contra el PUT prístino en un contenedor aislado) que la suite corregida **sí pasa** contra el original: `RESULT: PASSED against pristine PUT`.
+
+El XML real de Surefire que expuso el bug se congeló tal cual (copia exacta, no reconstrucción) en `mutap_java/tests/fixtures/surefire/real_mapUtils_compacted_truncated.xml`, con su propio bloque de aserciones en `test_surefire.py` — protege el parser contra que este caso vuelva a romperse en silencio.
+
+**Por qué esto importa para la validez del experimento:** ningún caso de control armado a mano (ninguno de F1-F5) tenía un valor de retorno con un delimitador embebido ni lo bastante largo/similar como para activar la compactación de JUnit — hacía falta un LLM real generando un valor de test no trivial (un mapa de 2 entradas, formateado con flechas) para exponerlo. Es la clase de hallazgo que **solo** la verificación con modelo real puede producir, y es exactamente el propósito de F5.
 
 ---
 

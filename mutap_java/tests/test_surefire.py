@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from mutap_java.model import Verdict  # noqa: E402
 from mutap_java.surefire import (  # noqa: E402
+    _clean_compacted_value,
     extract_error_line,
     extract_expected_actual,
     parse_surefire_report,
@@ -37,6 +38,41 @@ def main() -> int:
     check("extract: no pattern present -> (None, None)", (exp, act) == (None, None))
 
     check("extract: empty text -> (None, None)", extract_expected_actual(None) == (None, None))
+
+    # --- extract_expected_actual: values containing a literal '>' (real MapUtils
+    # bug, 2026-07-25 -- a lazy regex truncated at the value's own "->" arrow) ---
+    exp, act = extract_expected_actual("expected:<a -> b> but was:<c -> d>")
+    check("extract: value containing a literal '>' is not truncated (greedy match)", (exp, act) == ("a -> b", "c -> d"))
+
+    # --- _clean_compacted_value: the three cases JUnit's ComparisonCompactor produces ---
+    check("_clean_compacted_value: plain value, no compaction", _clean_compacted_value("false") == "false")
+    check("_clean_compacted_value: whole value bracketed -> strip brackets", _clean_compacted_value("[abc]") == "abc")
+    check(
+        "_clean_compacted_value: PARTIAL compaction (shared prefix, e.g. 'ab[c]') -> untrustworthy, None",
+        _clean_compacted_value("ab[c]") is None,
+    )
+    check(
+        "_clean_compacted_value: JUnit's own '...' truncation marker -> untrustworthy, None",
+        _clean_compacted_value("{[]one -> 1 , two -> 2 ...") is None,
+    )
+
+    # --- real, frozen regression fixture: the exact message that exposed the bug ---
+    real_bug_cases = {
+        tc.method: tc
+        for tc in parse_surefire_report(
+            FIXTURES / "real_mapUtils_compacted_truncated.xml", "MapUtilsProbeTest.java"
+        )
+    }
+    check(
+        "real MapUtils bug fixture: compacted+truncated ComparisonFailure -> expected/actual both None "
+        "(refuses to guess, so decide_action falls back to DISCARD instead of a wrong REWRITE)",
+        real_bug_cases["test_round_0_probe_1"].expected is None
+        and real_bug_cases["test_round_0_probe_1"].actual is None,
+    )
+    check(
+        "real MapUtils bug fixture: verdict is still ASSERT_FAIL (the failure itself is real)",
+        real_bug_cases["test_round_0_probe_1"].verdict == Verdict.ASSERT_FAIL,
+    )
 
     # --- extract_error_line ---
     line = extract_error_line(

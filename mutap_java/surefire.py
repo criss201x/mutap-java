@@ -21,10 +21,43 @@ from pathlib import Path
 from mutap_java.model import TestCaseResult, Verdict
 
 # Matches both JUnit's Object-comparison format ("expected:<false> but was:<true>")
-# and ComparisonFailure's bracketed String-diff format ("expected:<[a]> but was:<[b]>").
+# and ComparisonFailure's compacted String-diff format ("expected:<[a]> but was:<[b]>",
+# or, with a shared prefix/suffix, "expected:<ab[c]> but was:<ab[d]>"). GREEDY (not
+# lazy): a lazy match breaks the moment the compared VALUE ITSELF contains a literal
+# '>' -- confirmed with a real F5 run against MapUtils.toString, whose own output
+# format uses "->" arrows, so a lazy match truncated at the first arrow instead of
+# the true closing '>'. Greedy matching anchors on the LAST '> but was:<' / final '>'
+# in the message instead, which is correct since those literals appear exactly once.
 _EXPECTED_ACTUAL_RE = re.compile(
-    r"expected:<\[?(?P<exp>.*?)\]?> but was:<\[?(?P<act>.*?)\]?>", re.DOTALL
+    r"expected:<(?P<exp>.*)> but was:<(?P<act>.*)>", re.DOTALL
 )
+
+
+def _clean_compacted_value(raw: str) -> str | None:
+    """Undo JUnit's ComparisonCompactor formatting, or signal that the message
+    can't be trusted.
+
+    JUnit only shows the full value when there's nothing to compact (short/very
+    different strings, e.g. "false"/"true"). Once expected and actual share a
+    long enough prefix/suffix, JUnit brackets ONLY the differing middle
+    (`ab[c]`) and, if the shared context is long, truncates it with a literal
+    "..." -- at that point the message no longer contains the true full value at
+    all, no regex can recover it (see docs/INFORME_ANALISIS_MuTAP.md §6 / the
+    "v2: println-capture" fallback anticipated back in F3's plan, D3.4). We
+    refuse to guess: a "..." anywhere, or a '[' / ']' that isn't a single pair
+    wrapping the WHOLE value, means "untrustworthy" -> return None, which
+    decide_action already treats as "not reparable" -> DISCARD instead of
+    inserting a wrong literal. Confirmed empirically 2026-07-25: without this
+    guard, a real 14b run produced a REWRITE that failed against the pristine
+    PUT, violating the regression-oracle invariant the whole mechanism rests on.
+    """
+    if "..." in raw:
+        return None
+    if raw.startswith("[") and raw.endswith("]") and raw.count("[") == 1 and raw.count("]") == 1:
+        return raw[1:-1]
+    if "[" in raw or "]" in raw:
+        return None
+    return raw
 
 
 def extract_expected_actual(text: str | None) -> tuple[str | None, str | None]:
@@ -33,7 +66,11 @@ def extract_expected_actual(text: str | None) -> tuple[str | None, str | None]:
     m = _EXPECTED_ACTUAL_RE.search(text)
     if not m:
         return None, None
-    return m.group("exp"), m.group("act")
+    exp = _clean_compacted_value(m.group("exp"))
+    act = _clean_compacted_value(m.group("act"))
+    if exp is None or act is None:
+        return None, None
+    return exp, act
 
 
 def extract_error_line(stack_trace: str | None, test_file_name: str) -> int | None:
