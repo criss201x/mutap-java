@@ -23,6 +23,13 @@ Run inside the container: needs Maven, JDK 8, the ChatTester mount, and network
 reaching LLM_BASE_URL. The sources' practice is >=3 repetitions per subject
 before drawing conclusions -- this script starts a fresh, independent run each
 time (new timestamped out_dir), so just invoke it repeatedly.
+
+Subject is chosen via environment (F5, D5.2), default isNumber (Zappos):
+  MUTAP_SUBJECT   e.g. "Zappos_zappos-json" | "sachin-handiekar_jInstagram"
+  MUTAP_CLASS     e.g. "Strings" | "MapUtils"
+  MUTAP_METHOD    e.g. "isNumber" | "toString"
+Everything else (package, JUnit version, seed imports) comes from that
+subject's RepoData entry -- nothing else needs to change per subject.
 """
 from __future__ import annotations
 
@@ -34,9 +41,15 @@ from pathlib import Path
 from mutap_java import mutation, orchestrator, sandbox, subject
 from mutap_java.llm import LoggingLLM, make_llm
 
-SUBJECT = "Zappos_zappos-json"
-CLASS_NAME = "Strings"
-METHOD_NAME = "isNumber"
+SUBJECT = os.environ.get("MUTAP_SUBJECT", "Zappos_zappos-json")
+CLASS_NAME = os.environ.get("MUTAP_CLASS", "Strings")
+METHOD_NAME = os.environ.get("MUTAP_METHOD", "isNumber")
+
+# Reasoned only for isNumber (FASE_4_BUCLE.md §3: 4 killable + 3 equivalent
+# mutants out of the frozen 27); a different subject's ceiling depends on its
+# own signal set and isn't a closed prediction the way isNumber's is -- so this
+# is shown only as a point of comparison, never asserted.
+_REASONED_CEILINGS = {("Zappos_zappos-json", "Strings", "isNumber"): 24 / 27}
 
 
 def repodata_path() -> Path:
@@ -50,7 +63,7 @@ def out_root() -> Path:
 
 def _new_run_dir() -> Path:
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    d = out_root() / "f4-real" / ts
+    d = out_root() / "f4-real" / f"{CLASS_NAME}_{METHOD_NAME}" / ts
     d.mkdir(parents=True, exist_ok=True)
     return d
 
@@ -117,10 +130,11 @@ def main() -> int:
     }
     (out_dir / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
-    reasoned_ceiling = 24 / 27  # FASE_4_BUCLE.md §3, for isNumber specifically
+    ceiling = _REASONED_CEILINGS.get((SUBJECT, CLASS_NAME, METHOD_NAME))
+    ceiling_note = f" (reasoned ceiling for this subject: {ceiling:.4f})" if ceiling is not None else ""
     print("\n== Done ==")
     print(f"   stop_reason = {result.stop_reason}")
-    print(f"   final MS    = {result.final_ms} (reasoned ceiling for isNumber: {reasoned_ceiling:.4f})")
+    print(f"   final MS    = {result.final_ms}{ceiling_note}")
     print(f"   rounds      = {len(result.rounds)}")
     print(f"   out         = {out_dir}")
     return 0

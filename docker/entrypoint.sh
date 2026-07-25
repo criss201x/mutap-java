@@ -33,6 +33,9 @@ case "$cmd" in
   run-f4-real)
     exec python3 -m mutap_java.run_experiment
     ;;
+  gate-f5-repair)
+    exec python3 -m mutap_java.gate_f5_repair
+    ;;
   help)
     cat <<'EOF'
 mutap-on-chattester runner
@@ -46,6 +49,8 @@ mutap-on-chattester runner
   llm-check             connectivity smoke test for the REAL configured LLM (network call)
   run-f4-real           REAL experiment run: the loop driven by LLM_PROVIDER (no fixed
                          pass/fail table -- reports results, logs every LLM call)
+  gate-f5-repair         behavior repair on the 2nd subject (MapUtils.toString, jInstagram):
+                         String REWRITE path, amplitude/portability check
   bash                  interactive shell
   <cmd...>              run an arbitrary command
 EOF

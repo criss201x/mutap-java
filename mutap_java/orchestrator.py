@@ -216,7 +216,8 @@ def run_loop(
             return behavior_repair.RepairResult(iut_src=None, records=[], regenerate=True), cr
 
         rr = behavior_repair.repair(
-            cr.test, ws, entry.package_name, probe_class, round_dir / "repair", subject_name
+            cr.test, ws, entry.package_name, probe_class, round_dir / "repair", subject_name,
+            test_import=entry.test_import,
         )
         return rr, cr
 

@@ -1,0 +1,33 @@
+{
+  "iut_src": "@Test\npublic void controlTest() {\n    assertEquals(\"{}\", MapUtils.toString(new HashMap<String, String>()));\n    assertEquals(\"\", MapUtils.toString(null));\n    Map<String, String> bad = new HashMap<String, String>();\n    bad.put(null, \"v\");\n}\n",
+  "records": [
+    {
+      "index": 0,
+      "kind": "EQUALS",
+      "assertion_original": "assertEquals(\"{}\", MapUtils.toString(new HashMap<String, String>()));",
+      "verdict": "PASS",
+      "action": "KEEP",
+      "new_value": null,
+      "assertion_final": "assertEquals(\"{}\", MapUtils.toString(new HashMap<String, String>()));"
+    },
+    {
+      "index": 1,
+      "kind": "EQUALS",
+      "assertion_original": "assertEquals(\"X\", MapUtils.toString(null));",
+      "verdict": "ASSERT_FAIL",
+      "action": "REWRITE",
+      "new_value": "",
+      "assertion_final": "assertEquals(\"\", MapUtils.toString(null));"
+    },
+    {
+      "index": 2,
+      "kind": "EQUALS",
+      "assertion_original": "assertEquals(\"anything\", MapUtils.toString(bad));",
+      "verdict": "RUNTIME_ERROR",
+      "action": "DISCARD",
+      "new_value": null,
+      "assertion_final": null
+    }
+  ],
+  "regenerate": false
+}

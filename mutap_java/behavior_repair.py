@@ -116,18 +116,26 @@ def repair(
     out_dir: Path,
     subject_name: str,
     timeout: int = maven.DEFAULT_TIMEOUT,
+    test_import: str = "",
 ) -> RepairResult:
     """Full pipeline: split the method into probes, run them against the PUT
     ORIGINAL (the caller must ensure the sandbox's focal file is the pristine,
     unmutated source before calling this -- it is never swapped here), decide an
     action per assertion, reconstruct, and log the evidence.
+
+    `test_import` (typically `entry.test_import` from RepoData) is forwarded to
+    the probe class's shell: isNumber never needed anything beyond the focal
+    class itself, so this went unnoticed until a subject whose control cases
+    need extra JDK types (e.g. MapUtils.toString needing java.util.HashMap/Map,
+    F5) surfaced the gap -- probes compiled fine for isNumber purely by luck of
+    the subject, not because imports didn't matter in general.
     """
     manifest = split(test_method_src)
     if not manifest:
         return RepairResult(iut_src=test_method_src, records=[], regenerate=False)
 
     probe_methods_src = "\n".join(e["probe_src"] for e in manifest)
-    rendered = shell.render_shell(package_name, probe_class_name)
+    rendered = shell.render_shell(package_name, probe_class_name, test_import)
     probe_class_src = shell.inject(rendered, probe_methods_src)
 
     probe_test_path = subject.test_source_path(ws.root, package_name, probe_class_name)

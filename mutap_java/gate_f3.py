@@ -68,7 +68,8 @@ def main() -> int:
 
     with sandbox.open_subject(SUBJECT) as ws:
         result = behavior_repair.repair(
-            CONTROL_TEST, ws, entry.package_name, "StringsProbeTest", out_dir, SUBJECT
+            CONTROL_TEST, ws, entry.package_name, "StringsProbeTest", out_dir, SUBJECT,
+            test_import=entry.test_import,
         )
 
         (out_dir / "repairs.jsonl").write_text(
@@ -102,7 +103,7 @@ def main() -> int:
             # compile AND PASS against the PUT ORIGINAL -- repair() never swaps
             # the focal class, only the probe/test file, so it's still pristine.
             iut_class = "StringsIUTTest"
-            rendered = shell.render_shell(entry.package_name, iut_class)
+            rendered = shell.render_shell(entry.package_name, iut_class, entry.test_import)
             iut_full = shell.inject(rendered, result.iut_src)
             test_path = subject.test_source_path(ws.root, entry.package_name, iut_class)
             test_path.parent.mkdir(parents=True, exist_ok=True)

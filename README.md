@@ -18,6 +18,7 @@ replication (LLM drift makes exact numbers unreachable by design).
 - [FASE_2_MUTANTES.md](FASE_2_MUTANTES.md) — Phase 2: mutant generation (JavaParser) + Mutation Score.
 - [FASE_3_REPARACION.md](FASE_3_REPARACION.md) — Phase 3: behavior repair (Intended Behavior Repair) on the AST.
 - [FASE_4_BUCLE.md](FASE_4_BUCLE.md) — Phase 4: the augmentation loop (Algorithm 1), surviving-mutant feedback.
+- [FASE_5_VERIFICACION.md](FASE_5_VERIFICACION.md) — Phase 5: verification (2nd subject, real-LLM runs, evidence report).
 - [docs/DECISION_MODELO_LLM.md](docs/DECISION_MODELO_LLM.md) — decision record for the LLM choice (`qwen2.5-coder:14b`) for the real verification run.
 - [THIRD_PARTY.md](THIRD_PARTY.md) / [NOTICE](NOTICE) — provenance and attribution of referenced third-party work.
 - Source-analysis reports (Spanish): [docs/INFORME_ANALISIS_MuTAP.md](docs/INFORME_ANALISIS_MuTAP.md), [docs/INFORME_ARQUITECTURA_CHATTESTER.md](docs/INFORME_ARQUITECTURA_CHATTESTER.md) (moved out of the third-party trees, which are embedded git repos and `.gitignore`d).
@@ -129,15 +130,33 @@ docker compose -f docker/docker-compose.yml build
 docker compose -f docker/docker-compose.yml run --rm runner llm-check
 #    -> should print: LLM-CHECK OK (Ns)
 
-# 4) The real augmentation loop against Strings.isNumber. No fixed pass/fail
-#    table (unlike gate-f4): reports rounds.jsonl, final MS, and every LLM call
-#    (prompt/response/timing) logged to llm_calls.jsonl. Repeat this command
-#    (fresh timestamped out dir each time) >=3 times before drawing conclusions.
+# 4) The real augmentation loop against Strings.isNumber (default subject). No
+#    fixed pass/fail table (unlike gate-f4): reports rounds.jsonl, final MS, and
+#    every LLM call (prompt/response/timing) logged to llm_calls.jsonl. Repeat
+#    this command (fresh timestamped out dir each time) >=3 times before
+#    drawing conclusions.
 docker compose -f docker/docker-compose.yml run --rm runner run-f4-real
+
+# 4b) Same, but for the second subject (MapUtils.toString, jInstagram -- a
+#     different Maven project, F5's portability check). Expect a thin loop: its
+#     signal set has only 1 mutant, so 0-1 augmentation rounds is normal, not a
+#     failure -- see FASE_5_VERIFICACION.md §2.
+MUTAP_SUBJECT=sachin-handiekar_jInstagram MUTAP_CLASS=MapUtils MUTAP_METHOD=toString \
+  docker compose -f docker/docker-compose.yml run --rm runner run-f4-real
 ```
 
 If containers were pruned and the image needs a full rebuild, run step 2 first;
 steps 0/1 are host-side and container-independent.
+
+## Phase 5 — second subject (portability) and String repair
+
+```bash
+# Behavior repair on a String-returning method (MapUtils.toString, jInstagram)
+# -- no LLM involved, deterministic control cases exercising the REWRITE path
+# (ComparisonFailure) that isNumber's boolean oracle never needed, including the
+# empty-string edge case. Prints F5-REPAIR-GATE PASS (9/9) on success.
+docker compose -f docker/docker-compose.yml run --rm runner gate-f5-repair
+```
 
 ## Inspecting results
 
