@@ -2,7 +2,7 @@
 
 Companion de [PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md](PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md) §8-§9 (fila F5 del §12), continuación de [FASE_4_BUCLE.md](FASE_4_BUCLE.md). F5 es la fase **culminante**: correr el experimento real con el LLM sobre 1-2 sujetos y **redactar el informe de evidencia** que confirma (o explica desviaciones de) los tres patrones de verificación contra la fuente. Las secciones 1-8 planifican; la sección 9 narra **la ejecución real** de la parte determinista (2026-07-25); las corridas con LLM real quedan pendientes de que el usuario las ejecute.
 
-**Compuerta de salida de F5** (del plan general): los 3 patrones confirmados sobre los sujetos, o desviaciones explicadas contra la fuente, en un informe de evidencia citable. **Estado: ambos sujetos tienen corridas reales con el 14B; un bug real de extracción de valores (JUnit trunca su propio mensaje + regex perezoso) se encontró, se corrigió y se reverificó contra el modelo real** — ver §9. Falta redactar `docs/INFORME_EVIDENCIA.md` y, si se quiere el mínimo de 3 repeticiones de las fuentes, 1 corrida más de `isNumber`.
+**Compuerta de salida de F5** (del plan general): los 3 patrones confirmados sobre los sujetos, o desviaciones explicadas contra la fuente, en un informe de evidencia citable. **Estado: ambos sujetos tienen ≥3 corridas reales con el 14B (práctica de las fuentes), determinismo perfecto confirmado en ambos; un bug real de extracción de valores (JUnit trunca su propio mensaje + regex perezoso) se encontró, se corrigió y se reverificó contra el modelo real** — ver §9. Falta redactar `docs/INFORME_EVIDENCIA.md`.
 
 ---
 
@@ -255,6 +255,32 @@ Es exactamente el límite que el plan de F3 (D3.4) ya había anticipado como raz
 El XML real de Surefire que expuso el bug se congeló tal cual (copia exacta, no reconstrucción) en `mutap_java/tests/fixtures/surefire/real_mapUtils_compacted_truncated.xml`, con su propio bloque de aserciones en `test_surefire.py` — protege el parser contra que este caso vuelva a romperse en silencio.
 
 **Por qué esto importa para la validez del experimento:** ningún caso de control armado a mano (ninguno de F1-F5) tenía un valor de retorno con un delimitador embebido ni lo bastante largo/similar como para activar la compactación de JUnit — hacía falta un LLM real generando un valor de test no trivial (un mapa de 2 entradas, formateado con flechas) para exponerlo. Es la clase de hallazgo que **solo** la verificación con modelo real puede producir, y es exactamente el propósito de F5.
+
+### 9.10 Las 3 repeticiones recomendadas por las fuentes, completadas
+
+Con el fix ya verificado, se corrieron las repeticiones adicionales hasta llegar al mínimo de **3 por sujeto** (práctica de ambas fuentes — MuTAP y ChatTester repiten cada experimento varias veces por la aleatoriedad residual del muestreo). Total de corridas reales: 3× `isNumber`, 3× `MapUtils.toString` con el código ya corregido (más la 1ª corrida de MapUtils, anterior al fix, conservada como evidencia del hallazgo en §9.9, no contada entre las 3).
+
+**isNumber — determinismo perfecto, 3/3 idénticas** (`temperature=0` realmente determinista en este caso):
+
+| Corrida | MS final | Rondas | Parada |
+|---|---|---|---|
+| 1 (`20260725T152150Z`) | 0.8148148148148148 (22/27) | 6 | `NO_UNUSED_SURVIVORS` |
+| 2 (`20260725T153213Z`) | 0.8148148148148148 (22/27) | 6 | `NO_UNUSED_SURVIVORS` |
+| 3 (`20260725T163621Z`) | 0.8148148148148148 (22/27) | 6 | `NO_UNUSED_SURVIVORS` |
+
+Mismo orden de mutantes usados, mismos kills nuevos por ronda, mismo `final_suite.java` en las 3 — el análisis detallado de §9.8 (qué mató el modelo, qué falló y por qué) aplica **sin variación** a las 3 corridas.
+
+**MapUtils.toString — determinismo perfecto, 3/3 idénticas, con el fix ya activo:**
+
+| Corrida | MS final | Rondas | `repairs` |
+|---|---|---|---|
+| 1 (`20260725T161528Z`, tras el fix) | 1.0 | 1 | `{KEEP: 2, DISCARD: 1}` |
+| 2 (`20260725T164450Z`) | 1.0 | 1 | `{KEEP: 2, DISCARD: 1}` |
+| 3 (`20260725T164608Z`) | 1.0 | 1 | `{KEEP: 2, DISCARD: 1}` |
+
+No solo coincide el MS final: coincide el **detalle** de qué aserción se conserva, cuál se descarta y el contenido byte-a-byte de `final_suite.java` en las 3 — confirma que la corrección de §9.9 es estable, no un acierto de una sola corrida.
+
+**Consecuencia para el informe:** con determinismo perfecto confirmado en ambos sujetos, el "rango entre repeticiones" que el protocolo (§4, D5.3) preveía reportar resulta ser **degenerado** (rango de un solo punto) — un hallazgo en sí mismo, no una laguna: a `temperature=0`, sobre estos dos sujetos y con este modelo, el comportamiento es reproducible al 100%. Host verificado intacto tras las 5 corridas adicionales de esta sección.
 
 ---
 
