@@ -325,7 +325,11 @@ docker/entrypoint.sh          (+ comando gate-f4)
 
 ### 11.7 Lo que sigue: la corrida con LLM real (D4.1)
 
-La maquinaria está probada y el conjunto-señal congelado. **Este es el momento de definir el modelo** para la corrida de verificación real. Necesario del usuario: proveedor + ID exacto del modelo; entrega de la API key por variable de entorno (`LLM_API_KEY`, ya cableado en el compose; nunca al repo); y si es API hospedada o endpoint local (servicio `llm` comentado en el compose + red `mutap-net` lista). El adaptador correspondiente se añade en `llm.py::make_llm` (hoy `_DeferredAdapter` lanza `NotImplementedError`), y la única variable que cambiará frente a esta corrida guionizada es la calidad de los tests generados.
+La maquinaria está probada y el conjunto-señal congelado. **Este es el momento de definir el modelo** para la corrida de verificación real.
+
+**Modelo elegido:** `qwen2.5-coder:14b` (primario), con `qwen2.5-coder:7b` como fallback por velocidad — la justificación completa (criterios C1-C6, descarte de candidatos, y por qué un especialista de código actual de tamaño medio frente a un generalista o al 32B) está en el registro de decisión [docs/DECISION_MODELO_LLM.md](docs/DECISION_MODELO_LLM.md). Todos los candidatos eran modelos locales (Ollama), lo que confirma el camino de endpoint local.
+
+Falta por concretar al cablear: el endpoint de Ollama (host vs. servicio en el compose) y añadir el adaptador `provider=local` en `llm.py::make_llm` (hoy `_DeferredAdapter` lanza `NotImplementedError`). La única variable que cambiará frente a esta corrida guionizada es la calidad de los tests generados.
 
 ---
 

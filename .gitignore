@@ -28,3 +28,6 @@ out/*
 *.class
 .idea/
 .vscode/
+
+# Config local (rutas de máquina, elección de modelo) -- ver docker/.env.example
+docker/.env

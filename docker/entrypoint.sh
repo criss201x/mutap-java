@@ -27,8 +27,8 @@ case "$cmd" in
   gate-f4)
     exec python3 -m mutap_java.gate_f4
     ;;
-  bash|sh)
-    exec bash
+  llm-check)
+    exec python3 -m mutap_java.llm_check
     ;;
   help)
     cat <<'EOF'
@@ -40,6 +40,7 @@ mutap-on-chattester runner
   gate-f2               mutant generation + Mutation Score gate (Strings.isNumber)
   gate-f3               behavior repair gate (KEEP/FLIP/REWRITE/DISCARD, Strings.isNumber)
   gate-f4               augmentation loop gate (Algorithm 1, scripted LLM, Strings.isNumber)
+  llm-check             connectivity smoke test for the REAL configured LLM (network call)
   bash                  interactive shell
   <cmd...>              run an arbitrary command
 EOF

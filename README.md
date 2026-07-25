@@ -18,6 +18,7 @@ replication (LLM drift makes exact numbers unreachable by design).
 - [FASE_2_MUTANTES.md](FASE_2_MUTANTES.md) — Phase 2: mutant generation (JavaParser) + Mutation Score.
 - [FASE_3_REPARACION.md](FASE_3_REPARACION.md) — Phase 3: behavior repair (Intended Behavior Repair) on the AST.
 - [FASE_4_BUCLE.md](FASE_4_BUCLE.md) — Phase 4: the augmentation loop (Algorithm 1), surviving-mutant feedback.
+- [docs/DECISION_MODELO_LLM.md](docs/DECISION_MODELO_LLM.md) — decision record for the LLM choice (`qwen2.5-coder:14b`) for the real verification run.
 - [THIRD_PARTY.md](THIRD_PARTY.md) / [NOTICE](NOTICE) — provenance and attribution of referenced third-party work.
 - Source-analysis reports (Spanish): [docs/INFORME_ANALISIS_MuTAP.md](docs/INFORME_ANALISIS_MuTAP.md), [docs/INFORME_ARQUITECTURA_CHATTESTER.md](docs/INFORME_ARQUITECTURA_CHATTESTER.md) (moved out of the third-party trees, which are embedded git repos and `.gitignore`d).
 

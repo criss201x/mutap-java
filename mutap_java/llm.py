@@ -82,9 +82,62 @@ class ScriptedLLM:
         return self.fallback
 
 
+class OllamaLLM:
+    """Real local model via Ollama's HTTP API (LLM_PROVIDER=local). Model choice
+    is just a string resolved at request time (LLM_MODEL) -- swapping
+    qwen2.5-coder:14b for :7b or a different family entirely never touches this
+    class, only the env var. See docs/DECISION_MODELO_LLM.md for the model
+    selection and docker-compose.yml for the connectivity design (host-native
+    Ollama reached via network_mode: host, or the containerized alternative).
+
+    Uses stdlib `urllib` only -- one JSON POST call doesn't justify a new
+    dependency.
+    """
+
+    def __init__(self, base_url: str, model: str, temperature: float = 0.0, timeout: int = 120) -> None:
+        self.base_url = base_url.rstrip("/")
+        self.model = model
+        self.temperature = temperature
+        self.timeout = timeout
+
+    def complete(self, system: str, user: str) -> str:
+        import json
+        import urllib.error
+        import urllib.request
+
+        payload = json.dumps(
+            {
+                "model": self.model,
+                "messages": [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+                "stream": False,
+                "options": {"temperature": self.temperature},
+            }
+        ).encode("utf-8")
+
+        req = urllib.request.Request(
+            f"{self.base_url}/api/chat",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.URLError as e:
+            raise RuntimeError(
+                f"could not reach Ollama at {self.base_url} (model={self.model}): {e}. "
+                f"Is the host's `ollama serve` running? See docs/DECISION_MODELO_LLM.md."
+            ) from e
+        return body["message"]["content"]
+
+
 class _DeferredAdapter:
-    """Placeholder for a real provider. Wiring a concrete SDK is a later, env-selected
-    step; the point is that swapping models never touches the orchestrator logic."""
+    """Placeholder for a hosted-API provider (OpenAI/Anthropic/...). Wiring a
+    concrete SDK is a later, env-selected step; the point is that swapping
+    providers never touches the orchestrator logic."""
 
     def __init__(self, provider: str) -> None:
         self.provider = provider
@@ -92,7 +145,8 @@ class _DeferredAdapter:
     def complete(self, system: str, user: str) -> str:
         raise NotImplementedError(
             f"LLM provider '{self.provider}' is not wired yet. Model choice is "
-            f"deferred; use LLM_PROVIDER=fixture, or add the provider's adapter here."
+            f"deferred; use LLM_PROVIDER=fixture or LLM_PROVIDER=local (Ollama), "
+            f"or add this provider's adapter here."
         )
 
 
@@ -101,8 +155,15 @@ def make_llm() -> LLM:
     provider = os.environ.get("LLM_PROVIDER", "fixture").strip().lower()
     if provider == "fixture":
         return FixtureLLM()
-    if provider in {"openai", "anthropic", "local"}:
+    if provider == "local":
+        model = os.environ.get("LLM_MODEL", "").strip()
+        if not model:
+            raise ValueError("LLM_MODEL must be set when LLM_PROVIDER=local (e.g. qwen2.5-coder:14b)")
+        base_url = os.environ.get("LLM_BASE_URL", "http://localhost:11434")
+        temperature = float(os.environ.get("LLM_TEMPERATURE", "0"))
+        return OllamaLLM(base_url=base_url, model=model, temperature=temperature)
+    if provider in {"openai", "anthropic"}:
         return _DeferredAdapter(provider)
     raise ValueError(
-        f"unknown LLM_PROVIDER='{provider}' (use: fixture|openai|anthropic|local)"
+        f"unknown LLM_PROVIDER='{provider}' (use: fixture|local|openai|anthropic)"
     )

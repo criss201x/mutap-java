@@ -1,9 +1,12 @@
 # Single-service core (a reproducible toolchain runner). Compose is used as the
-# envelope that carries env, volumes, locale and network, and leaves room for a
-# future local-LLM service on a shared network. See FASE_0_ENTORNO.md §3.1.
+# envelope that carries env, volumes, locale and network. See FASE_0_ENTORNO.md
+# §3.1 and docs/DECISION_MODELO_LLM.md for the LLM connectivity design.
 #
 # Run from the repo root or with -f docker/docker-compose.yml. Build context is the
 # repo root so the image can COPY our code; third-party trees are bind-mounted RO.
+# Local overrides (LLM_MODEL, OLLAMA_MODELS_HOST_PATH, ...) go in docker/.env
+# (gitignored; see docker/.env.example) -- Compose auto-loads it from this file's
+# directory.
 
 name: mutap-on-chattester
 
@@ -17,10 +20,16 @@ services:
       LANG: en_US.UTF-8
       LC_ALL: en_US.UTF-8
       JAVA_TOOL_OPTIONS: "-Duser.language=en -Duser.country=US"
-      # LLM injection point — deferred. Defaults to the deterministic fixture double.
+      # LLM injection point. Defaults to the deterministic fixture double, which
+      # is all the F0-F4 gates need (fully offline, hermetic). Set LLM_PROVIDER=
+      # local for the real verification run against Ollama -- see
+      # docs/DECISION_MODELO_LLM.md.
       LLM_PROVIDER: "${LLM_PROVIDER:-fixture}"
-      LLM_MODEL: "${LLM_MODEL:-}"
-      LLM_BASE_URL: "${LLM_BASE_URL:-}"
+      LLM_MODEL: "${LLM_MODEL:-qwen2.5-coder:14b}"
+      # http://localhost:11434 assumes network_mode: host below (Option A).
+      # Switch to http://llm:11434 if you activate Option B instead (see the
+      # `llm` service further down).
+      LLM_BASE_URL: "${LLM_BASE_URL:-http://localhost:11434}"
       LLM_API_KEY: "${LLM_API_KEY:-}"
       LLM_TEMPERATURE: "${LLM_TEMPERATURE:-0}"
     volumes:
@@ -31,18 +40,53 @@ services:
       # Dev convenience: live-edit our code without rebuilding (uncomment).
       # - ../mutap_java:/opt/mutap/mutap_java
     working_dir: /opt/mutap
-    networks: [mutap-net]
+    # --- Option A (default): reuse an Ollama already running natively on the
+    # host (GPU-accelerated, already has the models pulled -- this is how the
+    # 14b model was validated). Ollama's default bind is 127.0.0.1:11434
+    # (loopback-only); a container on a bridge network cannot reach that at all
+    # (confirmed: the bridge gateway 172.17.0.1 is a different interface than
+    # loopback, so Ollama would refuse the connection). `network_mode: host`
+    # sidesteps this with ZERO changes to the host's Ollama setup: inside the
+    # container, "localhost:11434" IS the host's loopback. Linux-only (fine,
+    # this project targets Linux); mutually exclusive with `networks:` below.
+    network_mode: host
+    # networks: [mutap-net]   # only if you switch to Option B (network_mode: host removed)
 
-  # Future local LLM service (kept commented until model choice is made).
+  # --- Option B: containerized Ollama, for a machine with no usable host GPU/
+  # Ollama (or where reconfiguring host networking is undesirable). Reuses an
+  # already-downloaded model store via a host path (no re-download of
+  # multi-gigabyte weights) by pointing OLLAMA_MODELS at the bind-mounted
+  # directory -- the "path as an environment variable" pattern.
+  #
+  # To activate: uncomment this service, set OLLAMA_MODELS_HOST_PATH in
+  # docker/.env, remove `network_mode: host` from `runner` and uncomment its
+  # `networks: [mutap-net]` line instead, set LLM_BASE_URL=http://llm:11434.
+  # Note: without nvidia-container-toolkit configured on the Docker daemon,
+  # this runs CPU-only -- noticeably slower than Option A for a 14b model.
+  #
   # llm:
-  #   image: ollama/ollama
+  #   image: ollama/ollama:latest
+  #   environment:
+  #     OLLAMA_MODELS: /models
+  #   volumes:
+  #     - ${OLLAMA_MODELS_HOST_PATH:?set OLLAMA_MODELS_HOST_PATH in docker/.env}:/models
   #   networks: [mutap-net]
-  #   volumes: [ollama:/root/.ollama]
-  #   # then set on runner:  LLM_PROVIDER=local  LLM_BASE_URL=http://llm:11434
+  #   healthcheck:
+  #     test: ["CMD", "ollama", "list"]
+  #     interval: 5s
+  #     timeout: 5s
+  #     retries: 20
+  #   # GPU passthrough (needs nvidia-container-toolkit on the host):
+  #   # deploy:
+  #   #   resources:
+  #   #     reservations:
+  #   #       devices:
+  #   #         - driver: nvidia
+  #   #           count: 1
+  #   #           capabilities: [gpu]
 
 networks:
   mutap-net:
 
 volumes:
   m2-cache:
-  # ollama:
