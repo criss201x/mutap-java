@@ -106,6 +106,12 @@ Al probar la conectividad se descubrió que `docker/entrypoint.sh` tenía `bash|
 - Repetir ≥3 veces por sujeto (práctica de las fuentes) antes de sacar conclusiones cualitativas.
 - El usuario señaló que falta validar el 14B específicamente con el tipo de razonamiento que exige este experimento (identificar inputs que maten mutantes concretos) — eso es precisamente lo que medirá la primera corrida real del bucle de F4.
 
+### 4.7 Logging de llamadas al LLM y punto de entrada de la corrida real (implementado)
+
+`LoggingLLM` (`llm.py`) envuelve de forma transparente cualquier `LLM` y registra cada llamada — `system`, `prompt`, `response`, `elapsed_seconds`, `error` — a `out_dir/llm_calls.jsonl`, sin que `orchestrator.py` sepa que está pasando. Cubre los 3 sitios donde el bucle llama al modelo (prompt inicial, prompt aumentado, reintentos de compile-repair), incluyendo el tercero, que antes no se persistía en ningún archivo.
+
+`run_experiment.py` (comando `run-f4-real`) es el punto de entrada de la corrida científica real: usa `make_llm()` (el proveedor de `docker/.env`) en vez del `ScriptedLLM` de `gate_f4.py`, y **no afirma una tabla fija de pass/fail** — reporta resultados y compara el MS final contra el techo razonado en FASE_4_BUCLE.md §3 (24/27 para `isNumber`), sin exigirlo. Ver [README.md](../README.md) sección "The real experiment run" para los pasos exactos.
+
 ---
 
 *Decisión tomada aplicando los criterios documentados del proyecto (C1-C6) a los candidatos disponibles localmente, y confirmada por el usuario el 2026-07-24. Conectividad diseñada a partir de hechos verificados del host (GPU sin passthrough a Docker, Ollama nativo en 127.0.0.1) e implementada como `network_mode: host`, con la alternativa containerizada documentada para otras máquinas. Verificado end-to-end: `LLM-CHECK OK` contra el modelo real.*

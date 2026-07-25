@@ -106,6 +106,39 @@ The real-LLM run is a later step: model choice is deferred, so the loop is built
 and verified with the scripted double first; wiring a real provider changes only
 the quality of the generated tests, not the machinery.
 
+## The real experiment run (with an actual model)
+
+Model choice, connectivity design (host-native Ollama via `network_mode: host`,
+verified with `LLM-CHECK OK`), and rationale are in
+[docs/DECISION_MODELO_LLM.md](docs/DECISION_MODELO_LLM.md). Prerequisite: Ollama
+running natively on the host (`ollama serve`) with the chosen model pulled.
+
+```bash
+# 0) Start Ollama on the host if it isn't running (separate terminal, or as a
+#    service). Confirm the model is present:
+ollama list | grep qwen2.5-coder
+
+# 1) docker/.env holds your local config (gitignored; copy from .env.example if
+#    missing). Defaults to LLM_PROVIDER=local, LLM_MODEL=qwen2.5-coder:14b.
+cp -n docker/.env.example docker/.env   # first time only
+
+# 2) Rebuild if the image is stale (code changes require this; env changes don't)
+docker compose -f docker/docker-compose.yml build
+
+# 3) Connectivity smoke test (one trivial call, confirms the wiring end to end)
+docker compose -f docker/docker-compose.yml run --rm runner llm-check
+#    -> should print: LLM-CHECK OK (Ns)
+
+# 4) The real augmentation loop against Strings.isNumber. No fixed pass/fail
+#    table (unlike gate-f4): reports rounds.jsonl, final MS, and every LLM call
+#    (prompt/response/timing) logged to llm_calls.jsonl. Repeat this command
+#    (fresh timestamped out dir each time) >=3 times before drawing conclusions.
+docker compose -f docker/docker-compose.yml run --rm runner run-f4-real
+```
+
+If containers were pruned and the image needs a full rebuild, run step 2 first;
+steps 0/1 are host-side and container-independent.
+
 ## Inspecting results
 
 Every gate writes its artifacts under `out/<gate>/<UTC-timestamp>/` (bind-mounted

@@ -323,6 +323,12 @@ mutap_java/
 docker/entrypoint.sh          (+ comando gate-f4)
 ```
 
+### 11.8 Logging de llamadas al LLM (prompt, respuesta, tiempo) y el script de corrida real
+
+Añadido tras cerrar §11.7 (conectividad ya cableada — ver `docs/DECISION_MODELO_LLM.md`): un wrapper transparente `LoggingLLM` en `llm.py` envuelve cualquier `LLM` y registra cada llamada (`system`, `prompt`, `response`, `elapsed_seconds`, `error`) a `out_dir/llm_calls.jsonl`, sin que `orchestrator.py` sepa que está pasando. Esto cubre automáticamente los **3** sitios donde el bucle llama al modelo — prompt inicial, prompt aumentado, y los reintentos de compile-repair (D4.4), este último **no se persistía en ningún archivo hasta ahora**. `gate_f4.py` también envuelve su `ScriptedLLM` con esto, así la evidencia queda con el mismo formato en la compuerta y en la corrida real.
+
+**`run_experiment.py` (comando `run-f4-real`)** es el punto de entrada para la corrida científica real, deliberadamente **distinto** de `gate_f4.py`: usa `make_llm()` (el proveedor configurado por entorno, típicamente `local`/Ollama) en vez de `ScriptedLLM`, y **no afirma una tabla fija de pass/fail** — un modelo real no tiene una trayectoria cerrada como la del doble guionizado (aunque el orden de selección de mutantes sí es determinista, si el modelo mata o no cada uno no lo es). Reporta resultados (`rounds.jsonl`, `loop_result.json`, `llm_calls.jsonl`, `meta.json` con proveedor/modelo) y compara el MS final contra el techo razonado de §3 (24/27 para `isNumber`), sin exigirlo.
+
 ### 11.7 Lo que sigue: la corrida con LLM real (D4.1)
 
 La maquinaria está probada y el conjunto-señal congelado. **Este es el momento de definir el modelo** para la corrida de verificación real.

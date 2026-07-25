@@ -30,6 +30,9 @@ case "$cmd" in
   llm-check)
     exec python3 -m mutap_java.llm_check
     ;;
+  run-f4-real)
+    exec python3 -m mutap_java.run_experiment
+    ;;
   help)
     cat <<'EOF'
 mutap-on-chattester runner
@@ -41,6 +44,8 @@ mutap-on-chattester runner
   gate-f3               behavior repair gate (KEEP/FLIP/REWRITE/DISCARD, Strings.isNumber)
   gate-f4               augmentation loop gate (Algorithm 1, scripted LLM, Strings.isNumber)
   llm-check             connectivity smoke test for the REAL configured LLM (network call)
+  run-f4-real           REAL experiment run: the loop driven by LLM_PROVIDER (no fixed
+                         pass/fail table -- reports results, logs every LLM call)
   bash                  interactive shell
   <cmd...>              run an arbitrary command
 EOF

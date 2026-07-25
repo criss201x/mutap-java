@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from mutap_java import mutation, orchestrator, sandbox, subject
-from mutap_java.llm import ScriptedLLM
+from mutap_java.llm import LoggingLLM, ScriptedLLM
 
 SUBJECT = "Zappos_zappos-json"
 CLASS_NAME = "Strings"
@@ -80,7 +80,7 @@ def main() -> int:
         print(f"  [{'OK' if ok else 'FAIL'}] {label}")
 
     entry = subject.load_entry(repodata_path(), CLASS_NAME, METHOD_NAME)
-    llm = ScriptedLLM(routes=ROUTES, fallback=SEED)
+    llm = LoggingLLM(ScriptedLLM(routes=ROUTES, fallback=SEED), out_dir / "llm_calls.jsonl")
     print(f"== Gate F4: {SUBJECT} :: {CLASS_NAME}.{entry.method_statement} ==")
     print(f"   out: {out_dir}")
 

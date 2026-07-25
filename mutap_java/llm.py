@@ -21,6 +21,54 @@ class LLM(Protocol):
     def complete(self, system: str, user: str) -> str: ...
 
 
+class LoggingLLM:
+    """Transparent wrapper: logs every `.complete()` call (prompt, response,
+    wall-clock time) to a JSONL file, then delegates to `inner`. The wrapped
+    object's contract is unchanged, so orchestrator.py needs no awareness that
+    logging is happening -- wrap once at construction time (gate_f4.py,
+    run_experiment.py) and every call site (initial prompt, augmented prompt,
+    and the compile-repair re-prompts, which previously weren't persisted
+    anywhere at all) gets covered automatically, with no per-call-site
+    bookkeeping in the orchestrator.
+    """
+
+    def __init__(self, inner: LLM, log_path: "str | Path") -> None:
+        self.inner = inner
+        self.log_path = Path(log_path)
+        self.log_path.parent.mkdir(parents=True, exist_ok=True)
+        self._call_index = 0
+
+    def complete(self, system: str, user: str) -> str:
+        import json
+        import time
+        from datetime import datetime, timezone
+
+        self._call_index += 1
+        idx = self._call_index
+        t0 = time.monotonic()
+        response: "str | None" = None
+        error: "str | None" = None
+        try:
+            response = self.inner.complete(system, user)
+            return response
+        except Exception as e:  # noqa: BLE001 -- log the failure, then re-raise unchanged
+            error = str(e)
+            raise
+        finally:
+            elapsed = time.monotonic() - t0
+            record = {
+                "call_index": idx,
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "elapsed_seconds": round(elapsed, 3),
+                "system": system,
+                "prompt": user,
+                "response": response,
+                "error": error,
+            }
+            with open(self.log_path, "a", encoding="utf-8") as f:
+                f.write(json.dumps(record) + "\n")
+
+
 class FixtureLLM:
     """Deterministic LLM double: returns canned Java test methods from `fixtures/`.
 

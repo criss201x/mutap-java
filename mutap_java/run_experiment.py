@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Real experiment run: the augmentation loop (Algorithm 1) driven by the
+configured LLM (LLM_PROVIDER, default 'local' via docker/.env -- see
+docs/DECISION_MODELO_LLM.md for the model choice and connectivity design).
+
+Unlike gate_f4.py (a deterministic, hermetic regression gate using ScriptedLLM
+with a FIXED predicted trajectory), this is the actual scientific run: it
+reports results without asserting a fixed pass/fail table, since a real model's
+exact trajectory over the signal set is not a closed prediction the way the
+scripted double's is. FASE_4_BUCLE.md §3 gives the reasoned ceiling for
+isNumber (24/27 = 0.8889, three equivalent mutants) -- compare the run's final
+MS against it, don't require hitting it exactly; verification here is
+qualitative (did behavior repair fix/discard correctly, did surviving mutants
+get injected into subsequent prompts, did MS rise round to round), matching the
+project's stated goal (PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md).
+
+Every LLM call (initial prompt, augmented prompts, and compile-repair
+re-prompts, which previously weren't persisted anywhere) is logged to
+out_dir/llm_calls.jsonl with the full prompt, response, and wall-clock time
+(LoggingLLM in llm.py) -- orchestrator.py is unaware logging is happening.
+
+Run inside the container: needs Maven, JDK 8, the ChatTester mount, and network
+reaching LLM_BASE_URL. The sources' practice is >=3 repetitions per subject
+before drawing conclusions -- this script starts a fresh, independent run each
+time (new timestamped out_dir), so just invoke it repeatedly.
+"""
+from __future__ import annotations
+
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+from mutap_java import mutation, orchestrator, sandbox, subject
+from mutap_java.llm import LoggingLLM, make_llm
+
+SUBJECT = "Zappos_zappos-json"
+CLASS_NAME = "Strings"
+METHOD_NAME = "isNumber"
+
+
+def repodata_path() -> Path:
+    root = Path(os.environ.get("MUTAP_REPODATA_ROOT", "/opt/thirdparty/ChatTester/RepoData"))
+    return root / f"{SUBJECT}.json"
+
+
+def out_root() -> Path:
+    return Path(os.environ.get("MUTAP_OUT_ROOT", "/opt/mutap/out"))
+
+
+def _new_run_dir() -> Path:
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    d = out_root() / "f4-real" / ts
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def main() -> int:
+    out_dir = _new_run_dir()
+    entry = subject.load_entry(repodata_path(), CLASS_NAME, METHOD_NAME)
+    focal_fqn = f"{entry.package_name}.{CLASS_NAME}"
+
+    provider = os.environ.get("LLM_PROVIDER", "fixture")
+    model = os.environ.get("LLM_MODEL", "")
+    if provider == "fixture":
+        print(
+            "WARNING: LLM_PROVIDER=fixture -- this will just replay the canned seed "
+            "fixture on every round, not a real model. Set LLM_PROVIDER=local in "
+            "docker/.env for the real run (see docs/DECISION_MODELO_LLM.md)."
+        )
+    llm = LoggingLLM(make_llm(), out_dir / "llm_calls.jsonl")
+
+    print(f"== Real run: {SUBJECT} :: {focal_fqn}.{entry.method_statement} ==")
+    print(f"   provider={provider} model={model!r}")
+    print(f"   out: {out_dir}")
+
+    with sandbox.open_subject(SUBJECT) as ws:
+        focal_path = subject.focal_source_path(ws.root, entry.package_name, CLASS_NAME)
+
+        print("-- generating + freezing signal set --")
+        mutants_dir = out_dir / "mutants"
+        raw = mutation.run_mutator(focal_path, entry.method_statement, mutants_dir)
+        deduped = mutation.dedup(raw, mutants_dir)
+        ws.commit("baseline before stillborn filter")
+        checked = mutation.filter_stillborn(ws, mutants_dir, deduped, focal_path, out_dir)
+        signal_set = mutation.build_signal_set(SUBJECT, focal_fqn, entry.method_statement, checked, mutants_dir)
+        (out_dir / "signal_set.json").write_text(json.dumps(signal_set, indent=2), encoding="utf-8")
+        ws.reset()
+        print(
+            f"   {len(signal_set['mutants'])} mutants measured "
+            f"({signal_set['total_generated']} generated, {signal_set['total_stillborn']} stillborn)"
+        )
+
+        print("-- running the augmentation loop (calls the real model; can take a while) --")
+        result = orchestrator.run_loop(
+            ws, entry, signal_set["mutants"], mutants_dir, llm, out_dir, SUBJECT, r_max=10
+        )
+
+    with open(out_dir / "rounds.jsonl", "w", encoding="utf-8") as f:
+        for r in result.rounds:
+            f.write(json.dumps(r) + "\n")
+    (out_dir / "final_suite.java").write_text(result.final_suite_src, encoding="utf-8")
+    (out_dir / "loop_result.json").write_text(
+        json.dumps(
+            {"stop_reason": result.stop_reason, "final_ms": result.final_ms,
+             "final_partition": result.final_partition},
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    meta = {
+        "subject": SUBJECT, "class": CLASS_NAME, "method": METHOD_NAME,
+        "llm_provider": provider, "llm_model": model,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "hostname": os.environ.get("HOSTNAME", "?"),
+    }
+    (out_dir / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+
+    reasoned_ceiling = 24 / 27  # FASE_4_BUCLE.md §3, for isNumber specifically
+    print("\n== Done ==")
+    print(f"   stop_reason = {result.stop_reason}")
+    print(f"   final MS    = {result.final_ms} (reasoned ceiling for isNumber: {reasoned_ceiling:.4f})")
+    print(f"   rounds      = {len(result.rounds)}")
+    print(f"   out         = {out_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
