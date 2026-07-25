@@ -36,6 +36,9 @@ case "$cmd" in
   gate-f5-repair)
     exec python3 -m mutap_java.gate_f5_repair
     ;;
+  diagnostic-prompt-hint)
+    exec python3 -m mutap_java.diagnostic_prompt_hint
+    ;;
   help)
     cat <<'EOF'
 mutap-on-chattester runner
@@ -51,6 +54,8 @@ mutap-on-chattester runner
                          pass/fail table -- reports results, logs every LLM call)
   gate-f5-repair         behavior repair on the 2nd subject (MapUtils.toString, jInstagram):
                          String REWRITE path, amplitude/portability check
+  diagnostic-prompt-hint retest m014/m027 with an enriched prompt (real LLM); diagnostic
+                         evidence for docs/INFORME_EVIDENCIA.md, not a gate
   bash                  interactive shell
   <cmd...>              run an arbitrary command
 EOF
