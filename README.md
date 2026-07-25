@@ -141,8 +141,17 @@ docker compose -f docker/docker-compose.yml run --rm runner run-f4-real
 #     different Maven project, F5's portability check). Expect a thin loop: its
 #     signal set has only 1 mutant, so 0-1 augmentation rounds is normal, not a
 #     failure -- see FASE_5_VERIFICACION.md §2.
-MUTAP_SUBJECT=sachin-handiekar_jInstagram MUTAP_CLASS=MapUtils MUTAP_METHOD=toString \
-  docker compose -f docker/docker-compose.yml run --rm runner run-f4-real
+#
+#     IMPORTANT: Compose only forwards env vars declared in docker-compose.yml's
+#     `environment:` block (MUTAP_SUBJECT/CLASS/METHOD are declared there with
+#     ${VAR:-default} substitution). Just exporting/prefixing a shell var before
+#     `docker compose run` does NOT reach the container by itself, and silently
+#     falls back to the isNumber default instead of erroring -- verified the
+#     hard way on 2026-07-25. Use `-e` instead: it's a literal CLI argument, so
+#     it works reliably regardless of sudo or docker/.env state.
+docker compose -f docker/docker-compose.yml run --rm \
+  -e MUTAP_SUBJECT=sachin-handiekar_jInstagram -e MUTAP_CLASS=MapUtils -e MUTAP_METHOD=toString \
+  runner run-f4-real
 ```
 
 If containers were pruned and the image needs a full rebuild, run step 2 first;

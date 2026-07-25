@@ -180,19 +180,52 @@ mutap_java/
 docker/entrypoint.sh           (+ comando gate-f5-repair)
 ```
 
-### 9.7 Pendiente: las corridas reales (paso 5 del §9 del plan)
+### 9.7 Bug real encontrado ejecutando las corridas: variables de entorno no llegaban al contenedor
 
-Con el código listo y verificado, falta que el usuario ejecute:
+El usuario ejecutó dos corridas de `run-f4-real`, la segunda con `MUTAP_SUBJECT=... MUTAP_CLASS=MapUtils MUTAP_METHOD=toString` **prefijado en el shell**. Ambas corridas terminaron ejecutando `isNumber` — la segunda, sin querer, duplicada. Causa: `docker-compose.yml` solo reenvía al contenedor las variables que declara explícitamente en `environment:` (hasta ese momento, solo las `LLM_*`); exportar una variable en el shell que invoca `docker compose run` **no** la hace llegar al contenedor automáticamente — Compose no es una llamada a subproceso plano. El error era mío: las instrucciones que di no podían funcionar.
+
+**Corregido:** se añadieron `MUTAP_SUBJECT`/`MUTAP_CLASS`/`MUTAP_METHOD` al bloque `environment:` de `docker-compose.yml` (mismo patrón `${VAR:-default}` que las `LLM_*`), y se documentó la forma **robusta ante `sudo`**: pasar `-e MUTAP_SUBJECT=... -e MUTAP_CLASS=... -e MUTAP_METHOD=...` directamente a `docker compose run` (argumento literal de la CLI, no substitución de shell — verificado que funciona independientemente de si se usa `sudo`). Verificado con un chequeo de `echo` sin coste antes de gastar otra corrida real.
+
+Comandos corregidos (§con `-e`, ver README.md):
 ```bash
-# isNumber, ≥3 repeticiones
-MUTAP_SUBJECT=Zappos_zappos-json MUTAP_CLASS=Strings MUTAP_METHOD=isNumber \
-  docker compose -f docker/docker-compose.yml run --rm runner run-f4-real
+# isNumber, ≥3 repeticiones (ya se hizo 2×, ver §9.8)
+docker compose -f docker/docker-compose.yml run --rm runner run-f4-real
 
-# MapUtils.toString, ≥1 repetición (bucle fino esperado: 0-1 rondas, ver §2)
-MUTAP_SUBJECT=sachin-handiekar_jInstagram MUTAP_CLASS=MapUtils MUTAP_METHOD=toString \
-  docker compose -f docker/docker-compose.yml run --rm runner run-f4-real
+# MapUtils.toString, ≥1 repetición -- AÚN PENDIENTE (la corrida anterior fue,
+# sin saberlo, un duplicado de isNumber por el bug de arriba)
+docker compose -f docker/docker-compose.yml run --rm \
+  -e MUTAP_SUBJECT=sachin-handiekar_jInstagram -e MUTAP_CLASS=MapUtils -e MUTAP_METHOD=toString \
+  runner run-f4-real
 ```
-Tras esas corridas: análisis de los artefactos reales (`rounds.jsonl`, `llm_calls.jsonl`) y redacción de `docs/INFORME_EVIDENCIA.md` (§6 del plan).
+
+### 9.8 Análisis de las 2 corridas reales de `isNumber` (14B, `temperature=0`)
+
+Aunque la segunda corrida terminó siendo un duplicado accidental de `isNumber`, **ambas son datos reales válidos** — de hecho, al ser dos corridas independientes con el mismo resultado exacto, confirman que `temperature=0` sí produjo determinismo en este caso.
+
+**Resultado, idéntico en ambas corridas:**
+
+| | |
+|---|---|
+| MS ronda 0 (test inicial del modelo) | 0.75 (18 killed / 24; distinto del MS=0.7407 del fixture de F2 — el modelo generó un test inicial de 10 aserciones, más rico que el fixture de 5) |
+| Trayectoria | 0.75 → 0.7778 (ronda 1) → 0.8148 (ronda 2) → plano (rondas 3-5) |
+| MS final | **0.8148** (22/27) — por debajo del techo razonado 0.8889 (24/27) |
+| Parada | `NO_UNUSED_SURVIVORS` (agotamiento, como se predijo) |
+| Supervivientes finales | `m009, m014, m019, m027, m032` |
+
+**Cruce contra la predicción de F4 §3** (4 matables: m014, m016, m025, m027 · 3 equivalentes: m009, m019, m032):
+
+| Mutante matable | ¿El 14B lo mató? | Cómo |
+|---|---|---|
+| **m016** (`charAt(0) > '-'`) | ✅ Sí, en la ronda 0 | El test inicial del modelo incluye `assertFalse(isNumber(" "))` (un espacio) — un testigo **distinto** al `"+123"` que yo había razonado a mano, pero de la **misma clase de equivalencia** (primer carácter no-dígito con ASCII < `'-'`). El modelo encontró el input asesino **sin que se le mostrara el mutante** |
+| **m025** (`c <= '.'`) | ✅ Sí, en la ronda 2 | **No** por el test escrito *para* m025 — lo mató el test escrito para **m014** (ronda 2), como efecto colateral. Es exactamente el fenómeno que el paper de MuTAP describe (Fig. 3): un test nuevo a veces mata mutantes distintos al que se le mostró |
+| **m014** (`charAt(0) < '-'`) | ❌ No, aun mostrándoselo explícitamente (ronda 2) | El modelo escribió `assertFalse(isNumber("-")); assertFalse(isNumber("--123")); assertFalse(isNumber("123-"))` — identificó correctamente el **área** del código (el manejo de `'-'`), pero exploró variantes de *guiones múltiples/mal colocados*, no la comparación **ordinal** de caracteres (`<` vs `!=`) que la mutación realmente cambia. Ninguna de las 3 aserciones toca un primer-carácter no-dígito distinto de `'-'` con ASCII < 45, que es lo único que expone la mutación |
+| **m027** (`c >= '.'`) | ❌ No, aun mostrándoselo explícitamente (ronda 4) | El modelo escribió `assertTrue(isNumber("123.")); assertFalse(isNumber("123.45.67"))` con el comentario `// This should fail on the mutated version` — mostrando que **creía** haber apuntado al mutante, pero ambos inputs solo usan dígitos y `'.'` literal; ninguno usa una **letra** u otro carácter no-dígito dentro de la cadena, que es lo único que expone que `>=` acepta de más frente a `==` |
+
+**Hallazgo adicional del patrón 1 (más fuerte que cualquier caso de control):** en la ronda 2, la propia aserción del modelo `assertFalse(isNumber("-"))` es **incorrecta** contra el PUT real — `isNumber("-")` es en realidad `true` (un solo guion pasa la primera verificación y el bucle vacío cae al `return true` final). El behavior repair lo detectó y la volteó a `assertTrue(...)` (`FLIP: 1, KEEP: 2` en esa ronda) — de forma orgánica, no en un caso inventado. Es la mejor evidencia posible del patrón 1: el mecanismo corrigiendo una equivocación real del LLM.
+
+**Lectura honesta:** el 14B razona correctamente sobre **qué zona del código cambió** en ambos casos fallidos, pero no siempre realiza el paso de **comparación ordinal de caracteres** (ASCII) necesario para construir el input discriminante — consistente con lo que el usuario anticipó ("falta probarlo con el razonamiento que exige el experimento"). El mecanismo (inyección del mutante, patrón 2; fortalecimiento monótono, patrón 3) funciona exactamente como se diseñó independientemente de si el modelo acierta cada vez — el MS por debajo del techo razonado es información sobre la **capacidad del modelo**, no un fallo del **mecanismo**.
+
+Patrón 2 confirmado también en las corridas reales: el `prompt.txt` de la ronda 2 contiene literalmente el fragmento del método mutado (`mutated_method_src` de m014) en la sección `# Instruction`.
 
 ---
 

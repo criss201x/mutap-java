@@ -32,6 +32,17 @@ services:
       LLM_BASE_URL: "${LLM_BASE_URL:-http://localhost:11434}"
       LLM_API_KEY: "${LLM_API_KEY:-}"
       LLM_TEMPERATURE: "${LLM_TEMPERATURE:-0}"
+      # Which subject run_experiment.py targets (F5). NOTE: Compose only
+      # forwards vars listed HERE -- exporting MUTAP_SUBJECT in your shell
+      # before `docker compose run` does NOT reach the container by itself
+      # (Compose isn't a plain subprocess call). Two ways to actually override
+      # these: edit docker/.env, or pass `-e MUTAP_SUBJECT=... -e MUTAP_CLASS=...
+      # -e MUTAP_METHOD=...` directly on `docker compose run` (works
+      # regardless of sudo, since it's a literal CLI argument, not a shell
+      # env-var substitution of ${...} -- verified 2026-07-25).
+      MUTAP_SUBJECT: "${MUTAP_SUBJECT:-Zappos_zappos-json}"
+      MUTAP_CLASS: "${MUTAP_CLASS:-Strings}"
+      MUTAP_METHOD: "${MUTAP_METHOD:-isNumber}"
     volumes:
       - m2-cache:/root/.m2                                   # warmed once, persists
       - ../out:/opt/mutap/out                                # results survive teardown
