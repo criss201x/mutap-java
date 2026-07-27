@@ -19,6 +19,7 @@ replication (LLM drift makes exact numbers unreachable by design).
 - [FASE_3_REPARACION.md](FASE_3_REPARACION.md) — Phase 3: behavior repair (Intended Behavior Repair) on the AST.
 - [FASE_4_BUCLE.md](FASE_4_BUCLE.md) — Phase 4: the augmentation loop (Algorithm 1), surviving-mutant feedback.
 - [FASE_5_VERIFICACION.md](FASE_5_VERIFICACION.md) — Phase 5: verification (2nd subject, real-LLM runs, evidence report).
+- [FASE_6_ABLACION_ABC.md](FASE_6_ABLACION_ABC.md) — Phase 6: the A/B/C ablation — same trunk, one variable (the strengthening signal), with condition C's semantic critic.
 - [docs/INFORME_EVIDENCIA.md](docs/INFORME_EVIDENCIA.md) — **the project's culminating deliverable**: qualitative evidence report confirming the three verification patterns against real LLM runs on both subjects.
 - [docs/DECISION_MODELO_LLM.md](docs/DECISION_MODELO_LLM.md) — decision record for the LLM choice (`qwen2.5-coder:14b`) for the real verification run.
 - [THIRD_PARTY.md](THIRD_PARTY.md) / [NOTICE](NOTICE) — provenance and attribution of referenced third-party work.
@@ -167,6 +168,45 @@ steps 0/1 are host-side and container-independent.
 # empty-string edge case. Prints F5-REPAIR-GATE PASS (9/9) on success.
 docker compose -f docker/docker-compose.yml run --rm runner gate-f5-repair
 ```
+
+## Phase 6 — the A/B/C ablation (conditions A and C)
+
+One variable changes across the three conditions: the **strengthening signal**.
+The trunk (zero-shot generator + compile-repair) is constant in all three;
+behavior repair is the A ↔ (B, C) frontier; the signal is the only B ↔ C
+difference. Design, decisions and the pre-registered analysis are in
+[FASE_6_ABLACION_ABC.md](FASE_6_ABLACION_ABC.md).
+
+```bash
+# Deterministic gate first (no real model, no cost): condition C's loop end to
+# end with a scripted critic, plus condition A's regression-oracle filter.
+# Verifies that a factually wrong critic proposal is corrected by behavior
+# repair rather than trusted, that the loop stops for the declared reason, and
+# that measurement over the signal set happens post-hoc (the anti-circularity
+# guarantee). Prints GATE-F6-CRITIC PASS (20/20).
+docker compose -f docker/docker-compose.yml run --rm runner gate-f6-critic
+
+# Condition A (real model): single-pass generation, compile-repair only, no
+# behavior repair, no iteration. Reports the regression-violation rate as a
+# first-class metric -- it quantifies what behavior repair contributes.
+docker compose -f docker/docker-compose.yml run --rm runner run-a-real
+
+# Condition C (real model): same trunk as B, but the strengthening signal is a
+# semantic critic that never sees a mutant. Writes critic_audit.md for the
+# manual construct-validity inspection (rubric in FASE_6 §5.2).
+docker compose -f docker/docker-compose.yml run --rm runner run-c-real
+```
+
+Condition **B** is not re-run: its three repetitions from Phase 5
+(`out/f4-real/`) are its data, produced with the same deterministic mutator and
+the same signal set. Both new commands take `-e MUTAP_SUBJECT/CLASS/METHOD`
+exactly like `run-f4-real`.
+
+The critic's isolation is enforced by architecture, not prompt discipline:
+`mutap_java/critic_agent.py` receives only the focal source, the signature and
+the current assertion text, and imports nothing execution- or mutation-related —
+a unit test asserts that import list mechanically, so crossing the barrier is a
+test failure rather than a code-review oversight.
 
 ## Inspecting results
 
