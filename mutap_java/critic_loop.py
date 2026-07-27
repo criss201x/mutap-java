@@ -269,6 +269,7 @@ def run_critic_loop(
                                error=cr.last_error)
             rounds.append(
                 {"round": i, "source": "critic", "n_proposed": n_proposed, "n_accepted": 0,
+                 "n_duplicates": len(duplicates),
                  "dimensions": [p.dimension for p in assessment.proposals],
                  "issues": [p.issue for p in assessment.proposals],
                  "proposals": [p.to_json() for p in assessment.proposals],

@@ -153,6 +153,36 @@ def main() -> int:
         check("audit states the classification rubric", "**S**" in body and "**V**" in body)
         check("audit omits the non-critic round 0", "## Round 0" not in body)
 
+    # A FIXPOINT round can carry a MIX of fresh (attempted) and duplicate
+    # (dropped, never sent to the trunk) proposals -- the audit must flag the
+    # duplicates so a reader isn't confused by a "repairs" count smaller than
+    # the "proposals" count with no explanation.
+    fixpoint_result = CriticLoopResult(
+        rounds=[
+            {"round": 1, "source": "critic", "n_proposed": 2, "n_accepted": 0,
+             "n_duplicates": 1,
+             "proposals": [
+                 {"dimension": "edge_case", "issue": "fresh one",
+                  "assertion": "assertTrue(f());"},
+                 {"dimension": "postcondition", "issue": "already covered",
+                  "assertion": "assertFalse(g());"},
+             ],
+             "compile_error": "cannot find symbol",
+             "repairs": []}
+        ],
+        stop_reason="CRITIC_FIXPOINT", n_proposed_total=2, n_accepted_total=0,
+        n_duplicate_total=1,
+    )
+    with tempfile.TemporaryDirectory() as td:
+        audit = Path(td) / "critic_audit.md"
+        critic_loop.write_audit(fixpoint_result, audit)
+        body = audit.read_text(encoding="utf-8")
+        check("FIXPOINT round shows both proposals, not '_No proposals._'",
+              "fresh one" in body and "already covered" in body)
+        check("FIXPOINT round flags the duplicate that was dropped",
+              "already in the suite and were dropped" in body)
+        check("FIXPOINT round reports the compile failure", "never compiled" in body)
+
     failed = [label for label, ok in checks if not ok]
     for label, ok in checks:
         print(f"  [{'OK' if ok else 'FAIL'}] {label}")
