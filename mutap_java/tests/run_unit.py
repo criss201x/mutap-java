@@ -12,7 +12,7 @@ TESTS_DIR = Path(__file__).parent
 MODULES = [
     "test_model", "test_surefire", "test_shell", "test_maven_timeout",
     "test_mutation_score", "test_behavior_repair", "test_prompts", "test_orchestrator",
-    "test_llm_routing", "test_logging_llm",
+    "test_llm_routing", "test_logging_llm", "test_critic_agent", "test_critic_loop",
 ]
 
 
