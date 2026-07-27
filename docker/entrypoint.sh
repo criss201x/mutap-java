@@ -39,6 +39,15 @@ case "$cmd" in
   diagnostic-prompt-hint)
     exec python3 -m mutap_java.diagnostic_prompt_hint
     ;;
+  gate-f6-critic)
+    exec python3 -m mutap_java.gate_f6_critic
+    ;;
+  run-a-real)
+    exec python3 -m mutap_java.run_a
+    ;;
+  run-c-real)
+    exec python3 -m mutap_java.run_c
+    ;;
   help)
     cat <<'EOF'
 mutap-on-chattester runner
@@ -56,6 +65,12 @@ mutap-on-chattester runner
                          String REWRITE path, amplitude/portability check
   diagnostic-prompt-hint retest m014/m027 with an enriched prompt (real LLM); diagnostic
                          evidence for docs/INFORME_EVIDENCIA.md, not a gate
+  gate-f6-critic         F6 ablation gate: condition C's loop with a scripted critic
+                         (no real model) + condition A's regression-oracle filter
+  run-a-real             REAL run, condition A: single-pass generation, compile-repair
+                         only, no behavior repair, no iteration (F6 baseline)
+  run-c-real             REAL run, condition C: same trunk as B, but the strengthening
+                         signal is the semantic critic (never sees mutants)
   bash                  interactive shell
   <cmd...>              run an arbitrary command
 EOF

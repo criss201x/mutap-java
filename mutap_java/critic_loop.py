@@ -1,0 +1,325 @@
+"""Condition C's loop: the same shape as B's `orchestrator.run_loop`, changing
+ONLY the source of the strengthening signal.
+
+    B:  take an unused surviving mutant -> inject it into the prompt -> the model
+        writes a test -> compile-repair -> behavior repair vs the pristine PUT ->
+        append to the suite -> re-measure the signal set
+    C:  ask the critic about (focal method, current assertions) -> proposed
+        assertions -> compile-repair -> behavior repair vs the pristine PUT ->
+        append to the suite -> (no measurement: C never sees MS)
+
+Everything outside the signal is deliberately the SAME code as B, not a
+reimplementation: `orchestrator.compile_repair`, `orchestrator.extract_method`,
+`orchestrator.rename_test_method`, `behavior_repair.repair`, `shell`, `subject`,
+`maven.compile_only`. The two conditions therefore differ in one variable, and
+the trunk's guarantees (in particular the regression-oracle invariant) hold
+identically in both.
+
+This module does NOT import `mutation` or `mutation_score`: measurement over the
+signal set is a separate, post-hoc step (`measure_suite.py`), which is what makes
+C's evaluation non-circular by construction -- it is scored on mutants it never
+saw. See FASE_6_ABLACION_ABC.md §3.4 and §4.
+"""
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from enum import Enum
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+from mutap_java import behavior_repair, critic_agent, maven, orchestrator, prompts, shell, subject
+from mutap_java.model import RepairAction
+
+if TYPE_CHECKING:
+    from mutap_java.sandbox import Workspace
+    from mutap_java.subject import FocalMethodEntry
+
+
+class CriticStopReason(str, Enum):
+    """Explicit analogues of B's StopReason, so the iteration budget is
+    comparable between conditions rather than incidentally different."""
+
+    NO_PROPOSALS = "CRITIC_NO_PROPOSALS"  # analogue of NO_UNUSED_SURVIVORS: signal exhausted
+    FIXPOINT = "CRITIC_FIXPOINT"  # proposed, but nothing survived the trunk -- at
+    # temperature=0 with an unchanged suite the next call would be identical, so
+    # iterating would only repeat (determinism verified 3/3 in B)
+    ROUND_BUDGET = "ROUND_BUDGET"  # same safety cap as B
+    PARSE_ERROR = "CRITIC_PARSE_ERROR"  # malformed critic output: visible degradation
+    # (the D4.4 pattern), never silently treated as "no proposals"
+
+
+@dataclass
+class CriticLoopResult:
+    rounds: list = field(default_factory=list)
+    stop_reason: str = ""
+    final_suite_src: str = ""
+    suite_methods: list = field(default_factory=list)
+    n_proposed_total: int = 0
+    n_accepted_total: int = 0
+
+    @property
+    def intervention_rate(self) -> "float | None":
+        """Accepted / proposed over the whole run. The anti-circularity
+        diagnostic of FASE_6_ABLACION_ABC.md §5.3: ~0 means C collapsed to A."""
+        if self.n_proposed_total == 0:
+            return None
+        return self.n_accepted_total / self.n_proposed_total
+
+
+def current_assertions_text(suite_methods: list) -> str:
+    """What the critic is shown as "the current assertions": the test methods
+    themselves, exactly as they stand in the suite file. This is suite state, the
+    same thing a human reviewer opening the file would read -- not provenance."""
+    return "\n\n".join(suite_methods)
+
+
+def run_critic_loop(
+    ws: "Workspace",
+    entry: "FocalMethodEntry",
+    llm,
+    out_dir: Path,
+    subject_name: str,
+    r_max: int = 10,
+) -> CriticLoopResult:
+    suite_class = shell.test_class_name(entry.class_name)
+    probe_class = entry.class_name + "ProbeTest"
+
+    rounds: list = []
+    suite_methods: list = []
+    n_proposed_total = 0
+    n_accepted_total = 0
+    critic_log = out_dir / "critic_calls.jsonl"
+    critic_log.parent.mkdir(parents=True, exist_ok=True)
+
+    def write_suite(methods: list) -> None:
+        rendered = shell.render_shell(entry.package_name, suite_class, entry.test_import)
+        path = subject.test_source_path(ws.root, entry.package_name, suite_class)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(shell.inject(rendered, "\n\n".join(methods)), encoding="utf-8")
+
+    def refine(candidate_method: str, round_dir: Path, method_name: str):
+        """The trunk, verbatim from B: compile-repair (syntactic, D6.2) then
+        behavior repair against the PRISTINE PUT (semantic, D4.2)."""
+
+        def compile_fn(candidate: str) -> tuple:
+            trial = list(suite_methods) + [candidate]
+            rendered = shell.render_shell(entry.package_name, suite_class, entry.test_import)
+            path = subject.test_source_path(ws.root, entry.package_name, suite_class)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(shell.inject(rendered, "\n\n".join(trial)), encoding="utf-8")
+            ok, log = maven.compile_only(ws.root, round_dir / "compile_repair")
+            err = "" if ok else (log.read_text(encoding="utf-8")[-1500:] if log.exists() else "compile failed")
+            return ok, err
+
+        def reprompt_fn(candidate: str, error: str) -> str:
+            fix_prompt = (
+                f"# Test method\n{candidate}\n\n# Compiler error\n{error}\n\n"
+                "# Instruction\nRepair the test method so it compiles. Return only the "
+                "test method, enclosed in ``` ```."
+            )
+            return orchestrator.rename_test_method(
+                orchestrator.extract_method(llm.complete(orchestrator.SYSTEM_REPAIR, fix_prompt)),
+                method_name,
+            )
+
+        cr = orchestrator.compile_repair(candidate_method, compile_fn, reprompt_fn, budget=2)
+        ws.reset()
+        if cr.test is None:
+            return behavior_repair.RepairResult(iut_src=None, records=[], regenerate=True), cr
+
+        rr = behavior_repair.repair(
+            cr.test, ws, entry.package_name, probe_class, round_dir / "repair", subject_name,
+            test_import=entry.test_import,
+        )
+        return rr, cr
+
+    # ---- round 0: identical generation to A and B (shared trunk) ----
+    round0_dir = out_dir / "round_0"
+    round0_dir.mkdir(parents=True, exist_ok=True)
+    prompt0 = prompts.initial_prompt(
+        entry.package_name, entry.class_name, entry.method_statement, entry.method_body
+    )
+    (round0_dir / "prompt.txt").write_text(prompt0, encoding="utf-8")
+    resp0 = llm.complete(orchestrator.SYSTEM_WRITE, prompt0)
+    (round0_dir / "response.java").write_text(resp0, encoding="utf-8")
+
+    method0 = orchestrator.rename_test_method(orchestrator.extract_method(resp0), "test_round_0")
+    rr0, _ = refine(method0, round0_dir, "test_round_0")
+    if rr0.iut_src is None:
+        raise RuntimeError("round 0 produced no usable IUT (initial generation failed)")
+    suite_methods.append(rr0.iut_src)
+    write_suite(suite_methods)
+    ws.commit("round 0: IUT")
+    rounds.append(
+        {
+            "round": 0,
+            "source": "initial_generation",
+            "n_proposed": None,
+            "n_accepted": 1,
+            "repairs": [r.to_json() for r in rr0.records],
+        }
+    )
+
+    # ---- critic rounds ----
+    i = 1
+    stop_reason = CriticStopReason.ROUND_BUDGET
+    while True:
+        if i >= r_max:
+            stop_reason = CriticStopReason.ROUND_BUDGET
+            break
+
+        round_dir = out_dir / f"round_{i}"
+        round_dir.mkdir(parents=True, exist_ok=True)
+
+        context = critic_agent.build_critic_context(
+            focal_method_source=entry.method_body,
+            focal_method_signature=entry.method_statement,
+            current_assertions=current_assertions_text(suite_methods),
+        )
+        (round_dir / "critic_prompt.txt").write_text(context, encoding="utf-8")
+
+        raw = llm.complete_structured(
+            critic_agent.SYSTEM_CRITIC, context, critic_agent.ASSESSMENT_SCHEMA
+        )
+        (round_dir / "critic_response.json").write_text(raw, encoding="utf-8")
+
+        try:
+            assessment = critic_agent.parse_assessment(raw)
+        except ValueError as e:
+            rounds.append({"round": i, "source": "critic", "error": str(e), "n_proposed": 0, "n_accepted": 0})
+            _append_critic_log(critic_log, i, raw, None, 0, 0, error=str(e))
+            stop_reason = CriticStopReason.PARSE_ERROR
+            break
+
+        n_proposed = len(assessment.proposals)
+        n_proposed_total += n_proposed
+
+        if assessment.is_empty:
+            _append_critic_log(critic_log, i, raw, assessment, 0, 0)
+            rounds.append(
+                {"round": i, "source": "critic", "n_proposed": 0, "n_accepted": 0,
+                 "rejected": assessment.rejected}
+            )
+            stop_reason = CriticStopReason.NO_PROPOSALS
+            break
+
+        method_name = f"test_critic_round_{i}"
+        candidate = critic_agent.wrap_as_test_method(assessment.proposals, method_name)
+        (round_dir / "candidate.java").write_text(candidate, encoding="utf-8")
+
+        rr, cr = refine(candidate, round_dir, method_name)
+
+        if rr.iut_src is None:
+            # Proposed, but nothing survived compile-repair + behavior repair.
+            # The suite is unchanged, so at temperature=0 the next critic call
+            # would receive an identical prompt and answer identically.
+            _append_critic_log(critic_log, i, raw, assessment, n_proposed, 0,
+                               error=cr.last_error)
+            rounds.append(
+                {"round": i, "source": "critic", "n_proposed": n_proposed, "n_accepted": 0,
+                 "dimensions": [p.dimension for p in assessment.proposals],
+                 "compile_error": cr.last_error, "repairs": [r.to_json() for r in rr.records],
+                 "rejected": assessment.rejected}
+            )
+            stop_reason = CriticStopReason.FIXPOINT
+            break
+
+        # Accepted = survived behavior repair. Counted from the repair ACTION, not
+        # from `assertion_final` (a best-effort annotation that can be None even
+        # for a kept assertion). Empty records means the splitter found no
+        # assertion to judge, in which case the method passed through whole.
+        if rr.records:
+            n_accepted = sum(1 for r in rr.records if r.action != RepairAction.DISCARD)
+        else:
+            n_accepted = len(assessment.proposals)
+        n_accepted_total += n_accepted
+
+        # D6.5 append-only: never edit or delete an existing @Test method.
+        suite_methods.append(rr.iut_src)
+        write_suite(suite_methods)
+        ws.commit(f"round {i}: +critic AUT")
+
+        _append_critic_log(critic_log, i, raw, assessment, n_proposed, n_accepted)
+        rounds.append(
+            {"round": i, "source": "critic", "n_proposed": n_proposed, "n_accepted": n_accepted,
+             "dimensions": [p.dimension for p in assessment.proposals],
+             "issues": [p.issue for p in assessment.proposals],
+             "proposals": [p.to_json() for p in assessment.proposals],
+             "repairs": [r.to_json() for r in rr.records],
+             "rejected": assessment.rejected}
+        )
+        i += 1
+
+    rendered = shell.render_shell(entry.package_name, suite_class, entry.test_import)
+    final_suite = shell.inject(rendered, "\n\n".join(suite_methods))
+    return CriticLoopResult(
+        rounds=rounds,
+        stop_reason=stop_reason.value,
+        final_suite_src=final_suite,
+        suite_methods=suite_methods,
+        n_proposed_total=n_proposed_total,
+        n_accepted_total=n_accepted_total,
+    )
+
+
+def _append_critic_log(path: Path, round_i, raw, assessment, n_proposed, n_accepted, error=None) -> None:
+    record = {
+        "round": round_i,
+        "raw_response": raw,
+        "n_proposals": n_proposed,
+        "n_accepted": n_accepted,
+        "dimensions": [p.dimension for p in assessment.proposals] if assessment else [],
+        "error": error,
+    }
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record) + "\n")
+
+
+def write_audit(result: CriticLoopResult, path: Path) -> None:
+    """The document the researcher reads for the construct-validity inspection
+    (FASE_6_ABLACION_ABC.md §5): one entry per intervention, with the dimension,
+    the critic's own words, the proposed assertion, and what the trunk did with
+    it. Generated automatically so the inspection is over the full record rather
+    than over whatever happened to be pasted into a report.
+    """
+    lines = [
+        "# Critic audit trail",
+        "",
+        "Manual construct-validity inspection (FASE_6_ABLACION_ABC.md §5.2). Classify",
+        "each `issue` below as **S** (semantic: purpose, postconditions, domain",
+        "boundaries, assertion triviality), **V** (leaked execution values), or **M**",
+        "(mutant-shaped reasoning). Criterion: 100% S.",
+        "",
+        f"- stop reason: `{result.stop_reason}`",
+        f"- proposals: {result.n_proposed_total} proposed, {result.n_accepted_total} accepted",
+        f"- intervention rate: {result.intervention_rate}",
+        "",
+    ]
+    for rec in result.rounds:
+        if rec.get("source") != "critic":
+            continue
+        lines.append(f"## Round {rec['round']}")
+        lines.append("")
+        proposals = rec.get("proposals") or []
+        if not proposals:
+            lines.append(f"_No proposals._ (n_proposed={rec.get('n_proposed')})")
+            if rec.get("error"):
+                lines.append(f"Error: `{rec['error']}`")
+            lines.append("")
+            continue
+        for p in proposals:
+            lines.append(f"- **dimension:** `{p['dimension']}`")
+            lines.append(f"  - **issue:** {p['issue']}")
+            lines.append(f"  - **assertion:** `{p['assertion']}`")
+        repairs = rec.get("repairs") or []
+        if repairs:
+            lines.append("")
+            lines.append("  Trunk outcome (behavior repair):")
+            for r in repairs:
+                lines.append(
+                    f"  - `{r['assertion_original']}` -> **{r['action']}**"
+                    + (f" (new value: `{r['new_value']}`)" if r.get("new_value") is not None else "")
+                )
+        lines.append("")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")

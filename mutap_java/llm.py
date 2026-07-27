@@ -21,6 +21,17 @@ class LLM(Protocol):
     def complete(self, system: str, user: str) -> str: ...
 
 
+@runtime_checkable
+class StructuredLLM(Protocol):
+    """Extra capability the F6 critic needs: a completion constrained to a JSON
+    schema. Kept as a SEPARATE protocol so `complete()` and every existing caller
+    (the whole B pipeline) are untouched -- a provider that can't do structured
+    output still satisfies `LLM` and still runs B. See FASE_6_ABLACION_ABC.md §3.3.
+    """
+
+    def complete_structured(self, system: str, user: str, schema: dict) -> str: ...
+
+
 class LoggingLLM:
     """Transparent wrapper: logs every `.complete()` call (prompt, response,
     wall-clock time) to a JSONL file, then delegates to `inner`. The wrapped
@@ -38,7 +49,7 @@ class LoggingLLM:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         self._call_index = 0
 
-    def complete(self, system: str, user: str) -> str:
+    def _logged(self, kind: str, system: str, user: str, call) -> str:
         import json
         import time
         from datetime import datetime, timezone
@@ -49,7 +60,7 @@ class LoggingLLM:
         response: "str | None" = None
         error: "str | None" = None
         try:
-            response = self.inner.complete(system, user)
+            response = call()
             return response
         except Exception as e:  # noqa: BLE001 -- log the failure, then re-raise unchanged
             error = str(e)
@@ -58,6 +69,7 @@ class LoggingLLM:
             elapsed = time.monotonic() - t0
             record = {
                 "call_index": idx,
+                "kind": kind,
                 "timestamp": datetime.now(timezone.utc).isoformat(),
                 "elapsed_seconds": round(elapsed, 3),
                 "system": system,
@@ -67,6 +79,25 @@ class LoggingLLM:
             }
             with open(self.log_path, "a", encoding="utf-8") as f:
                 f.write(json.dumps(record) + "\n")
+
+    def complete(self, system: str, user: str) -> str:
+        return self._logged("text", system, user, lambda: self.inner.complete(system, user))
+
+    def complete_structured(self, system: str, user: str, schema: dict) -> str:
+        """Delegates to the wrapped model's structured mode (F6's critic), logged
+        in the same JSONL with kind="structured". Raises if the wrapped provider
+        lacks the capability rather than silently falling back to unconstrained
+        text, which would defeat the point of asking for a schema."""
+        inner = self.inner
+        if not hasattr(inner, "complete_structured"):
+            raise TypeError(
+                f"{type(inner).__name__} does not support structured output "
+                f"(needed by the F6 critic); use a provider that implements "
+                f"complete_structured (e.g. OllamaLLM)."
+            )
+        return self._logged(
+            "structured", system, user, lambda: inner.complete_structured(system, user, schema)
+        )
 
 
 class FixtureLLM:
@@ -130,6 +161,34 @@ class ScriptedLLM:
         return self.fallback
 
 
+class ScriptedCritic:
+    """Deterministic double for the F6 critic loop: `complete()` delegates to an
+    inner LLM (the initial generation and any compile-repair re-prompts are plain
+    text, exactly as in B), while `complete_structured()` replays canned JSON
+    assessments in order -- one per round -- and then returns an empty assessment
+    forever, which is the loop's natural CRITIC_NO_PROPOSALS stop.
+
+    Keyed by call order rather than by prompt substring (ScriptedLLM's approach):
+    the critic's prompt changes every round only through the accumulated
+    assertions, so ordering is the honest key here. See FASE_6_ABLACION_ABC.md §6.2.
+    """
+
+    EMPTY = '{"assessment": []}'
+
+    def __init__(self, inner: LLM, assessments: "list[str]") -> None:
+        self.inner = inner
+        self.assessments = list(assessments)
+        self.structured_calls = 0
+
+    def complete(self, system: str, user: str) -> str:
+        return self.inner.complete(system, user)
+
+    def complete_structured(self, system: str, user: str, schema: dict) -> str:
+        i = self.structured_calls
+        self.structured_calls += 1
+        return self.assessments[i] if i < len(self.assessments) else self.EMPTY
+
+
 class OllamaLLM:
     """Real local model via Ollama's HTTP API (LLM_PROVIDER=local). Model choice
     is just a string resolved at request time (LLM_MODEL) -- swapping
@@ -148,22 +207,24 @@ class OllamaLLM:
         self.temperature = temperature
         self.timeout = timeout
 
-    def complete(self, system: str, user: str) -> str:
+    def _chat(self, system: str, user: str, fmt: "dict | None") -> str:
         import json
         import urllib.error
         import urllib.request
 
-        payload = json.dumps(
-            {
-                "model": self.model,
-                "messages": [
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": user},
-                ],
-                "stream": False,
-                "options": {"temperature": self.temperature},
-            }
-        ).encode("utf-8")
+        body_dict = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            "stream": False,
+            "options": {"temperature": self.temperature},
+        }
+        if fmt is not None:
+            body_dict["format"] = fmt
+
+        payload = json.dumps(body_dict).encode("utf-8")
 
         req = urllib.request.Request(
             f"{self.base_url}/api/chat",
@@ -180,6 +241,18 @@ class OllamaLLM:
                 f"Is the host's `ollama serve` running? See docs/DECISION_MODELO_LLM.md."
             ) from e
         return body["message"]["content"]
+
+    def complete(self, system: str, user: str) -> str:
+        return self._chat(system, user, fmt=None)
+
+    def complete_structured(self, system: str, user: str, schema: dict) -> str:
+        """Constrained decoding via Ollama's `format` parameter (a JSON schema).
+        The response content is then a JSON document, so no regex extraction is
+        needed -- deliberately NOT the fenced-code-block scraping the B pipeline
+        inherited from the 2023-era sources, which docs/INFORME_EVIDENCIA.md §7
+        flagged as an identified-but-unadopted improvement. F6's critic is new
+        code with no fidelity debt, so it starts structured (D6.4)."""
+        return self._chat(system, user, fmt=schema)
 
 
 class _DeferredAdapter:
