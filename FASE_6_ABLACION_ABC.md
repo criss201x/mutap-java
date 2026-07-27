@@ -4,6 +4,8 @@ Companion de [PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md](PLAN_MIGRACION_MUTAP_EN_CHA
 
 **Compuerta de salida de F6:** (1) `GATE-F6-CRITIC PASS` con crítico guionizado (mecánica del bucle C verificada sin modelo real y sin mutantes en el bucle); (2) corridas reales de A y C sobre el sujeto piloto (`Strings.isNumber`), ≥3 repeticiones cada una; (3) protocolo de inspección manual de validez de constructo **ejecutado y documentado** (no solo definido); (4) informe comparativo A/B/C con la matriz por-mutante pre-registrada en §5.4.
 
+> **F6 COMPLETADA (2026-07-27).** Las cuatro compuertas se cumplieron: `GATE-F6-CRITIC PASS (24/24)`; 3 repeticiones de A y de C sobre ambos sujetos; inspección manual de las 39 intervenciones del crítico (39/39 semánticas); y el informe comparativo en **[docs/INFORME_ABLACION_ABC.md](docs/INFORME_ABLACION_ABC.md)**. Resultado principal: **patrón cruzado** — C mata `m014` (que B nunca mató, ni mostrándoselo) y falla en `m025` (que B mata siempre), lo que respalda **combinar** ambas señales, no sustituir una por otra. Detalle de lo hallado durante la ejecución en §10.
+
 ---
 
 ## 1. Objetivo y pregunta empírica
@@ -305,6 +307,19 @@ Las secciones 1-9 planifican F6; esta narra qué se construyó y qué quedó ver
 - **Sin regresión:** unit (197 chequeos, 12 suites) y las 5 compuertas previas (F1 10/10, F2 8/8, F3 10/10, F4 10/10, F5-repair 9/9) siguen verdes con la extensión de `llm.py` activa — que es aditiva por diseño, así que esto confirma que B quedó intacto.
 
 Añadido sobre el plan durante la implementación: la parada `CRITIC_PARSE_ERROR` (§3.4) y el registro de propuestas rechazadas por inutilizables (`rejected` en `rounds.jsonl`), ambos por el mismo criterio de degradación visible.
+
+### 10.1 Ejecución de las corridas reales — qué encontró el piloto
+
+El piloto de §7 cumplió exactamente su función: encontró **dos modos de fallo** que habrían producido conclusiones falsas, ambos en el bucle de C (el prompt nunca se tocó, sigue en v1).
+
+1. **C no tenía regla de no-reutilización.** Re-proponía aserciones ya presentes y gastaba su presupuesto en ellas (`assertFalse(isNumber("123 "))` acabó 7 veces en la suite), con una tasa de intervención de 1.0 que parecía sana. Es una asimetría frente a B, que sí prohíbe reutilizar una señal (D4.3). El arreglo **bajó** el puntaje de C (0.8519 → 0.8148): las muertes extra venían de que el bucle perturbaba su propio prompt con métodos redundantes.
+2. **Colisión posterior al reparo.** Una propuesta textualmente nueva puede convertirse, tras un `FLIP` del behavior repair, en texto ya presente. Se cerró con `CRITIC_REDUNDANT_AFTER_REPAIR` y la repetición afectada se re-corrió completa.
+
+Ambos mecanismos quedan reproducidos de forma determinista en `gate_f6_critic.py`, que pasó de 20/20 a **24/24** chequeos.
+
+**Hallazgo no anticipado por el plan:** la salida estructurada (D6.4) **no es reproducible entre cargas del modelo**, aislado con un control de una sola variable (mismo prompt, mismas descargas forzadas: la ruta estructurada divergió, la de texto plano no). Esto invalida la expectativa de §2.1 de que C sería determinista como B, y convierte las ≥3 repeticiones en genuinamente necesarias. Documentado en [INFORME_ABLACION_ABC.md §5](docs/INFORME_ABLACION_ABC.md).
+
+**Validez de constructo: criterio cumplido.** 39/39 intervenciones clasificadas como **S**; cero fugas de valores de ejecución, cero razonamiento en forma de mutante.
 
 ---
 
