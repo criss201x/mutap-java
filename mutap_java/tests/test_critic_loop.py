@@ -48,6 +48,28 @@ def main() -> int:
     check("rate 0.0 when proposals all died in the trunk -- C collapsed to A",
           CriticLoopResult(n_proposed_total=4, n_accepted_total=0).intervention_rate == 0.0)
 
+    # --- the no-reuse rule (analogue of B's D4.3), added after the first pilot ---
+    check("ONLY_DUPLICATES is its own stop reason",
+          CriticStopReason.ONLY_DUPLICATES.value == "CRITIC_ONLY_DUPLICATES")
+    check("normalization ignores indentation",
+          critic_loop.normalize_assertion("   assertTrue(x());  ")
+          == critic_loop.normalize_assertion("assertTrue(x());"))
+    check("normalization ignores a trailing semicolon",
+          critic_loop.normalize_assertion("assertTrue(x())")
+          == critic_loop.normalize_assertion("assertTrue(x());"))
+    # The pilot's actual failure mode: the same assertion re-proposed verbatim.
+    check("an identical re-proposal normalizes to the same key",
+          critic_loop.normalize_assertion('    assertFalse(Strings.isNumber("123 "));')
+          == critic_loop.normalize_assertion('assertFalse(Strings.isNumber("123 "))'))
+    # Must NOT over-normalize: a space inside a string literal is a different test.
+    check("a space inside a string literal is NOT normalized away",
+          critic_loop.normalize_assertion('assertFalse(Strings.isNumber("123 "));')
+          != critic_loop.normalize_assertion('assertFalse(Strings.isNumber("123"));'))
+    check("duplicates are excluded from the numerator, so a repetitive critic "
+          "shows a low rate rather than a misleading 1.0",
+          CriticLoopResult(n_proposed_total=27, n_accepted_total=9,
+                           n_duplicate_total=18).intervention_rate == 1 / 3)
+
     # --- what the critic is shown as "current assertions" is suite text only ---
     text = critic_loop.current_assertions_text(["@Test\npublic void a() { x(); }",
                                                 "@Test\npublic void b() { y(); }"])

@@ -96,6 +96,7 @@ def main() -> int:
                 "n_rounds": len(result.rounds),
                 "n_proposed_total": result.n_proposed_total,
                 "n_accepted_total": result.n_accepted_total,
+                "n_duplicate_total": result.n_duplicate_total,
                 "intervention_rate": result.intervention_rate,
                 "ms": measurement.ms,
             },
@@ -121,6 +122,8 @@ def main() -> int:
     print(f"   rounds             = {len(result.rounds)}")
     print(f"   proposed/accepted  = {result.n_proposed_total}/{result.n_accepted_total} "
           f"(intervention rate: {result.intervention_rate})")
+    print(f"   duplicates dropped = {result.n_duplicate_total} (re-proposals of assertions "
+          f"already in the suite)")
     print(f"   regression check   = {len(v.invalid_methods)}/{v.n_total} violations "
           f"(expected 0: behavior repair guarantees it)")
     print(f"   MS                 = {measurement.ms}")

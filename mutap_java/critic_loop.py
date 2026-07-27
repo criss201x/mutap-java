@@ -41,6 +41,11 @@ class CriticStopReason(str, Enum):
     comparable between conditions rather than incidentally different."""
 
     NO_PROPOSALS = "CRITIC_NO_PROPOSALS"  # analogue of NO_UNUSED_SURVIVORS: signal exhausted
+    ONLY_DUPLICATES = "CRITIC_ONLY_DUPLICATES"  # the precise analogue of B's
+    # no-reuse rule (D4.3: a mutant seeds at most one round, tracked in `used`).
+    # Without it C re-proposes assertions already in the suite and burns its round
+    # budget on them, which makes the budget incomparable between conditions --
+    # observed in the first pilot, where rounds 4-9 repeated round 3 verbatim.
     FIXPOINT = "CRITIC_FIXPOINT"  # proposed, but nothing survived the trunk -- at
     # temperature=0 with an unchanged suite the next call would be identical, so
     # iterating would only repeat (determinism verified 3/3 in B)
@@ -57,14 +62,28 @@ class CriticLoopResult:
     suite_methods: list = field(default_factory=list)
     n_proposed_total: int = 0
     n_accepted_total: int = 0
+    n_duplicate_total: int = 0  # proposals dropped as already present in the suite
 
     @property
     def intervention_rate(self) -> "float | None":
         """Accepted / proposed over the whole run. The anti-circularity
-        diagnostic of FASE_6_ABLACION_ABC.md §5.3: ~0 means C collapsed to A."""
+        diagnostic of FASE_6_ABLACION_ABC.md §5.3: ~0 means C collapsed to A.
+
+        Duplicates are excluded from the numerator by construction (they are
+        never accepted) but counted in the denominator, so a critic that mostly
+        repeats itself shows a LOW rate rather than a misleading 1.0."""
         if self.n_proposed_total == 0:
             return None
         return self.n_accepted_total / self.n_proposed_total
+
+
+def normalize_assertion(assertion: str) -> str:
+    """Key for the no-reuse rule. Deliberately conservative: only leading and
+    trailing whitespace and a trailing semicolon are stripped. Internal
+    whitespace is NEVER collapsed, because it can be significant inside a string
+    literal -- `isNumber("123 ")` and `isNumber("123")` are different tests, and
+    treating them as the same proposal would silently discard a real one."""
+    return assertion.strip().rstrip(";").strip()
 
 
 def current_assertions_text(suite_methods: list) -> str:
@@ -89,6 +108,8 @@ def run_critic_loop(
     suite_methods: list = []
     n_proposed_total = 0
     n_accepted_total = 0
+    n_duplicate_total = 0
+    seen_assertions: set = set()  # the no-reuse ledger (analogue of B's `used`)
     critic_log = out_dir / "critic_calls.jsonl"
     critic_log.parent.mkdir(parents=True, exist_ok=True)
 
@@ -151,6 +172,11 @@ def run_critic_loop(
     suite_methods.append(rr0.iut_src)
     write_suite(suite_methods)
     ws.commit("round 0: IUT")
+    # Seed the no-reuse ledger with what the initial generation already asserts,
+    # so the critic's first round cannot "contribute" something already there.
+    for rec in rr0.records:
+        if rec.assertion_final:
+            seen_assertions.add(normalize_assertion(rec.assertion_final))
     rounds.append(
         {
             "round": 0,
@@ -204,8 +230,33 @@ def run_critic_loop(
             stop_reason = CriticStopReason.NO_PROPOSALS
             break
 
+        # No-reuse rule, the analogue of B's D4.3: a proposal already present in
+        # the suite carries no new signal, so it is dropped rather than appended
+        # again. Without this the loop spends its whole budget re-adding the same
+        # assertion (observed in the first pilot) and the round count stops being
+        # comparable with B's.
+        fresh = [p for p in assessment.proposals
+                 if normalize_assertion(p.assertion) not in seen_assertions]
+        duplicates = [p for p in assessment.proposals
+                      if normalize_assertion(p.assertion) in seen_assertions]
+        n_duplicate_total += len(duplicates)
+
+        if not fresh:
+            _append_critic_log(critic_log, i, raw, assessment, n_proposed, 0,
+                               n_duplicates=len(duplicates))
+            rounds.append(
+                {"round": i, "source": "critic", "n_proposed": n_proposed, "n_accepted": 0,
+                 "n_duplicates": len(duplicates),
+                 "dimensions": [p.dimension for p in assessment.proposals],
+                 "issues": [p.issue for p in assessment.proposals],
+                 "proposals": [p.to_json() for p in assessment.proposals],
+                 "rejected": assessment.rejected}
+            )
+            stop_reason = CriticStopReason.ONLY_DUPLICATES
+            break
+
         method_name = f"test_critic_round_{i}"
-        candidate = critic_agent.wrap_as_test_method(assessment.proposals, method_name)
+        candidate = critic_agent.wrap_as_test_method(fresh, method_name)
         (round_dir / "candidate.java").write_text(candidate, encoding="utf-8")
 
         rr, cr = refine(candidate, round_dir, method_name)
@@ -232,17 +283,30 @@ def run_critic_loop(
         if rr.records:
             n_accepted = sum(1 for r in rr.records if r.action != RepairAction.DISCARD)
         else:
-            n_accepted = len(assessment.proposals)
+            n_accepted = len(fresh)
         n_accepted_total += n_accepted
+
+        # Every proposal the critic made this round is now "used", whether or not
+        # behavior repair kept it: re-proposing something the trunk already
+        # judged carries no new signal either.
+        for p in assessment.proposals:
+            seen_assertions.add(normalize_assertion(p.assertion))
+        # The repaired forms (a FLIPped assertion is textually different from
+        # what was proposed) also count as present in the suite.
+        for rec in rr.records:
+            if rec.assertion_final:
+                seen_assertions.add(normalize_assertion(rec.assertion_final))
 
         # D6.5 append-only: never edit or delete an existing @Test method.
         suite_methods.append(rr.iut_src)
         write_suite(suite_methods)
         ws.commit(f"round {i}: +critic AUT")
 
-        _append_critic_log(critic_log, i, raw, assessment, n_proposed, n_accepted)
+        _append_critic_log(critic_log, i, raw, assessment, n_proposed, n_accepted,
+                           n_duplicates=len(duplicates))
         rounds.append(
             {"round": i, "source": "critic", "n_proposed": n_proposed, "n_accepted": n_accepted,
+             "n_duplicates": len(duplicates),
              "dimensions": [p.dimension for p in assessment.proposals],
              "issues": [p.issue for p in assessment.proposals],
              "proposals": [p.to_json() for p in assessment.proposals],
@@ -260,15 +324,18 @@ def run_critic_loop(
         suite_methods=suite_methods,
         n_proposed_total=n_proposed_total,
         n_accepted_total=n_accepted_total,
+        n_duplicate_total=n_duplicate_total,
     )
 
 
-def _append_critic_log(path: Path, round_i, raw, assessment, n_proposed, n_accepted, error=None) -> None:
+def _append_critic_log(path: Path, round_i, raw, assessment, n_proposed, n_accepted,
+                       error=None, n_duplicates=0) -> None:
     record = {
         "round": round_i,
         "raw_response": raw,
         "n_proposals": n_proposed,
         "n_accepted": n_accepted,
+        "n_duplicates": n_duplicates,
         "dimensions": [p.dimension for p in assessment.proposals] if assessment else [],
         "error": error,
     }
@@ -292,7 +359,8 @@ def write_audit(result: CriticLoopResult, path: Path) -> None:
         "(mutant-shaped reasoning). Criterion: 100% S.",
         "",
         f"- stop reason: `{result.stop_reason}`",
-        f"- proposals: {result.n_proposed_total} proposed, {result.n_accepted_total} accepted",
+        f"- proposals: {result.n_proposed_total} proposed, {result.n_accepted_total} accepted, "
+        f"{result.n_duplicate_total} dropped as already present",
         f"- intervention rate: {result.intervention_rate}",
         "",
     ]
