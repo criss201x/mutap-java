@@ -49,6 +49,13 @@ class CriticStopReason(str, Enum):
     FIXPOINT = "CRITIC_FIXPOINT"  # proposed, but nothing survived the trunk -- at
     # temperature=0 with an unchanged suite the next call would be identical, so
     # iterating would only repeat (determinism verified 3/3 in B)
+    REDUNDANT_AFTER_REPAIR = "CRITIC_REDUNDANT_AFTER_REPAIR"  # everything survived
+    # the trunk, but behavior repair transformed it into text already present in
+    # the suite (observed: a proposal FLIPped into byte-identical text to an
+    # earlier round's KEPT assertion). The pre-repair no-reuse check cannot catch
+    # this -- it only sees what was PROPOSED, not what a FLIP/REWRITE will produce
+    # -- so it is caught here, after refine(), instead of appending a duplicate
+    # @Test method.
     ROUND_BUDGET = "ROUND_BUDGET"  # same safety cap as B
     PARSE_ERROR = "CRITIC_PARSE_ERROR"  # malformed critic output: visible degradation
     # (the D4.4 pattern), never silently treated as "no proposals"
@@ -279,6 +286,31 @@ def run_critic_loop(
             stop_reason = CriticStopReason.FIXPOINT
             break
 
+        # A proposal can be textually novel yet still contribute nothing: behavior
+        # repair may FLIP or REWRITE it into text that collides with something
+        # already accepted in an earlier round (only discoverable now, after the
+        # trunk has run -- the pre-repair check above only sees the PROPOSED
+        # text). If every surviving assertion is already in the suite, this
+        # round's method is a pure duplicate and must not be appended.
+        final_texts = [normalize_assertion(rec.assertion_final)
+                       for rec in rr.records if rec.assertion_final]
+        if final_texts and all(t in seen_assertions for t in final_texts):
+            for p in assessment.proposals:
+                seen_assertions.add(normalize_assertion(p.assertion))
+            _append_critic_log(critic_log, i, raw, assessment, n_proposed, 0,
+                               n_duplicates=len(duplicates))
+            rounds.append(
+                {"round": i, "source": "critic", "n_proposed": n_proposed, "n_accepted": 0,
+                 "n_duplicates": len(duplicates), "post_repair_duplicate": True,
+                 "dimensions": [p.dimension for p in assessment.proposals],
+                 "issues": [p.issue for p in assessment.proposals],
+                 "proposals": [p.to_json() for p in assessment.proposals],
+                 "repairs": [r.to_json() for r in rr.records],
+                 "rejected": assessment.rejected}
+            )
+            stop_reason = CriticStopReason.REDUNDANT_AFTER_REPAIR
+            break
+
         # Accepted = survived behavior repair. Counted from the repair ACTION, not
         # from `assertion_final` (a best-effort annotation that can be None even
         # for a kept assertion). Empty records means the splitter found no
@@ -406,6 +438,12 @@ def write_audit(result: CriticLoopResult, path: Path) -> None:
         if rec.get("compile_error"):
             lines.append("")
             lines.append("  Trunk outcome: never compiled within the repair budget.")
+        if rec.get("post_repair_duplicate"):
+            lines.append("")
+            lines.append("  Trunk outcome: survived compile-repair and behavior repair, but the "
+                         "repaired text is byte-identical to an assertion already accepted in an "
+                         "earlier round (e.g. a FLIP corrected a wrong guess into something already "
+                         "present) -- dropped rather than appended as a duplicate @Test method.")
         if rec.get("n_duplicates"):
             lines.append("")
             lines.append(f"  {rec['n_duplicates']} of these were already in the suite and were dropped "

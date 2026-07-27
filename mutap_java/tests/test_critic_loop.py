@@ -39,6 +39,9 @@ def main() -> int:
           CriticStopReason.ROUND_BUDGET.value == "ROUND_BUDGET")
     check("PARSE_ERROR is distinct from NO_PROPOSALS (a broken critic is visible)",
           CriticStopReason.PARSE_ERROR.value != CriticStopReason.NO_PROPOSALS.value)
+    check("REDUNDANT_AFTER_REPAIR is its own reason, distinct from ONLY_DUPLICATES",
+          CriticStopReason.REDUNDANT_AFTER_REPAIR.value not in
+          (CriticStopReason.ONLY_DUPLICATES.value, CriticStopReason.FIXPOINT.value))
 
     # --- intervention rate: the anti-circularity diagnostic (§5.3) ---
     r = CriticLoopResult(n_proposed_total=6, n_accepted_total=3)
@@ -182,6 +185,30 @@ def main() -> int:
         check("FIXPOINT round flags the duplicate that was dropped",
               "already in the suite and were dropped" in body)
         check("FIXPOINT round reports the compile failure", "never compiled" in body)
+
+    # The post-repair collision found in a real run: a proposal is textually
+    # novel (passes the pre-repair check) but a FLIP lands it on text an earlier
+    # round already accepted. write_audit must explain this, not just show
+    # n_accepted=0 with no context.
+    redundant_result = CriticLoopResult(
+        rounds=[
+            {"round": 3, "source": "critic", "n_proposed": 1, "n_accepted": 0,
+             "n_duplicates": 0, "post_repair_duplicate": True,
+             "proposals": [{"dimension": "discriminative_strength", "issue": "whitespace polarity",
+                            "assertion": 'assertTrue(Strings.isNumber(" "));'}],
+             "repairs": [{"assertion_original": 'assertTrue(Strings.isNumber(" "))',
+                          "action": "FLIP", "new_value": None}]}
+        ],
+        stop_reason="CRITIC_REDUNDANT_AFTER_REPAIR", n_proposed_total=1, n_accepted_total=0,
+    )
+    with tempfile.TemporaryDirectory() as td:
+        audit = Path(td) / "critic_audit.md"
+        critic_loop.write_audit(redundant_result, audit)
+        body = audit.read_text(encoding="utf-8")
+        check("post-repair-duplicate round shows the original proposal", "whitespace polarity" in body)
+        check("post-repair-duplicate round shows the FLIP", "FLIP" in body)
+        check("post-repair-duplicate round explains it was dropped, not silently absorbed",
+              "byte-identical to an assertion already accepted" in body)
 
     failed = [label for label, ok in checks if not ok]
     for label, ok in checks:

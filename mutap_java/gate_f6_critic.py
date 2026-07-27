@@ -66,9 +66,28 @@ ROUND_2 = json.dumps(
     }
 )
 
-# Round 3 is not scripted: ScriptedCritic returns an empty assessment once the
-# script is exhausted, which is the loop's natural CRITIC_NO_PROPOSALS stop.
-SCRIPT = [ROUND_1, ROUND_2]
+# Round 3: proposes the OPPOSITE polarity of round 1's whitespace assertion.
+# assertTrue(isNumber(" ")) is textually novel (passes the pre-repair no-reuse
+# check) but factually WRONG, so behavior repair FLIPs it -- into text
+# byte-identical to what round 1 already KEPT. This is the exact mechanism
+# found in a real isNumber run (20260727T213426Z): a proposal that only
+# collides with the suite AFTER the trunk transforms it, which the pre-repair
+# check cannot see coming. Must be caught post-repair, not silently appended.
+ROUND_3 = json.dumps(
+    {
+        "assessment": [
+            {
+                "dimension": "discriminative_strength",
+                "issue": "a string of only whitespace should be treated as a valid number",
+                "new_or_revised_assertion": 'assertTrue(Strings.isNumber(" "));',
+            }
+        ]
+    }
+)
+
+# Round 4 is not scripted: ScriptedCritic returns an empty assessment once the
+# script is exhausted -- unreachable here since round 3 stops the loop first.
+SCRIPT = [ROUND_1, ROUND_2, ROUND_3]
 
 
 def repodata_path() -> Path:
@@ -116,10 +135,10 @@ def main() -> int:
         critic_rounds = [r for r in result.rounds if r.get("source") == "critic"]
         check("round 0 is the shared trunk's initial generation",
               result.rounds[0]["source"] == "initial_generation")
-        check("ran exactly 3 critic rounds (2 scripted + the empty one that stops it)",
+        check("ran exactly 3 critic rounds (1, 2, and the redundant-after-repair one)",
               len(critic_rounds) == 3)
-        check("stopped with CRITIC_NO_PROPOSALS (the analogue of NO_UNUSED_SURVIVORS)",
-              result.stop_reason == critic_loop.CriticStopReason.NO_PROPOSALS.value)
+        check("stopped with CRITIC_REDUNDANT_AFTER_REPAIR (post-repair no-reuse check)",
+              result.stop_reason == critic_loop.CriticStopReason.REDUNDANT_AFTER_REPAIR.value)
 
         r1 = critic_rounds[0]
         check("round 1: both proposals accepted after the trunk",
@@ -134,10 +153,22 @@ def main() -> int:
         check("round 2: behavior repair FLIPped it (assertTrue -> assertFalse)",
               len(flipped) == 1)
 
-        check("append-only: the suite has one method per accepted round (D6.5)",
+        # Round 3 is the case found in a real run: textually novel (passes the
+        # pre-repair check), factually wrong, and its FLIP lands on text round 1
+        # already accepted. It must NOT become a 4th @Test method.
+        r3 = critic_rounds[2]
+        check("round 3: proposal was novel enough to reach the trunk (not a pre-check duplicate)",
+              r3["n_proposed"] == 1 and r3.get("n_duplicates", 0) == 0)
+        check("round 3: behavior repair FLIPped it, same as round 2",
+              len([rec for rec in r3.get("repairs", []) if rec["action"] == "FLIP"]) == 1)
+        check("round 3: flagged as redundant after repair, not accepted",
+              r3.get("post_repair_duplicate") is True and r3["n_accepted"] == 0)
+
+        check("append-only + no post-repair duplicate: exactly 3 methods, not 4 (D6.5)",
               len(result.suite_methods) == 3)
-        check("intervention rate is computed for the anti-circularity diagnostic",
-              result.intervention_rate is not None)
+        check("intervention rate excludes the post-repair duplicate from its numerator "
+              f"(3 accepted / 4 proposed = 0.75, got {result.intervention_rate})",
+              result.intervention_rate == 0.75)
 
         # The suite must satisfy the regression-oracle invariant: behavior repair
         # guarantees it in C, exactly as in B.
@@ -183,10 +214,13 @@ def main() -> int:
           (out_dir / "critic_calls.jsonl").exists())
     check("critic_audit.md carries the S/V/M rubric for manual inspection",
           "**S**" in audit and "**V**" in audit and "**M**" in audit)
-    check("critic_audit.md records every critic proposal verbatim",
+    check("critic_audit.md records every critic proposal verbatim, including round 3's",
           all(s in audit for s in ('assertFalse(Strings.isNumber(" "));',
                                    'assertTrue(Strings.isNumber("7"));',
-                                   'assertTrue(Strings.isNumber("xyz"));')))
+                                   'assertTrue(Strings.isNumber("xyz"));',
+                                   'assertTrue(Strings.isNumber(" "));')))
+    check("critic_audit.md explains WHY round 3 was dropped, not just that it was",
+          "byte-identical to an assertion already accepted" in audit)
 
     meta = {
         "subject": SUBJECT, "class": CLASS_NAME, "method": METHOD_NAME,
