@@ -270,6 +270,8 @@ def run_critic_loop(
             rounds.append(
                 {"round": i, "source": "critic", "n_proposed": n_proposed, "n_accepted": 0,
                  "dimensions": [p.dimension for p in assessment.proposals],
+                 "issues": [p.issue for p in assessment.proposals],
+                 "proposals": [p.to_json() for p in assessment.proposals],
                  "compile_error": cr.last_error, "repairs": [r.to_json() for r in rr.records],
                  "rejected": assessment.rejected}
             )
@@ -380,6 +382,17 @@ def write_audit(result: CriticLoopResult, path: Path) -> None:
             lines.append(f"- **dimension:** `{p['dimension']}`")
             lines.append(f"  - **issue:** {p['issue']}")
             lines.append(f"  - **assertion:** `{p['assertion']}`")
+        # Entries the parser could not turn into an assertion are still things the
+        # critic said, so the S/V/M inspection must see them too.
+        for r in rec.get("rejected") or []:
+            raw = r.get("raw") if isinstance(r, dict) else r
+            issue = raw.get("issue", "") if isinstance(raw, dict) else ""
+            text = raw.get("new_or_revised_assertion", str(raw)) if isinstance(raw, dict) else str(raw)
+            lines.append(f"- **dimension:** `{(raw or {}).get('dimension', '?') if isinstance(raw, dict) else '?'}` "
+                         f"_(rejected: {r.get('reason') if isinstance(r, dict) else 'unusable'})_")
+            if issue:
+                lines.append(f"  - **issue:** {issue}")
+            lines.append(f"  - **assertion:** `{text.strip()[:200]}`")
         repairs = rec.get("repairs") or []
         if repairs:
             lines.append("")
@@ -389,5 +402,12 @@ def write_audit(result: CriticLoopResult, path: Path) -> None:
                     f"  - `{r['assertion_original']}` -> **{r['action']}**"
                     + (f" (new value: `{r['new_value']}`)" if r.get("new_value") is not None else "")
                 )
+        if rec.get("compile_error"):
+            lines.append("")
+            lines.append("  Trunk outcome: never compiled within the repair budget.")
+        if rec.get("n_duplicates"):
+            lines.append("")
+            lines.append(f"  {rec['n_duplicates']} of these were already in the suite and were dropped "
+                         f"(no-reuse rule).")
         lines.append("")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
