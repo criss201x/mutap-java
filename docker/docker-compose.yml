@@ -52,6 +52,10 @@ services:
       - ../out:/opt/mutap/out                                # results survive teardown
       - ../ChatTester:/opt/thirdparty/ChatTester:ro          # subjects + harness (RO)
       - ../MuTAP:/opt/thirdparty/MuTAP:ro                     # reference (RO)
+      # F7 subjects: Defects4J is used only as a source of well-formed Java
+      # projects (its Major/Ant/runner assets are unused). Read-only; the
+      # provisioner writes its checkouts under out/.
+      - ${D4J_ROOT:-/home/cristian/defects4j}/project_repos:/opt/thirdparty/d4j/project_repos:ro
       # Dev convenience: live-edit our code without rebuilding (uncomment).
       # - ../mutap_java:/opt/mutap/mutap_java
     working_dir: /opt/mutap

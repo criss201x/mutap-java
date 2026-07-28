@@ -87,6 +87,18 @@ def open_subject(
             ["python3", str(strip), str(pom)], check=True, capture_output=True, text=True
         )
 
+    # The harness has required since F0 that the injected suite be the only test
+    # source (R4): `mvn test-compile` must not drag in a project's own tests, and
+    # `-Dtest=<OurClass>` only narrows execution, not compilation. That held for
+    # free on the ChatTester subjects, whose src/test is empty -- but F7's
+    # subjects come from real project checkouts that ship full suites (174 test
+    # files in commons-lang alone), so the requirement is now enforced instead of
+    # inherited. Only the ephemeral copy is touched; the source is read-only.
+    own_tests = dst / "src" / "test" / "java"
+    if own_tests.is_dir():
+        shutil.rmtree(own_tests)
+    own_tests.mkdir(parents=True, exist_ok=True)
+
     ws = Workspace(subject, dst)
     subprocess.run(["git", "init", "-q"], cwd=dst, check=True)
     ws.commit("sandbox baseline")

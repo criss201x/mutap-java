@@ -46,6 +46,62 @@ def load_entry(repodata_path: Path, class_name: str, method_name: str) -> FocalM
     raise KeyError(f"{class_name}.{method_name} not found in {repodata_path}")
 
 
+def list_focal_methods(java_file: Path, timeout: int = 60) -> list:
+    """Candidate focal methods of a source file, read from the source itself.
+
+    The ChatTester subjects come with RepoData describing their focal methods;
+    F7's, checked out from Defects4J's repositories, do not. Everything an entry
+    needs is in the source anyway, so it is parsed out with the same JavaParser
+    the mutator uses (`mutap.FocalMethodLister`) instead of being curated.
+    """
+    from mutap_java.javatools_client import run_tool_json
+
+    return run_tool_json("FocalMethodLister", [str(java_file)], timeout=timeout)
+
+
+def entry_from_source(
+    java_file: Path,
+    method_name: str,
+    method_statement: "str | None" = None,
+    junit_version: int = 4,
+    test_import: str = "",
+) -> FocalMethodEntry:
+    """Build a FocalMethodEntry from a source file, for subjects with no RepoData.
+
+    `method_statement` disambiguates overloads; without it the first match by
+    name wins, which is only safe when the name is unique in the class.
+
+    `test_import` defaults to empty rather than guessing: since F7 the shell
+    carries a default java.util block and compile-repair can add whatever else a
+    generated test turns out to need, so there is no reason to invent an import
+    list here.
+    """
+    methods = list_focal_methods(java_file)
+    matches = [m for m in methods if m["method_name"] == method_name]
+    if method_statement is not None:
+        matches = [m for m in matches if m["method_statement"] == method_statement]
+    if not matches:
+        raise KeyError(
+            f"{method_name}({method_statement or '...'}) not found in {java_file}; "
+            f"available: {sorted({m['method_name'] for m in methods})}"
+        )
+    if len(matches) > 1:
+        raise KeyError(
+            f"{method_name} is overloaded in {java_file}; pass method_statement to "
+            f"disambiguate: {[m['method_statement'] for m in matches]}"
+        )
+    m = matches[0]
+    return FocalMethodEntry(
+        class_name=m["class_name"],
+        method_name=m["method_name"],
+        method_statement=m["method_statement"],
+        package_name=m["package_name"],
+        junit_version=junit_version,
+        method_body=m["method_body"],
+        test_import=test_import,
+    )
+
+
 def focal_source_path(workspace_root: Path, package_name: str, class_name: str) -> Path:
     """Where the focal class lives inside the sandbox (standard Maven layout)."""
     pkg_path = Path(*package_name.split("."))
