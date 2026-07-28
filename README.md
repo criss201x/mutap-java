@@ -20,6 +20,7 @@ replication (LLM drift makes exact numbers unreachable by design).
 - [FASE_4_BUCLE.md](FASE_4_BUCLE.md) — Phase 4: the augmentation loop (Algorithm 1), surviving-mutant feedback.
 - [FASE_5_VERIFICACION.md](FASE_5_VERIFICACION.md) — Phase 5: verification (2nd subject, real-LLM runs, evidence report).
 - [FASE_6_ABLACION_ABC.md](FASE_6_ABLACION_ABC.md) — Phase 6: the A/B/C ablation — same trunk, one variable (the strengthening signal), with condition C's semantic critic.
+- [FASE_7_ESCALA_Y_PARTICION.md](FASE_7_ESCALA_Y_PARTICION.md) — Phase 7 (planned): scale to 12–15 subjects, and the disjoint signal/evaluation partition that removes B's structural advantage.
 - [docs/INFORME_EVIDENCIA.md](docs/INFORME_EVIDENCIA.md) — **the project's culminating deliverable**: qualitative evidence report confirming the three verification patterns against real LLM runs on both subjects.
 - [docs/INFORME_ABLACION_ABC.md](docs/INFORME_ABLACION_ABC.md) — **Phase 6's deliverable**: the A/B/C ablation report — what each refinement layer contributes, and whether a semantic critic can replace the surviving-mutant signal.
 - [docs/DECISION_MODELO_LLM.md](docs/DECISION_MODELO_LLM.md) — decision record for the LLM choice (`qwen2.5-coder:14b`) for the real verification run.
