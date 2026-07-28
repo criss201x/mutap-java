@@ -154,7 +154,7 @@ def run_critic_loop(
                     extra_imports.append(imp)
             return orchestrator.rename_test_method(body, method_name)
 
-        cr = orchestrator.compile_repair(candidate_method, compile_fn, reprompt_fn, budget=2)
+        cr = orchestrator.compile_repair(candidate_method, compile_fn, reprompt_fn, budget=orchestrator.COMPILE_REPAIR_BUDGET)
         ws.reset()
         if cr.test is None:
             return behavior_repair.RepairResult(iut_src=None, records=[], regenerate=True), cr

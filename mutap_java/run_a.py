@@ -124,7 +124,7 @@ def main() -> int:
                     extra_imports.append(imp)
             return orchestrator.rename_test_method(body, "test_condition_a")
 
-        cr = orchestrator.compile_repair(method, compile_fn, reprompt_fn, budget=2)
+        cr = orchestrator.compile_repair(method, compile_fn, reprompt_fn, budget=orchestrator.COMPILE_REPAIR_BUDGET)
         ws.reset()
 
         if cr.test is None:

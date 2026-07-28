@@ -10,6 +10,7 @@ in run_loop() and reuse F2's mutation_score and F3's behavior_repair unchanged.
 """
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass, field
 from enum import Enum
@@ -21,6 +22,16 @@ from mutap_java import behavior_repair, maven, mutation_score, prompts, shell, s
 if TYPE_CHECKING:
     from mutap_java.sandbox import Workspace
     from mutap_java.subject import FocalMethodEntry
+
+#: How many compile-repair re-prompts a candidate gets before it is discarded.
+#: Shared by A, B and C, so raising it is condition-neutral. Default 2 keeps the
+#: F5/F6 runs reproducible; F7 raises it because the screening showed the model
+#: burning attempts on a wrong package for a real class (it answered
+#: `import java.util.ConcurrentHashMap;`, which does not resolve) -- a mistake it
+#: can plausibly correct if given another look at the same error (FASE_7 §3.2).
+#: `or "2"` rather than a dict default: docker-compose forwards an unset var
+#: as the EMPTY STRING, and int("") raises.
+COMPILE_REPAIR_BUDGET = int(os.environ.get("MUTAP_COMPILE_BUDGET") or "2")
 
 SYSTEM_WRITE = "You are a professional who writes Java JUnit 4 test methods."
 SYSTEM_REPAIR = "You are a professional who repairs a Java JUnit 4 test method so it compiles."
@@ -303,7 +314,7 @@ def run_loop(
                     extra_imports.append(imp)
             return rename_test_method(body, method_name)
 
-        cr = compile_repair(method, compile_fn, reprompt_fn, budget=2)
+        cr = compile_repair(method, compile_fn, reprompt_fn, budget=COMPILE_REPAIR_BUDGET)
         ws.reset()  # discard the dirty tree left by compile attempts; focal stays pristine
         if cr.test is None:
             return behavior_repair.RepairResult(iut_src=None, records=[], regenerate=True), cr

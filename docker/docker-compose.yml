@@ -43,6 +43,10 @@ services:
       MUTAP_SUBJECT: "${MUTAP_SUBJECT:-Zappos_zappos-json}"
       MUTAP_CLASS: "${MUTAP_CLASS:-Strings}"
       MUTAP_METHOD: "${MUTAP_METHOD:-isNumber}"
+      # F7: compile-repair retries (shared by A/B/C) and the signal/eval
+      # partition seed. Empty means the pre-F7 defaults.
+      MUTAP_COMPILE_BUDGET: "${MUTAP_COMPILE_BUDGET:-}"
+      MUTAP_PARTITION_SEED: "${MUTAP_PARTITION_SEED:-}"
     volumes:
       - m2-cache:/root/.m2                                   # warmed once, persists
       - ../out:/opt/mutap/out                                # results survive teardown
