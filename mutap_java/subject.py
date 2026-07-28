@@ -102,6 +102,35 @@ def entry_from_source(
     )
 
 
+def load_entry_for_run(
+    workspace_root: Path,
+    repodata: Path,
+    class_name: str,
+    method_name: str,
+) -> FocalMethodEntry:
+    """The entry for a run, from whichever subject source is configured.
+
+    MUTAP_SUBJECT_SOURCE=repodata (default) reads ChatTester's RepoData;
+    =d4j derives the entry from the source itself, for the projects
+    d4j_provision.py checks out, which have none. In the d4j case the package
+    cannot be inferred from a dataset, so MUTAP_PACKAGE carries it, and
+    MUTAP_STATEMENT disambiguates overloads -- commons-lang has ten
+    `ArrayUtils.insert`, so a name alone is not an identifier there.
+    """
+    import os
+
+    if os.environ.get("MUTAP_SUBJECT_SOURCE", "repodata").strip().lower() != "d4j":
+        return load_entry(repodata, class_name, method_name)
+
+    package = os.environ.get("MUTAP_PACKAGE", "").strip()
+    if not package:
+        raise ValueError("MUTAP_SUBJECT_SOURCE=d4j requires MUTAP_PACKAGE")
+    statement = os.environ.get("MUTAP_STATEMENT", "").strip() or None
+    return entry_from_source(
+        focal_source_path(workspace_root, package, class_name), method_name, statement
+    )
+
+
 def focal_source_path(workspace_root: Path, package_name: str, class_name: str) -> Path:
     """Where the focal class lives inside the sandbox (standard Maven layout)."""
     pkg_path = Path(*package_name.split("."))

@@ -78,8 +78,8 @@ def _new_run_dir() -> Path:
 
 def main() -> int:
     out_dir = _new_run_dir()
-    entry = subject.load_entry(repodata_path(), CLASS_NAME, METHOD_NAME)
-    focal_fqn = f"{entry.package_name}.{CLASS_NAME}"
+    entry = None  # resolved inside the sandbox: the d4j source reads it from the checkout
+    focal_fqn = None
 
     provider = os.environ.get("LLM_PROVIDER", "fixture")
     model = os.environ.get("LLM_MODEL", "")
@@ -91,11 +91,14 @@ def main() -> int:
         )
     llm = LoggingLLM(make_llm(), out_dir / "llm_calls.jsonl")
 
-    print(f"== Real run: {SUBJECT} :: {focal_fqn}.{entry.method_statement} ==")
+    print(f"== Real run: {SUBJECT} :: {CLASS_NAME}.{METHOD_NAME} ==")
     print(f"   provider={provider} model={model!r}")
     print(f"   out: {out_dir}")
 
     with sandbox.open_subject(SUBJECT) as ws:
+        entry = subject.load_entry_for_run(ws.root, repodata_path(), CLASS_NAME, METHOD_NAME)
+        focal_fqn = f"{entry.package_name}.{CLASS_NAME}"
+        print(f"   focal: {focal_fqn}.{entry.method_statement}")
         focal_path = subject.focal_source_path(ws.root, entry.package_name, CLASS_NAME)
 
         print("-- generating + freezing signal set --")
