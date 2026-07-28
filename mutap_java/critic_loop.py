@@ -70,6 +70,7 @@ class CriticLoopResult:
     n_proposed_total: int = 0
     n_accepted_total: int = 0
     n_duplicate_total: int = 0  # proposals dropped as already present in the suite
+    imports: str = ""  # subject imports plus any added during compile-repair
 
     @property
     def intervention_rate(self) -> "float | None":
@@ -113,6 +114,7 @@ def run_critic_loop(
 
     rounds: list = []
     suite_methods: list = []
+    extra_imports: list = []  # see orchestrator.split_imports
     n_proposed_total = 0
     n_accepted_total = 0
     n_duplicate_total = 0
@@ -120,8 +122,11 @@ def run_critic_loop(
     critic_log = out_dir / "critic_calls.jsonl"
     critic_log.parent.mkdir(parents=True, exist_ok=True)
 
+    def imports() -> str:
+        return orchestrator.merge_imports(entry.test_import, extra_imports)
+
     def write_suite(methods: list) -> None:
-        rendered = shell.render_shell(entry.package_name, suite_class, entry.test_import)
+        rendered = shell.render_shell(entry.package_name, suite_class, imports())
         path = subject.test_source_path(ws.root, entry.package_name, suite_class)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(shell.inject(rendered, "\n\n".join(methods)), encoding="utf-8")
@@ -132,7 +137,7 @@ def run_critic_loop(
 
         def compile_fn(candidate: str) -> tuple:
             trial = list(suite_methods) + [candidate]
-            rendered = shell.render_shell(entry.package_name, suite_class, entry.test_import)
+            rendered = shell.render_shell(entry.package_name, suite_class, imports())
             path = subject.test_source_path(ws.root, entry.package_name, suite_class)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(shell.inject(rendered, "\n\n".join(trial)), encoding="utf-8")
@@ -141,15 +146,13 @@ def run_critic_loop(
             return ok, err
 
         def reprompt_fn(candidate: str, error: str) -> str:
-            fix_prompt = (
-                f"# Test method\n{candidate}\n\n# Compiler error\n{error}\n\n"
-                "# Instruction\nRepair the test method so it compiles. Return only the "
-                "test method, enclosed in ``` ```."
-            )
-            return orchestrator.rename_test_method(
-                orchestrator.extract_method(llm.complete(orchestrator.SYSTEM_REPAIR, fix_prompt)),
-                method_name,
-            )
+            raw = llm.complete(orchestrator.SYSTEM_REPAIR,
+                               orchestrator.repair_prompt(candidate, error))
+            body, imps = orchestrator.split_imports(orchestrator.extract_method(raw))
+            for imp in imps:
+                if imp not in extra_imports:
+                    extra_imports.append(imp)
+            return orchestrator.rename_test_method(body, method_name)
 
         cr = orchestrator.compile_repair(candidate_method, compile_fn, reprompt_fn, budget=2)
         ws.reset()
@@ -158,7 +161,7 @@ def run_critic_loop(
 
         rr = behavior_repair.repair(
             cr.test, ws, entry.package_name, probe_class, round_dir / "repair", subject_name,
-            test_import=entry.test_import,
+            test_import=imports(),
         )
         return rr, cr
 
@@ -350,7 +353,7 @@ def run_critic_loop(
         )
         i += 1
 
-    rendered = shell.render_shell(entry.package_name, suite_class, entry.test_import)
+    rendered = shell.render_shell(entry.package_name, suite_class, imports())
     final_suite = shell.inject(rendered, "\n\n".join(suite_methods))
     return CriticLoopResult(
         rounds=rounds,
@@ -360,6 +363,7 @@ def run_critic_loop(
         n_proposed_total=n_proposed_total,
         n_accepted_total=n_accepted_total,
         n_duplicate_total=n_duplicate_total,
+        imports=imports(),
     )
 
 

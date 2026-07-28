@@ -140,7 +140,7 @@ def main() -> int:
             print("-- scoring over the RESERVED evaluation set (never shown to the loop) --")
             eval_measurement = measure_suite.measure_final_suite(
                 ws, entry, result.suite_methods, eval_mutants, mutants_dir,
-                out_dir / "eval", SUBJECT, filter_invalid=False,
+                out_dir / "eval", SUBJECT, filter_invalid=False, imports=result.imports,
             )
 
     with open(out_dir / "rounds.jsonl", "w", encoding="utf-8") as f:

@@ -135,6 +135,55 @@ def extract_method(response: str) -> str:
     return body.strip()
 
 
+_IMPORT_RE = re.compile(r"^[ \t]*import\s+(?:static\s+)?[\w.*]+\s*;[ \t]*$", re.M)
+
+
+def split_imports(source: str) -> "tuple[str, list[str]]":
+    """Separate `import` statements from the rest of a returned snippet.
+
+    Needed because compile-repair used to be structurally unable to fix the most
+    common compile error there is. The model only ever returned a method body,
+    while the shell's import block was fixed by the caller, so "cannot find
+    symbol: class HashMap" was unrepairable no matter how many attempts it got --
+    F7's screening lost 7 of 14 candidate subjects to exactly that (FASE_7 §3.2).
+    Letting the repair reply carry imports closes the loop the same way a
+    developer would: read the error, add the import.
+    """
+    imports = [m.group(0).strip() for m in _IMPORT_RE.finditer(source)]
+    body = _IMPORT_RE.sub("", source).strip()
+    return body, imports
+
+
+def merge_imports(base: str, extra: list) -> str:
+    """Combine the subject's own RepoData imports with those accumulated during
+    repair, dropping duplicate simple names (Java rejects importing the same one
+    twice from different packages) while keeping `base` first, so an explicit
+    subject import keeps precedence."""
+    out, seen = [], set()
+    for line in (base or "").splitlines():
+        s = line.strip()
+        if s.startswith("import "):
+            out.append(s)
+            seen.add(s.rstrip(";").split(".")[-1])
+    for imp in extra:
+        s = imp.strip()
+        name = s.rstrip(";").split(".")[-1]
+        if s not in out and (name == "*" or name not in seen):
+            out.append(s)
+            seen.add(name)
+    return "\n".join(out)
+
+
+def repair_prompt(candidate: str, error: str) -> str:
+    """The compile-repair re-prompt. Explicitly invites imports (see split_imports)."""
+    return (
+        f"# Test method\n{candidate}\n\n# Compiler error\n{error}\n\n"
+        "# Instruction\nRepair the test method so it compiles. If a type cannot be "
+        "found, add the `import` statements it needs before the method. Return only "
+        "those imports and the test method, enclosed in ``` ```."
+    )
+
+
 def rename_test_method(method_src: str, new_name: str) -> str:
     """Rename the single test method's identifier so AUTs from different rounds
     never collide in the one suite class (RF4-3). Operates on the `void <name>(`
@@ -158,6 +207,8 @@ class LoopResult:
     suite_methods: list = field(default_factory=list)  # the accepted @Test method
     # sources, so the caller can score the suite over a DIFFERENT mutant set than the
     # loop ran on (F7 D7.5: the loop runs on M_signal, the reported score is M_eval)
+    imports: str = ""  # subject imports plus any the model added during compile-repair;
+    # the caller must render with these or the scored suite will not compile
 
 
 def run_loop(
@@ -178,9 +229,17 @@ def run_loop(
     state = LoopState([m["id"] for m in signal_mutants])
     rounds: list = []
     suite_methods: list = []  # repaired @Test method sources, one per accepted round
+    # Imports the model asked for while fixing compile errors. Accumulated across
+    # rounds and fed to every place a class is rendered -- the suite, the trial
+    # compile, and behavior repair's probe class -- since a method repaired with
+    # an import must carry it everywhere it is compiled (the F5 probe-class bug).
+    extra_imports: list = []
+
+    def imports() -> str:
+        return merge_imports(entry.test_import, extra_imports)
 
     def write_suite() -> None:
-        rendered = shell.render_shell(entry.package_name, suite_class, entry.test_import)
+        rendered = shell.render_shell(entry.package_name, suite_class, imports())
         suite_src = shell.inject(rendered, "\n\n".join(suite_methods))
         path = subject.test_source_path(ws.root, entry.package_name, suite_class)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -199,7 +258,7 @@ def run_loop(
 
         def compile_fn(candidate: str) -> tuple:
             trial = list(suite_methods) + [candidate]
-            rendered = shell.render_shell(entry.package_name, suite_class, entry.test_import)
+            rendered = shell.render_shell(entry.package_name, suite_class, imports())
             path = subject.test_source_path(ws.root, entry.package_name, suite_class)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(shell.inject(rendered, "\n\n".join(trial)), encoding="utf-8")
@@ -208,12 +267,12 @@ def run_loop(
             return ok, err
 
         def reprompt_fn(candidate: str, error: str) -> str:
-            fix_prompt = (
-                f"# Test method\n{candidate}\n\n# Compiler error\n{error}\n\n"
-                "# Instruction\nRepair the test method so it compiles. Return only the "
-                "test method, enclosed in ``` ```."
-            )
-            return rename_test_method(extract_method(llm.complete(SYSTEM_REPAIR, fix_prompt)), method_name)
+            raw = llm.complete(SYSTEM_REPAIR, repair_prompt(candidate, error))
+            body, imps = split_imports(extract_method(raw))
+            for imp in imps:
+                if imp not in extra_imports:
+                    extra_imports.append(imp)
+            return rename_test_method(body, method_name)
 
         cr = compile_repair(method, compile_fn, reprompt_fn, budget=2)
         ws.reset()  # discard the dirty tree left by compile attempts; focal stays pristine
@@ -222,7 +281,7 @@ def run_loop(
 
         rr = behavior_repair.repair(
             cr.test, ws, entry.package_name, probe_class, round_dir / "repair", subject_name,
-            test_import=entry.test_import,
+            test_import=imports(),
         )
         return rr, cr
 
@@ -300,10 +359,10 @@ def run_loop(
         "problematic": sorted(k for k, v in per_final.items() if v.value == "PROBLEMATIC"),
     }
 
-    rendered = shell.render_shell(entry.package_name, suite_class, entry.test_import)
+    rendered = shell.render_shell(entry.package_name, suite_class, imports())
     final_suite = shell.inject(rendered, "\n\n".join(suite_methods))
     return LoopResult(rounds, stop_reason, state.ms(), final_suite, final_partition,
-                      suite_methods=list(suite_methods))
+                      suite_methods=list(suite_methods), imports=imports())
 
 
 def _apply_partition(state: LoopState, per_mutant: dict) -> None:

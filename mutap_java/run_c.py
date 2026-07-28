@@ -91,7 +91,7 @@ def main() -> int:
         print("-- post-hoc measurement over the frozen signal set --")
         measurement = measure_suite.measure_final_suite(
             ws, entry, result.suite_methods, scored_on, out_dir / "mutants",
-            out_dir, SUBJECT, filter_invalid=False,
+            out_dir, SUBJECT, filter_invalid=False, imports=result.imports,
         )
 
     with open(out_dir / "rounds.jsonl", "w", encoding="utf-8") as f:

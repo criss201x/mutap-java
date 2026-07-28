@@ -101,8 +101,13 @@ def main() -> int:
             orchestrator.extract_method(response), "test_condition_a"
         )
 
+        extra_imports: list = []
+
+        def imports() -> str:
+            return orchestrator.merge_imports(entry.test_import, extra_imports)
+
         def compile_fn(candidate: str) -> tuple:
-            rendered = shell.render_shell(entry.package_name, suite_class, entry.test_import)
+            rendered = shell.render_shell(entry.package_name, suite_class, imports())
             path = subject.test_source_path(ws.root, entry.package_name, suite_class)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(shell.inject(rendered, candidate), encoding="utf-8")
@@ -111,15 +116,13 @@ def main() -> int:
             return ok, err
 
         def reprompt_fn(candidate: str, error: str) -> str:
-            fix_prompt = (
-                f"# Test method\n{candidate}\n\n# Compiler error\n{error}\n\n"
-                "# Instruction\nRepair the test method so it compiles. Return only the "
-                "test method, enclosed in ``` ```."
-            )
-            return orchestrator.rename_test_method(
-                orchestrator.extract_method(llm.complete(orchestrator.SYSTEM_REPAIR, fix_prompt)),
-                "test_condition_a",
-            )
+            raw = llm.complete(orchestrator.SYSTEM_REPAIR,
+                               orchestrator.repair_prompt(candidate, error))
+            body, imps = orchestrator.split_imports(orchestrator.extract_method(raw))
+            for imp in imps:
+                if imp not in extra_imports:
+                    extra_imports.append(imp)
+            return orchestrator.rename_test_method(body, "test_condition_a")
 
         cr = orchestrator.compile_repair(method, compile_fn, reprompt_fn, budget=2)
         ws.reset()
@@ -138,10 +141,10 @@ def main() -> int:
         print("-- post-hoc measurement (regression-oracle filter, D6.3) --")
         measurement = measure_suite.measure_final_suite(
             ws, entry, suite_methods, scored_on, out_dir / "mutants",
-            out_dir, SUBJECT, filter_invalid=True,
+            out_dir, SUBJECT, filter_invalid=True, imports=imports(),
         )
 
-        rendered = shell.render_shell(entry.package_name, suite_class, entry.test_import)
+        rendered = shell.render_shell(entry.package_name, suite_class, imports())
         (out_dir / "final_suite.java").write_text(
             shell.inject(rendered, "\n\n".join(suite_methods)), encoding="utf-8"
         )

@@ -15,8 +15,11 @@ from mutap_java.orchestrator import (  # noqa: E402
     has_strict_increase,
     is_monotonic_nondecreasing,
     killed_sets_are_nested,
+    merge_imports,
     rename_test_method,
+    repair_prompt,
     should_stop,
+    split_imports,
 )
 
 
@@ -93,6 +96,39 @@ def main() -> int:
     renamed = rename_test_method("@Test\npublic void seed() { assertTrue(true); }", "test_round_2")
     check("rename_test_method: renames the method identifier", "void test_round_2(" in renamed and "seed(" not in renamed)
     check("rename_test_method: leaves the body untouched", "assertTrue(true)" in renamed)
+
+    # --- F7: compile-repair can now carry imports. Until this existed, "cannot
+    # find symbol" was unrepairable -- the model only ever returned a method
+    # body -- and it cost 7 of 14 candidate subjects in the first screening. ---
+    body, imps = split_imports(
+        "import java.util.Map;\nimport java.util.concurrent.ConcurrentHashMap;\n\n"
+        "@Test\npublic void t() { Map<String,String> m = new ConcurrentHashMap<String,String>(); }")
+    check("split_imports pulls out every import", len(imps) == 2)
+    check("split_imports keeps the method body intact",
+          body.startswith("@Test") and "ConcurrentHashMap<String,String>()" in body)
+    check("split_imports leaves no import line in the body", "import " not in body)
+    b2, i2 = split_imports("@Test\npublic void t() { assertTrue(true); }")
+    check("split_imports on a plain method returns it unchanged with no imports",
+          i2 == [] and b2.startswith("@Test"))
+    check("split_imports handles static imports",
+          split_imports("import static org.junit.Assert.*;\n@Test void t(){}")[1]
+          == ["import static org.junit.Assert.*;"])
+
+    merged = merge_imports("import org.junit.Test;\nimport java.util.List;",
+                           ["import java.util.List;", "import java.util.Map;"])
+    check("merge_imports keeps the subject's own imports first",
+          merged.splitlines()[0] == "import org.junit.Test;")
+    check("merge_imports adds the new one", "import java.util.Map;" in merged)
+    check("merge_imports does not duplicate a simple name already present",
+          merged.count("java.util.List") == 1)
+    check("merge_imports drops a clashing simple name from another package",
+          "java.awt.List" not in merge_imports("import java.util.List;", ["import java.awt.List;"]))
+    check("merge_imports tolerates an empty base",
+          merge_imports("", ["import java.util.Map;"]).strip() == "import java.util.Map;")
+
+    rp = repair_prompt("@Test void t(){}", "cannot find symbol: class HashMap")
+    check("repair_prompt shows the compiler error", "cannot find symbol" in rp)
+    check("repair_prompt explicitly invites imports", "import" in rp)
 
     for label, ok in checks:
         print(f"  [{'OK' if ok else 'FAIL'}] {label}")

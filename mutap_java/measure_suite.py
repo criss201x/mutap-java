@@ -105,6 +105,7 @@ def check_regression_invariant(
     suite_methods: list,
     out_dir: Path,
     subject_name: str,
+    imports: "str | None" = None,
 ) -> ValidityReport:
     """Run the suite against the pristine (unmutated) focal method. Every @Test
     that does not PASS violates the regression-oracle invariant.
@@ -113,7 +114,8 @@ def check_regression_invariant(
     it); in A it is the filter that makes the measurement meaningful.
     """
     suite_class = shell.test_class_name(entry.class_name)
-    rendered = shell.render_shell(entry.package_name, suite_class, entry.test_import)
+    rendered = shell.render_shell(entry.package_name, suite_class,
+                                  entry.test_import if imports is None else imports)
     path = subject.test_source_path(ws.root, entry.package_name, suite_class)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(shell.inject(rendered, "\n\n".join(suite_methods)), encoding="utf-8")
@@ -174,6 +176,7 @@ def measure_final_suite(
     out_dir: Path,
     subject_name: str,
     filter_invalid: bool,
+    imports: "str | None" = None,
 ) -> SuiteMeasurement:
     """Full post-hoc scoring: validity check, optional filtering (A), then the
     mutation score over the frozen signal set.
@@ -186,7 +189,7 @@ def measure_final_suite(
     suite_class = shell.test_class_name(entry.class_name)
 
     validity = check_regression_invariant(
-        ws, entry, suite_methods, out_dir / "validity", subject_name
+        ws, entry, suite_methods, out_dir / "validity", subject_name, imports=imports
     )
     ws.reset()
 
@@ -201,7 +204,7 @@ def measure_final_suite(
         # Score the unfiltered suite too, purely so the inflation is visible in
         # the artifacts rather than being an unverifiable claim in the report.
         raw = _score(ws, entry, suite_methods, signal_mutants, mutants_dir,
-                     out_dir / "unfiltered", subject_name, focal_path, suite_class)
+                     out_dir / "unfiltered", subject_name, focal_path, suite_class, imports)
         ms_unfiltered = mutation_score.compute_ms(raw).ms
         measured_methods = select_valid_methods(suite_methods, validity)
 
@@ -209,7 +212,7 @@ def measure_final_suite(
         return SuiteMeasurement(ms=None, per_mutant={}, validity=validity, ms_unfiltered=ms_unfiltered)
 
     per_mutant = _score(ws, entry, measured_methods, signal_mutants, mutants_dir,
-                        out_dir / "measure", subject_name, focal_path, suite_class)
+                        out_dir / "measure", subject_name, focal_path, suite_class, imports)
     report = mutation_score.compute_ms(per_mutant)
     (out_dir / "mutation_score.json").write_text(json.dumps(report.to_json(), indent=2), encoding="utf-8")
     return SuiteMeasurement(
@@ -218,8 +221,9 @@ def measure_final_suite(
 
 
 def _score(ws, entry, methods, signal_mutants, mutants_dir, out_dir, subject_name,
-           focal_path, suite_class) -> dict:
-    rendered = shell.render_shell(entry.package_name, suite_class, entry.test_import)
+           focal_path, suite_class, imports=None) -> dict:
+    rendered = shell.render_shell(entry.package_name, suite_class,
+                                  entry.test_import if imports is None else imports)
     path = subject.test_source_path(ws.root, entry.package_name, suite_class)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(shell.inject(rendered, "\n\n".join(methods)), encoding="utf-8")
