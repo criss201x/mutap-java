@@ -32,12 +32,16 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from mutap_java import maven, measure_suite, orchestrator, prompts, sandbox, shell, subject
+from mutap_java import maven, measure_suite, orchestrator, partition, prompts, sandbox, shell, subject
 from mutap_java.llm import LoggingLLM, make_llm
 
 SUBJECT = os.environ.get("MUTAP_SUBJECT", "Zappos_zappos-json")
 CLASS_NAME = os.environ.get("MUTAP_CLASS", "Strings")
 METHOD_NAME = os.environ.get("MUTAP_METHOD", "isNumber")
+
+#: F7 D7.5 -- with a seed, this condition is scored ONLY on the reserved
+#: evaluation half, the same half B is scored on, so the three are comparable.
+PARTITION_SEED = os.environ.get("MUTAP_PARTITION_SEED", "").strip()
 
 
 def repodata_path() -> Path:
@@ -77,7 +81,13 @@ def main() -> int:
         signal_set = measure_suite.build_frozen_signal_set(
             ws, entry, focal_path, SUBJECT, focal_fqn, out_dir
         )
-        print(f"   {len(signal_set['mutants'])} mutants in the signal set")
+        if PARTITION_SEED:
+            signal_set = partition.partition_signal_set(signal_set, seed=int(PARTITION_SEED))
+            (out_dir / "signal_set.json").write_text(json.dumps(signal_set, indent=2), encoding="utf-8")
+        scored_on = measure_suite.scoring_mutants(signal_set, PARTITION_SEED)
+        print(f"   {len(signal_set['mutants'])} mutants in the signal set; "
+              f"scored on {len(scored_on)}"
+              + (f" (reserved eval half, seed={PARTITION_SEED})" if PARTITION_SEED else " (whole set, pre-F7)"))
 
         print("-- single-pass generation (no behavior repair, no iteration) --")
         prompt = prompts.initial_prompt(
@@ -127,7 +137,7 @@ def main() -> int:
 
         print("-- post-hoc measurement (regression-oracle filter, D6.3) --")
         measurement = measure_suite.measure_final_suite(
-            ws, entry, suite_methods, signal_set["mutants"], out_dir / "mutants",
+            ws, entry, suite_methods, scored_on, out_dir / "mutants",
             out_dir, SUBJECT, filter_invalid=True,
         )
 
@@ -141,6 +151,7 @@ def main() -> int:
         "condition": "A", "subject": SUBJECT, "class": CLASS_NAME, "method": METHOD_NAME,
         "llm_provider": provider, "llm_model": model,
         "compile_attempts": cr.attempts,
+        "partition_seed": int(PARTITION_SEED) if PARTITION_SEED else None,
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "hostname": os.environ.get("HOSTNAME", "?"),
     }

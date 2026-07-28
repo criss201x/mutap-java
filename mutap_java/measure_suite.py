@@ -30,6 +30,23 @@ if TYPE_CHECKING:
     from mutap_java.subject import FocalMethodEntry
 
 
+def scoring_mutants(signal_set: dict, partition_seed: "str | None") -> list:
+    """The mutants a condition is SCORED on.
+
+    With a seed, that is the reserved evaluation half and nothing else (F7 D7.5);
+    the signal set passed in is partitioned in place by the caller. Without one,
+    the whole frozen set, which is the pre-F7 behaviour kept so F5/F6 runs stay
+    reproducible. A and C never see M_signal either way -- they have no use for
+    it -- but they must be scored on exactly the same half as B for the three to
+    be comparable.
+    """
+    from mutap_java import partition as _partition
+
+    if partition_seed:
+        return _partition.select(signal_set, "eval")
+    return signal_set["mutants"]
+
+
 def build_frozen_signal_set(
     ws: "Workspace",
     entry: "FocalMethodEntry",

@@ -217,6 +217,15 @@ Sub-fase adicional: inicializar Defects4J (clonado de repos), y **adaptar el eje
 
 ---
 
+## 8.1 Dos cautelas para la redacción del artículo (no son cambios al plan)
+
+Registradas aquí para que no se pierdan entre el plan y el informe final. Ninguna altera el procedimiento; ambas son exigencias de **cómo se escribe** el resultado, y el material para cumplirlas ya está en este documento.
+
+1. **Cerrar por escrito el encuadre de la renuncia a Defects4J.** El artículo debe declarar la decisión D7.1 con sus tres razones (necesidad ya cubierta por el sondeo; el activo de Defects4J son fallos reales que este experimento no consume; su condición de benchmark masivamente replicado lo hace *más* susceptible de memorización), y declarar también qué requisito la invertiría. Sin ese párrafo, la ausencia de Defects4J se lee como omisión en vez de como decisión razonada. Material: §3.1.
+2. **Modular la conclusión al nicho de los sujetos.** Los tres proyectos son de un mismo dominio (parsing / JSON / extracción de PDF). Toda afirmación de generalidad debe ir acotada a ese nicho, y el estrato post-corte y el segundo modelo deben presentarse como lo que son —sondas de generalización parcial—, no como prueba de validez externa. Material: §5.2 y la tabla de §8.
+
+---
+
 ## 9. Resumen de decisiones a validar
 
 | # | Decisión | Recomendación |

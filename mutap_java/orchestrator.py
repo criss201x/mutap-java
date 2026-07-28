@@ -152,7 +152,12 @@ class LoopResult:
     stop_reason: str
     final_ms: float | None
     final_suite_src: str
-    final_partition: dict  # {killed, survived, problematic} from the full consistency re-measure
+    final_partition: dict  # {killed, survived, problematic} from the full consistency
+    # re-measure. NOTE: "partition" here is the verdict partition, unrelated to F7's
+    # signal/evaluation split (partition.py) -- the name predates it.
+    suite_methods: list = field(default_factory=list)  # the accepted @Test method
+    # sources, so the caller can score the suite over a DIFFERENT mutant set than the
+    # loop ran on (F7 D7.5: the loop runs on M_signal, the reported score is M_eval)
 
 
 def run_loop(
@@ -297,7 +302,8 @@ def run_loop(
 
     rendered = shell.render_shell(entry.package_name, suite_class, entry.test_import)
     final_suite = shell.inject(rendered, "\n\n".join(suite_methods))
-    return LoopResult(rounds, stop_reason, state.ms(), final_suite, final_partition)
+    return LoopResult(rounds, stop_reason, state.ms(), final_suite, final_partition,
+                      suite_methods=list(suite_methods))
 
 
 def _apply_partition(state: LoopState, per_mutant: dict) -> None:

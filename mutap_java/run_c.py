@@ -22,12 +22,16 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from mutap_java import critic_agent, critic_loop, measure_suite, sandbox, subject
+from mutap_java import critic_agent, critic_loop, measure_suite, partition, sandbox, subject
 from mutap_java.llm import LoggingLLM, make_llm
 
 SUBJECT = os.environ.get("MUTAP_SUBJECT", "Zappos_zappos-json")
 CLASS_NAME = os.environ.get("MUTAP_CLASS", "Strings")
 METHOD_NAME = os.environ.get("MUTAP_METHOD", "isNumber")
+
+#: F7 D7.5 -- with a seed, this condition is scored ONLY on the reserved
+#: evaluation half, the same half B is scored on, so the three are comparable.
+PARTITION_SEED = os.environ.get("MUTAP_PARTITION_SEED", "").strip()
 
 
 def repodata_path() -> Path:
@@ -72,7 +76,13 @@ def main() -> int:
         signal_set = measure_suite.build_frozen_signal_set(
             ws, entry, focal_path, SUBJECT, focal_fqn, out_dir
         )
-        print(f"   {len(signal_set['mutants'])} mutants in the signal set (the critic never sees them)")
+        if PARTITION_SEED:
+            signal_set = partition.partition_signal_set(signal_set, seed=int(PARTITION_SEED))
+            (out_dir / "signal_set.json").write_text(json.dumps(signal_set, indent=2), encoding="utf-8")
+        scored_on = measure_suite.scoring_mutants(signal_set, PARTITION_SEED)
+        print(f"   {len(signal_set['mutants'])} mutants in the signal set (the critic never sees them); "
+              f"scored on {len(scored_on)}"
+              + (f" (reserved eval half, seed={PARTITION_SEED})" if PARTITION_SEED else " (whole set, pre-F7)"))
 
         print("-- running the critic loop (calls the real model; can take a while) --")
         result = critic_loop.run_critic_loop(ws, entry, llm, out_dir, SUBJECT, r_max=10)
@@ -80,7 +90,7 @@ def main() -> int:
 
         print("-- post-hoc measurement over the frozen signal set --")
         measurement = measure_suite.measure_final_suite(
-            ws, entry, result.suite_methods, signal_set["mutants"], out_dir / "mutants",
+            ws, entry, result.suite_methods, scored_on, out_dir / "mutants",
             out_dir, SUBJECT, filter_invalid=False,
         )
 
@@ -111,6 +121,7 @@ def main() -> int:
         "llm_provider": provider, "llm_model": model,
         "critic_prompt_version": critic_agent.PROMPT_VERSION,
         "critic_prompt_sha256": critic_agent.prompt_sha256(),
+        "partition_seed": int(PARTITION_SEED) if PARTITION_SEED else None,
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "hostname": os.environ.get("HOSTNAME", "?"),
     }

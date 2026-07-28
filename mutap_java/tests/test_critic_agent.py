@@ -16,6 +16,10 @@ from mutap_java import critic_agent  # noqa: E402
 FORBIDDEN_IMPORTS = {
     "mutation", "mutation_score", "surefire", "maven", "sandbox",
     "behavior_repair", "measure_suite", "orchestrator",
+    # F7: the signal/evaluation split. The critic must not be able to learn
+    # which mutants are reserved -- that would be a subtler form of the leak the
+    # barrier exists to prevent (FASE_7 §6).
+    "partition",
 }
 
 
@@ -55,8 +59,9 @@ def main() -> int:
     loop_src = agent_src.parent / "critic_loop.py"
     loop_imports = _imported_module_names(loop_src)
     check(
-        "critic_loop.py does not import mutation/mutation_score (measurement is post-hoc)",
-        not (loop_imports & {"mutation", "mutation_score"}),
+        "critic_loop.py does not import mutation/mutation_score/partition "
+        "(measurement and the reserved half are both post-hoc)",
+        not (loop_imports & {"mutation", "mutation_score", "partition"}),
     )
 
     # --- build_critic_context: only its three arguments reach the prompt ---

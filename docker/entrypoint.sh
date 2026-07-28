@@ -42,6 +42,9 @@ case "$cmd" in
   gate-f6-critic)
     exec python3 -m mutap_java.gate_f6_critic
     ;;
+  gate-f7-partition)
+    exec python3 -m mutap_java.gate_f7_partition
+    ;;
   run-a-real)
     exec python3 -m mutap_java.run_a
     ;;
@@ -67,6 +70,8 @@ mutap-on-chattester runner
                          evidence for docs/INFORME_EVIDENCIA.md, not a gate
   gate-f6-critic         F6 ablation gate: condition C's loop with a scripted critic
                          (no real model) + condition A's regression-oracle filter
+  gate-f7-partition      F7 gate: disjoint signal/eval partition -- proves B is seeded
+                         only from M_signal and scored only on the reserved half
   run-a-real             REAL run, condition A: single-pass generation, compile-repair
                          only, no behavior repair, no iteration (F6 baseline)
   run-c-real             REAL run, condition C: same trunk as B, but the strengthening
