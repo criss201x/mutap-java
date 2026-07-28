@@ -45,6 +45,12 @@ case "$cmd" in
   gate-f7-partition)
     exec python3 -m mutap_java.gate_f7_partition
     ;;
+  f7-survey)
+    exec python3 -m mutap_java.subject_survey
+    ;;
+  f7-screen)
+    exec python3 -m mutap_java.subject_screen
+    ;;
   run-a-real)
     exec python3 -m mutap_java.run_a
     ;;
@@ -72,6 +78,8 @@ mutap-on-chattester runner
                          (no real model) + condition A's regression-oracle filter
   gate-f7-partition      F7 gate: disjoint signal/eval partition -- proves B is seeded
                          only from M_signal and scored only on the reserved half
+  f7-survey              F7 stage 1: raw mutation surface of every focal method (no LLM)
+  f7-screen              F7 stage 2: admit candidates by headroom, MS(A) in [0.30, 0.75]
   run-a-real             REAL run, condition A: single-pass generation, compile-repair
                          only, no behavior repair, no iteration (F6 baseline)
   run-c-real             REAL run, condition C: same trunk as B, but the strengthening
