@@ -5,11 +5,9 @@
 still saturates at 22 of 24 killable. Surface does not predict how much room the
 B-vs-C contrast has. What does predict it is where the floor sits, so this runs
 **condition A** -- the unrefined baseline, one LLM call -- on each candidate and
-admits those whose MS(A) falls in a pre-registered band (D7.2):
-
-  MS(A) < 0.30   too low: likely dominated by problematic mutants or unstable
-  MS(A) > 0.75   no headroom: refinement has almost nothing left to win
-  otherwise      admitted
+admits those that still leave room for refinement to win something. See _admit()
+for the exact rule and for the correction the first screening run forced on
+D7.2 as originally written.
 
 Invokes `run_a` as a subprocess per candidate rather than reimplementing it, so
 screening exercises exactly the verified condition-A path and leaves the usual
@@ -36,6 +34,9 @@ MIN_RAW_MUTANTS = int(os.environ.get("F7_MIN_RAW", "15"))
 BAND_LOW = float(os.environ.get("F7_BAND_LOW", "0.30"))
 BAND_HIGH = float(os.environ.get("F7_BAND_HIGH", "0.75"))
 STATIC_ONLY = os.environ.get("F7_STATIC_ONLY", "1") == "1"
+#: Below this many non-problematic mutants, both halves of the partition would
+#: be too small to measure anything (F7 §8, mirrors partition.MIN_MUTANTS_TO_PARTITION).
+MIN_MEASURABLE = int(os.environ.get("F7_MIN_MEASURABLE", "10"))
 
 
 def candidates() -> list[dict]:
@@ -81,6 +82,7 @@ def screen_one(cand: dict) -> dict:
     run_dir = latest_a_run(cand["class"], cand["method"])
     row["run_dir"] = str(run_dir) if run_dir else None
 
+    row["compiled_at_all"] = bool(run_dir and (run_dir / "measurement.json").exists())
     if run_dir and (run_dir / "measurement.json").exists():
         m = json.loads((run_dir / "measurement.json").read_text(encoding="utf-8"))
         v = m["validity"]
@@ -97,18 +99,54 @@ def screen_one(cand: dict) -> dict:
     else:
         row.update({"ms_a": None, "error": (proc.stdout or "")[-600:] or (proc.stderr or "")[-600:]})
 
-    ms = row.get("ms_a")
-    if ms is None:
-        row["admitted"], row["reason"] = False, "no measurement (A did not compile or crashed)"
-    elif row.get("n_measured", 0) < 10:
-        row["admitted"], row["reason"] = False, "fewer than 10 measurable mutants (F7 §8)"
-    elif ms < BAND_LOW:
-        row["admitted"], row["reason"] = False, f"MS(A)={ms:.3f} < {BAND_LOW}"
-    elif ms > BAND_HIGH:
-        row["admitted"], row["reason"] = False, f"MS(A)={ms:.3f} > {BAND_HIGH} (no headroom)"
-    else:
-        row["admitted"], row["reason"] = True, f"MS(A)={ms:.3f} in [{BAND_LOW}, {BAND_HIGH}]"
+    _admit(row)
     return row
+
+
+def _admit(row: dict) -> None:
+    """Admission, corrected after the first screening run.
+
+    D7.2 as written rejected every subject whose MS(A) was None, lumping three
+    very different outcomes together -- and one of them is the most informative
+    kind of subject there is. The corrected rule separates them:
+
+      * A never compiled          -> REJECT. Round 0 of B and C is the very same
+                                     generation plus compile-repair, so a subject
+                                     A cannot compile is unusable for all three.
+      * every mutant PROBLEMATIC  -> REJECT. Nothing is measurable for anyone.
+      * A compiled but its suite  -> ADMIT. The floor is at zero, which is maximum
+        violates the invariant       headroom, not absent headroom: this is exactly
+                                     where behavior repair shows its worth, as
+                                     MapUtils did in F6 (A would have reported a
+                                     perfect 1.0 from a factually wrong suite).
+      * measurable                -> reject only on SATURATION (MS(A) > BAND_HIGH).
+                                     A low-but-measurable score is headroom too, so
+                                     the lower bound is no longer a rejection.
+    """
+    ms = row.get("ms_a")
+    n_measured = row.get("n_measured") or 0
+    n_prob = row.get("n_problematic") or 0
+
+    if ms is not None:
+        if ms > BAND_HIGH:
+            row["admitted"], row["reason"] = False, f"MS(A)={ms:.3f} > {BAND_HIGH} (saturated, no headroom)"
+        elif n_measured - n_prob < MIN_MEASURABLE:
+            row["admitted"], row["reason"] = False, (
+                f"only {n_measured - n_prob} non-problematic mutants (< {MIN_MEASURABLE}, F7 §8)")
+        else:
+            row["admitted"], row["reason"] = True, f"MS(A)={ms:.3f}, headroom available"
+        return
+
+    if not row.get("compiled_at_all"):
+        row["admitted"], row["reason"] = False, "A never compiled (B and C fail at round 0 too)"
+    elif n_measured and n_prob == n_measured:
+        row["admitted"], row["reason"] = False, f"all {n_prob} mutants PROBLEMATIC (unmeasurable)"
+    elif row.get("violation_rate"):
+        row["admitted"], row["reason"] = True, (
+            "A compiled but its suite violates the regression invariant -- floor at zero, "
+            "maximum headroom for behavior repair")
+    else:
+        row["admitted"], row["reason"] = False, "compiled but produced no measurable outcome"
 
 
 def main() -> int:
