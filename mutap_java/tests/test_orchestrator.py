@@ -114,6 +114,21 @@ def main() -> int:
           split_imports("import static org.junit.Assert.*;\n@Test void t(){}")[1]
           == ["import static org.junit.Assert.*;"])
 
+    # The real regression: asking for imports made the model answer with a whole
+    # file, and the class declaration then got injected into the shell's //TOFILL.
+    whole_file, wf_imports = split_imports(
+        "import java.util.List;\nimport org.junit.Test;\n\n"
+        "public class RulingMutapTest {\n\n    @Test\n    public void t() {\n"
+        "        assertTrue(true);\n    }\n}")
+    check("split_imports unwraps a whole-file answer down to its members",
+          "class RulingMutapTest" not in whole_file and whole_file.strip().startswith("@Test"))
+    check("unwrapping keeps the method intact", "assertTrue(true)" in whole_file)
+    check("unwrapping keeps braces balanced",
+          whole_file.count("{") == whole_file.count("}"))
+    check("imports still harvested from a whole-file answer", len(wf_imports) == 2)
+    check("a bare method is left alone by the unwrapper",
+          split_imports("@Test\npublic void t() { assertTrue(true); }")[0].startswith("@Test"))
+
     merged = merge_imports("import org.junit.Test;\nimport java.util.List;",
                            ["import java.util.List;", "import java.util.Map;"])
     check("merge_imports keeps the subject's own imports first",

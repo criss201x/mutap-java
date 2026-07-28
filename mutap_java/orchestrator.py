@@ -151,7 +151,7 @@ def split_imports(source: str) -> "tuple[str, list[str]]":
     """
     imports = [m.group(0).strip() for m in _IMPORT_RE.finditer(source)]
     body = _IMPORT_RE.sub("", source).strip()
-    return body, imports
+    return unwrap_class(body), imports
 
 
 def merge_imports(base: str, extra: list) -> str:
@@ -174,13 +174,42 @@ def merge_imports(base: str, extra: list) -> str:
     return "\n".join(out)
 
 
+_CLASS_DECL_RE = re.compile(r"\b(?:public\s+|final\s+|abstract\s+)*class\s+\w+[^{]*\{", re.M)
+
+
+def unwrap_class(source: str) -> str:
+    """Return the members of a class declaration, or `source` unchanged.
+
+    Asking the repair reply for imports made the model escalate from returning a
+    method to returning a whole file -- imports plus `public class FooMutapTest
+    { ... }`. Stripping the imports then left a class declaration to be injected
+    into the shell's //TOFILL, i.e. a class nested inside a class. Prompt wording
+    alone is not a guarantee, so the shape is corrected structurally here.
+    """
+    m = _CLASS_DECL_RE.search(source)
+    if not m:
+        return source
+    depth, start = 1, m.end()
+    for i in range(start, len(source)):
+        c = source[i]
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                return source[start:i].strip()
+    return source[start:].strip()  # unbalanced: take what there is, let javac judge
+
+
 def repair_prompt(candidate: str, error: str) -> str:
-    """The compile-repair re-prompt. Explicitly invites imports (see split_imports)."""
+    """The compile-repair re-prompt. Explicitly invites imports (see split_imports)
+    while ruling out the whole-file answer that invitation otherwise provokes."""
     return (
         f"# Test method\n{candidate}\n\n# Compiler error\n{error}\n\n"
         "# Instruction\nRepair the test method so it compiles. If a type cannot be "
-        "found, add the `import` statements it needs before the method. Return only "
-        "those imports and the test method, enclosed in ``` ```."
+        "found, add the `import` statements it needs before the method. Return the "
+        "imports and the single @Test method only, enclosed in ``` ```. Do NOT "
+        "include a package statement or a class declaration."
     )
 
 
