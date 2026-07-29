@@ -137,8 +137,13 @@ public final class AssertionRepairer {
         if (original.isStringLiteralExpr()) {
             return new StringLiteralExpr(newValue);
         }
+        // Unreachable when the plan comes from the splitter, which now classifies
+        // such an assertion as EQUALS_NONLITERAL and gets DISCARD instead. Kept as
+        // an invariant: reaching it means the two tools have diverged on what is
+        // rewritable, which is the failure RF3-2 exists to prevent.
         throw new IllegalArgumentException(
-                "REWRITE unsupported for literal type: " + original.getClass().getSimpleName());
+                "REWRITE unsupported for literal type: " + original.getClass().getSimpleName()
+                        + " -- splitter and repairer disagree on rewritability (RF3-2)");
     }
 
     private AssertionRepairer() {}

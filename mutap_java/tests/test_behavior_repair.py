@@ -40,6 +40,20 @@ def main() -> int:
     action, val = decide_action(Verdict.ASSERT_FAIL, "OTHER", actual=None)
     check("ASSERT_FAIL + OTHER -> DISCARD (v1 limitation)", action == RepairAction.DISCARD)
 
+
+    # The case that cost F7's grid 18 cells across four subjects: a real
+    # assertEquals whose expected value is not a rebuildable literal
+    # (Integer.MAX_VALUE, Fraction.ZERO). It used to reach the Java repairer and
+    # throw, killing the run; it must degrade to DISCARD like any other v1 gap.
+    check("ASSERT_FAIL + EQUALS_NONLITERAL -> DISCARD, not a crash",
+          decide_action(Verdict.ASSERT_FAIL, "EQUALS_NONLITERAL", "42")
+          == (RepairAction.DISCARD, None))
+    check("EQUALS_NONLITERAL is dropped even when a value WAS extracted",
+          decide_action(Verdict.ASSERT_FAIL, "EQUALS_NONLITERAL", "anything")[0]
+          == RepairAction.DISCARD)
+    check("PASS + EQUALS_NONLITERAL is still KEPT (only repair is unsupported)",
+          decide_action(Verdict.PASS, "EQUALS_NONLITERAL", None)
+          == (RepairAction.KEEP, None))
     # --- RUNTIME_ERROR / SKIPPED -> always DISCARD, regardless of kind ---
     for kind in ("TRUE", "FALSE", "EQUALS", "OTHER"):
         action, val = decide_action(Verdict.RUNTIME_ERROR, kind, actual=None)

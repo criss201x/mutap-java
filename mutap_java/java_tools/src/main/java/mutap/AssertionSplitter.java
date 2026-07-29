@@ -65,7 +65,7 @@ public final class AssertionSplitter {
             String probeMethod = method.getNameAsString() + "_probe_" + index;
             Map<String, Object> entry = new LinkedHashMap<>();
             entry.put("index", index);
-            entry.put("kind", AssertionKinds.kindOf(call.getNameAsString()));
+            entry.put("kind", AssertionKinds.kindOf(call));
             entry.put("assertion_src", stmt.toString());
             entry.put("probe_method", probeMethod);
             entry.put("probe_src", buildProbe(probeMethod, prefix, stmt));

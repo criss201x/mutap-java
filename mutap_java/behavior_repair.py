@@ -44,7 +44,12 @@ def decide_action(verdict: Verdict, kind: str, actual: str | None) -> tuple[Repa
             if actual is None:
                 return RepairAction.DISCARD, None  # couldn't extract a value -- not reparable
             return RepairAction.REWRITE, actual
-        return RepairAction.DISCARD, None  # kind == OTHER: unsupported in v1 (D3.4)
+        # EQUALS_NONLITERAL: a real assertEquals whose expected value is not a
+        # literal REWRITE can rebuild (Integer.MAX_VALUE, Fraction.ZERO, a
+        # constructor call). Same v1 boundary as OTHER, reached by a different
+        # route, and dropped rather than fatal -- it used to throw from the Java
+        # repairer and take the whole run down (F7 grid, 18 cells).
+        return RepairAction.DISCARD, None  # OTHER / EQUALS_NONLITERAL: unsupported in v1 (D3.4)
     return RepairAction.DISCARD, None  # RUNTIME_ERROR / SKIPPED: prefix or assertion blew up
 
 
