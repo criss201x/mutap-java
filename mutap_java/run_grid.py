@@ -30,15 +30,19 @@ SUBJECTS = Path(os.environ.get("MUTAP_SUBJECTS_FILE", str(HERE / "subjects_f7.js
 OUT_ROOT = Path(os.environ.get("MUTAP_OUT_ROOT", "/opt/mutap/out"))
 LEDGER = OUT_ROOT / "f7_grid_ledger.json"
 
-PARTITION_SEED = os.environ.get("MUTAP_PARTITION_SEED", "20260728")
-REPETITIONS = int(os.environ.get("F7_REPETITIONS", "3"))
+#: `or` rather than a dict default: docker-compose forwards an unset variable
+#: as the EMPTY STRING, so .get(k, default) yields "" and never the default.
+#: An empty seed silently disables the partition -- the very thing F7 exists
+#: to fix -- so the whole grid would have run under the old, biased design.
+PARTITION_SEED = os.environ.get("MUTAP_PARTITION_SEED") or "20260728"
+REPETITIONS = int(os.environ.get("F7_REPETITIONS") or "3")
 #: Condition -> the module that runs it. B is run_experiment (the F4 loop).
 CONDITIONS = {
     "A": "mutap_java.run_a",
     "B": "mutap_java.run_experiment",
     "C": "mutap_java.run_c",
 }
-ONLY = [c for c in os.environ.get("F7_CONDITIONS", "A,B,C").split(",") if c.strip()]
+ONLY = [c for c in (os.environ.get("F7_CONDITIONS") or "A,B,C").split(",") if c.strip()]
 
 
 def load_ledger() -> dict:
@@ -89,6 +93,12 @@ def run_cell(subj: dict, cond: str, rep: int) -> dict:
 
 
 def main() -> int:
+    if not PARTITION_SEED.strip():
+        print("ERROR: empty partition seed. Refusing to run the grid without the "
+              "signal/eval split -- that is the pre-F7 design in which B is scored "
+              "on the mutants it was shown (FASE_7 §1.2).", file=sys.stderr)
+        return 2
+
     subjects = json.loads(SUBJECTS.read_text(encoding="utf-8"))["subjects"]
     ledger = load_ledger()
 
