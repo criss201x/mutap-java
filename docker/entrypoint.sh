@@ -48,6 +48,9 @@ case "$cmd" in
   d4j-provision)
     exec python3 -m mutap_java.d4j_provision
     ;;
+  f7-grid)
+    exec python3 -m mutap_java.run_grid
+    ;;
   f7-survey)
     exec python3 -m mutap_java.subject_survey
     ;;
@@ -83,6 +86,8 @@ mutap-on-chattester runner
                          only from M_signal and scored only on the reserved half
   d4j-provision          F7: clone the subject projects from Defects4J's repos at
                          pinned tags (Defects4J as a source of projects, not a framework)
+  f7-grid                F7 main grid: frozen subjects x {A,B,C} x reps, partition
+                         active; resumable via out/f7_grid_ledger.json
   f7-survey              F7 stage 1: raw mutation surface of every focal method (no LLM)
   f7-screen              F7 stage 2: admit candidates by headroom, MS(A) in [0.30, 0.75]
   run-a-real             REAL run, condition A: single-pass generation, compile-repair
