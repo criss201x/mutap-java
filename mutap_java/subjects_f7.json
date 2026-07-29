@@ -1,0 +1,198 @@
+{
+  "frozen_at": "2026-07-29T01:23:00.405396+00:00",
+  "source": "defects4j-repos (projects only; Major/Ant/runner unused)",
+  "screening": {
+    "min_raw": 15,
+    "max_raw": 39,
+    "band_high": 0.75,
+    "min_measurable": 10,
+    "static_only": true,
+    "jdk_only_signature": true,
+    "max_per_class": 2
+  },
+  "provenance": {
+    "commons-lang_3_8_1": {
+      "tag": "LANG_3_8_1",
+      "commit": "eb5b11a25c9e61f9b25a540682816ebb103b735c"
+    },
+    "commons-codec_1_11": {
+      "tag": "commons-codec-1.11",
+      "commit": "9ceef2231549e95f7868266f38b0c7e1a0a40ed4"
+    },
+    "commons-csv_1_5": {
+      "tag": "csv-1.5-RC1",
+      "commit": "f76a1357057cd3caaf9b0904d9cc57ce384658a3"
+    },
+    "commons-cli_1_4": {
+      "tag": "cli-1.4",
+      "commit": "f7153c3c10cc8060d3858a6a90d7ddccd0b3533e"
+    }
+  },
+  "subjects": [
+    {
+      "subject": "commons-lang_3_8_1",
+      "class": "LocaleUtils",
+      "method": "toLocale",
+      "statement": "toLocale(String str)",
+      "package": "org.apache.commons.lang3",
+      "raw_mutants": 38,
+      "n_signal_set": 34,
+      "ms_a": 0.0,
+      "admission": "MS(A)=0.000, headroom available"
+    },
+    {
+      "subject": "commons-lang_3_8_1",
+      "class": "ArrayUtils",
+      "method": "insert",
+      "statement": "insert(int index, boolean[] array, boolean values)",
+      "package": "org.apache.commons.lang3",
+      "raw_mutants": 37,
+      "n_signal_set": 29,
+      "ms_a": 0.29411764705882354,
+      "admission": "MS(A)=0.294, headroom available"
+    },
+    {
+      "subject": "commons-lang_3_8_1",
+      "class": "Fraction",
+      "method": "getReducedFraction",
+      "statement": "getReducedFraction(int numerator, int denominator)",
+      "package": "org.apache.commons.lang3.math",
+      "raw_mutants": 37,
+      "n_signal_set": 37,
+      "ms_a": 0.46153846153846156,
+      "admission": "MS(A)=0.462, headroom available"
+    },
+    {
+      "subject": "commons-lang_3_8_1",
+      "class": "StringUtils",
+      "method": "stripStart",
+      "statement": "stripStart(String str, String stripChars)",
+      "package": "org.apache.commons.lang3",
+      "raw_mutants": 35,
+      "n_signal_set": 26,
+      "ms_a": 0.65,
+      "admission": "MS(A)=0.650, headroom available"
+    },
+    {
+      "subject": "commons-lang_3_8_1",
+      "class": "CharSetUtils",
+      "method": "squeeze",
+      "statement": "squeeze(String str, String set)",
+      "package": "org.apache.commons.lang3",
+      "raw_mutants": 34,
+      "n_signal_set": 26,
+      "ms_a": 0.42105263157894735,
+      "admission": "MS(A)=0.421, headroom available"
+    },
+    {
+      "subject": "commons-codec_1_11",
+      "class": "QuotedPrintableCodec",
+      "method": "decodeQuotedPrintable",
+      "statement": "decodeQuotedPrintable(byte[] bytes)",
+      "package": "org.apache.commons.codec.net",
+      "raw_mutants": 34,
+      "n_signal_set": 30,
+      "ms_a": null,
+      "admission": "A compiled but its suite violates the regression invariant -- floor at zero, maximum headroom (30 mutants in the signal set)"
+    },
+    {
+      "subject": "commons-cli_1_4",
+      "class": "PatternOptionBuilder",
+      "method": "parsePattern",
+      "statement": "parsePattern(String pattern)",
+      "package": "org.apache.commons.cli",
+      "raw_mutants": 32,
+      "n_signal_set": 24,
+      "ms_a": 0.5555555555555556,
+      "admission": "MS(A)=0.556, headroom available"
+    },
+    {
+      "subject": "commons-lang_3_8_1",
+      "class": "DurationFormatUtils",
+      "method": "formatDurationWords",
+      "statement": "formatDurationWords(long durationMillis, boolean suppressLeadingZeroElements, boolean suppressTrailingZeroElements)",
+      "package": "org.apache.commons.lang3.time",
+      "raw_mutants": 31,
+      "n_signal_set": 31,
+      "ms_a": null,
+      "admission": "A compiled but its suite violates the regression invariant -- floor at zero, maximum headroom (31 mutants in the signal set)"
+    },
+    {
+      "subject": "commons-lang_3_8_1",
+      "class": "Conversion",
+      "method": "intArrayToLong",
+      "statement": "intArrayToLong(int[] src, int srcPos, long dstInit, int dstPos, int nInts)",
+      "package": "org.apache.commons.lang3",
+      "raw_mutants": 28,
+      "n_signal_set": 28,
+      "ms_a": null,
+      "admission": "A compiled but its suite violates the regression invariant -- floor at zero, maximum headroom (28 mutants in the signal set)"
+    },
+    {
+      "subject": "commons-codec_1_11",
+      "class": "BinaryCodec",
+      "method": "fromAscii",
+      "statement": "fromAscii(char[] ascii)",
+      "package": "org.apache.commons.codec.binary",
+      "raw_mutants": 28,
+      "n_signal_set": 24,
+      "ms_a": null,
+      "admission": "A compiled but its suite violates the regression invariant -- floor at zero, maximum headroom (24 mutants in the signal set)"
+    },
+    {
+      "subject": "commons-codec_1_11",
+      "class": "Base64",
+      "method": "isBase64",
+      "statement": "isBase64(byte octet)",
+      "package": "org.apache.commons.codec.binary",
+      "raw_mutants": 23,
+      "n_signal_set": 23,
+      "ms_a": null,
+      "admission": "A compiled but its suite violates the regression invariant -- floor at zero, maximum headroom (23 mutants in the signal set)"
+    },
+    {
+      "subject": "commons-codec_1_11",
+      "class": "URLCodec",
+      "method": "decodeUrl",
+      "statement": "decodeUrl(byte[] bytes)",
+      "package": "org.apache.commons.codec.net",
+      "raw_mutants": 23,
+      "n_signal_set": 19,
+      "ms_a": null,
+      "admission": "A compiled but its suite violates the regression invariant -- floor at zero, maximum headroom (19 mutants in the signal set)"
+    },
+    {
+      "subject": "commons-lang_3_8_1",
+      "class": "ExceptionUtils",
+      "method": "removeCommonFrames",
+      "statement": "removeCommonFrames(List<String> causeFrames, List<String> wrapperFrames)",
+      "package": "org.apache.commons.lang3.exception",
+      "raw_mutants": 22,
+      "n_signal_set": 14,
+      "ms_a": null,
+      "admission": "A compiled but its suite violates the regression invariant -- floor at zero, maximum headroom (14 mutants in the signal set)"
+    },
+    {
+      "subject": "commons-lang_3_8_1",
+      "class": "ClassUtils",
+      "method": "toClass",
+      "statement": "toClass(Object array)",
+      "package": "org.apache.commons.lang3",
+      "raw_mutants": 21,
+      "n_signal_set": 13,
+      "ms_a": 0.7,
+      "admission": "MS(A)=0.700, headroom available"
+    },
+    {
+      "subject": "commons-lang_3_8_1",
+      "class": "InheritanceUtils",
+      "method": "distance",
+      "statement": "distance(Class<?> child, Class<?> parent)",
+      "package": "org.apache.commons.lang3.reflect",
+      "raw_mutants": 21,
+      "n_signal_set": 13,
+      "ms_a": 0.75,
+      "admission": "MS(A)=0.750, headroom available"
+    }
+  ]
+}

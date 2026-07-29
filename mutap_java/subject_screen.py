@@ -34,13 +34,27 @@ MIN_RAW_MUTANTS = int(os.environ.get("F7_MIN_RAW", "15"))
 BAND_LOW = float(os.environ.get("F7_BAND_LOW", "0.30"))
 BAND_HIGH = float(os.environ.get("F7_BAND_HIGH", "0.75"))
 STATIC_ONLY = os.environ.get("F7_STATIC_ONLY", "1") == "1"
+#: Upper band too: a method with a huge surface costs proportionally more to
+#: measure, and the grid multiplies that by conditions x repetitions.
+MAX_RAW_MUTANTS = int(os.environ.get("F7_MAX_RAW", "39"))
+#: At most this many candidates from one class. commons-lang would otherwise
+#: contribute ten overloads of ArrayUtils.insert and call it ten subjects; the
+#: point of scaling is variety of code, not of signatures over the same body.
+MAX_PER_CLASS = int(os.environ.get("F7_MAX_PER_CLASS", "2"))
+#: How many to actually screen. Each costs a full condition-A run, so the
+#: shortlist is capped rather than screening all 176 intermediate candidates.
+SHORTLIST = int(os.environ.get("F7_SHORTLIST", "20"))
 #: Below this many non-problematic mutants, both halves of the partition would
 #: be too small to measure anything (F7 §8, mirrors partition.MIN_MUTANTS_TO_PARTITION).
 MIN_MEASURABLE = int(os.environ.get("F7_MIN_MEASURABLE", "10"))
 
 
 def candidates() -> list[dict]:
+    """The shortlist to screen: deduplicated, banded, and spread across classes."""
     rows = json.load(open(SURVEY, encoding="utf-8"))
+
+    # One entry per (project, class, method): overloads share a body and would
+    # otherwise crowd out genuinely different code. Keep the largest surface.
     seen, uniq = set(), []
     for r in sorted(rows, key=lambda r: -r["raw_mutants"]):
         key = (r["project"], r["class"], r["method"])
@@ -48,12 +62,24 @@ def candidates() -> list[dict]:
             continue
         seen.add(key)
         uniq.append(r)
-    out = [r for r in uniq if r["raw_mutants"] >= MIN_RAW_MUTANTS]
+
+    out = [r for r in uniq if MIN_RAW_MUTANTS <= r["raw_mutants"] <= MAX_RAW_MUTANTS]
     if STATIC_ONLY:
-        # D7.3: instance methods need the receiver constructed, which the frozen
-        # trunk prompt does not provide. Excluded rather than working around it.
+        # D7.3: an instance method needs its receiver constructed, which the
+        # frozen trunk prompt does not provide. Excluded, not worked around.
         out = [r for r in out if r.get("is_static")]
-    return out
+
+    # Spread: cap per class, then interleave classes so the shortlist does not
+    # become the first N methods of StringUtils.
+    by_class: dict = {}
+    for r in sorted(out, key=lambda r: -r["raw_mutants"]):
+        by_class.setdefault((r["project"], r["class"]), []).append(r)
+    picked: list = []
+    for rank in range(MAX_PER_CLASS):
+        for group in sorted(by_class.values(), key=lambda g: -g[0]["raw_mutants"]):
+            if rank < len(group):
+                picked.append(group[rank])
+    return picked[:SHORTLIST]
 
 
 def latest_a_run(cls: str, meth: str) -> "Path | None":
@@ -71,6 +97,11 @@ def screen_one(cand: dict) -> dict:
         "MUTAP_CLASS": cand["class"],
         "MUTAP_METHOD": cand["method"],
     })
+    if env.get("MUTAP_SUBJECT_SOURCE", "").strip().lower() == "d4j":
+        # No dataset supplies these: the package locates the source file, and the
+        # statement disambiguates overloads that share a name.
+        env["MUTAP_PACKAGE"] = cand.get("package", "")
+        env["MUTAP_STATEMENT"] = cand.get("statement", "")
     env.pop("MUTAP_PARTITION_SEED", None)  # screen on the whole set, by design
 
     proc = subprocess.run(
@@ -83,6 +114,13 @@ def screen_one(cand: dict) -> dict:
     row["run_dir"] = str(run_dir) if run_dir else None
 
     row["compiled_at_all"] = bool(run_dir and (run_dir / "measurement.json").exists())
+    # Size of the frozen signal set, independent of whether anything was
+    # measurable. Needed because a subject whose suite is entirely invalid
+    # reports zero measured mutants, which says nothing about how many it HAS --
+    # and the partition still needs enough of them to split.
+    if run_dir and (run_dir / "signal_set.json").exists():
+        row["n_signal_set"] = len(
+            json.loads((run_dir / "signal_set.json").read_text(encoding="utf-8"))["mutants"])
     if run_dir and (run_dir / "measurement.json").exists():
         m = json.loads((run_dir / "measurement.json").read_text(encoding="utf-8"))
         v = m["validity"]
@@ -142,9 +180,19 @@ def _admit(row: dict) -> None:
     elif n_measured and n_prob == n_measured:
         row["admitted"], row["reason"] = False, f"all {n_prob} mutants PROBLEMATIC (unmeasurable)"
     elif row.get("violation_rate"):
-        row["admitted"], row["reason"] = True, (
-            "A compiled but its suite violates the regression invariant -- floor at zero, "
-            "maximum headroom for behavior repair")
+        # Floor at zero is maximum headroom -- but only if there is a signal set
+        # big enough to partition. With every method filtered out as invalid,
+        # n_measured is 0 and carries no information about the subject's size,
+        # so the frozen set is consulted directly. This caught
+        # ConstructorUtils.getMatchingAccessibleConstructor at 8 mutants.
+        n_set = row.get("n_signal_set")
+        if n_set is not None and n_set < MIN_MEASURABLE:
+            row["admitted"], row["reason"] = False, (
+                f"only {n_set} mutants in the signal set (< {MIN_MEASURABLE}, F7 §8)")
+        else:
+            row["admitted"], row["reason"] = True, (
+                f"A compiled but its suite violates the regression invariant -- floor at "
+                f"zero, maximum headroom ({n_set} mutants in the signal set)")
     else:
         row["admitted"], row["reason"] = False, "compiled but produced no measurable outcome"
 
