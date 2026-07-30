@@ -101,7 +101,9 @@ def main() -> int:
         (out_dir / "response.java").write_text(response, encoding="utf-8")
 
         method = orchestrator.rename_test_method(
-            orchestrator.extract_method(response), "test_condition_a"
+            orchestrator.normalize_to_single_method(
+                orchestrator.extract_method(response), "test_condition_a"),
+            "test_condition_a",
         )
 
         extra_imports: list = []

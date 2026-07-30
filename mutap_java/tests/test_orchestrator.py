@@ -141,6 +141,26 @@ def main() -> int:
     check("merge_imports tolerates an empty base",
           merge_imports("", ["import java.util.Map;"]).strip() == "import java.util.Map;")
 
+    # F7's generalisation arm: deepseek-coder-v2 answers with a whole test class,
+    # several @Test methods and imports included, where qwen answers with a bare
+    # method. Every B and C cell died in the splitter, which parses ONE method
+    # declaration; A silently varied between a full suite and an empty one. The
+    # trunk consumes one AUT per round, so an answer is normalised to that shape.
+    from mutap_java.orchestrator import normalize_to_single_method as norm
+    one = "@Test\npublic void t() {\n    assertTrue(X.f(1));\n}"
+    check("normalize is a NO-OP on an answer that is already one method "
+          "(so the qwen runs stay comparable)", norm(one).strip() == one.strip())
+    klass = ("import org.junit.Test;\n\npublic class FooTest {\n"
+             "    @Test\n    public void a() {\n        assertNull(L.f(null));\n    }\n\n"
+             "    @Test\n    public void b() {\n        assertEquals(1, L.g());\n    }\n}")
+    merged = norm(klass, "test_round_0")
+    check("a whole class collapses to exactly one @Test method", merged.count("@Test") == 1)
+    check("no class declaration survives", "class FooTest" not in merged)
+    check("every assertion is preserved, not just the first method's",
+          "assertNull(L.f(null));" in merged and "assertEquals(1, L.g());" in merged)
+    check("braces stay balanced", merged.count("{") == merged.count("}"))
+    check("imports are stripped from the method body", "import " not in merged)
+
     rp = repair_prompt("@Test void t(){}", "cannot find symbol: class HashMap")
     check("repair_prompt shows the compiler error", "cannot find symbol" in rp)
     check("repair_prompt explicitly invites imports", "import" in rp)

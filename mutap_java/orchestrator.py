@@ -224,6 +224,54 @@ def repair_prompt(candidate: str, error: str) -> str:
     )
 
 
+_TEST_METHOD_RE = re.compile(
+    r"@Test[^\n]*\s*(?:public\s+|final\s+)*void\s+\w+\s*\([^)]*\)[^{]*\{", re.M)
+
+
+def _method_bodies(source: str) -> list:
+    """Bodies of every @Test method in `source`, by brace matching."""
+    out = []
+    for m in _TEST_METHOD_RE.finditer(source):
+        depth, start = 1, m.end()
+        for i in range(start, len(source)):
+            if source[i] == "{":
+                depth += 1
+            elif source[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    out.append(source[start:i].strip())
+                    break
+    return out
+
+
+def normalize_to_single_method(source: str, method_name: str = "test_generated") -> str:
+    """Reduce a model's answer to the ONE @Test method the trunk consumes.
+
+    The loop's contract, inherited from MuTAP's Algorithm 1, is one AUT per
+    round: behavior repair splits that method into per-assertion probes, and the
+    splitter parses it with parseMethodDeclaration. Nothing in the harness
+    accepts a class.
+
+    qwen2.5-coder happens to answer with a bare method, so this was never
+    exercised; deepseek-coder-v2 answers with a whole test class, several @Test
+    methods and imports included. F7's generalisation arm lost every B and C cell
+    to the splitter refusing to parse that, while A silently varied between a
+    full suite and an empty one depending on whether compile-repair had happened
+    to fire and unwrap it. Two models were being given two different conditions.
+
+    Merges the bodies rather than keeping the first, so the assertions the model
+    produced are preserved and the splitter can judge them one by one. It is a
+    NO-OP on an answer that already is a single method, which is what keeps the
+    already-collected qwen runs comparable.
+    """
+    body, _imports = split_imports(source)   # also unwraps a class declaration
+    bodies = _method_bodies(body)
+    if len(bodies) <= 1:
+        return body
+    merged = "\n".join(b for b in bodies if b.strip())
+    return f"@Test\npublic void {method_name}() {{\n{merged}\n}}"
+
+
 def rename_test_method(method_src: str, new_name: str) -> str:
     """Rename the single test method's identifier so AUTs from different rounds
     never collide in the one suite class (RF4-3). Operates on the `void <name>(`
@@ -294,7 +342,8 @@ def run_loop(
 
     def refine(raw_response: str, round_dir: Path, method_name: str) -> "behavior_repair.RepairResult":
         """compile-repair (D4.4) then behavior repair against the PUT original (D4.2)."""
-        method = rename_test_method(extract_method(raw_response), method_name)
+        method = rename_test_method(
+            normalize_to_single_method(extract_method(raw_response), method_name), method_name)
 
         def compile_fn(candidate: str) -> tuple:
             trial = list(suite_methods) + [candidate]
