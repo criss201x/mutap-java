@@ -48,6 +48,11 @@ CONDITIONS = {
     "C": "mutap_java.run_c",
 }
 ONLY = [c for c in (os.environ.get("F7_CONDITIONS") or "A,B,C").split(",") if c.strip()]
+#: Restrict to named subjects, as "Class.method" separated by commas. Used for
+#: the generalisation arm (D7.7), which runs a subset chosen to span the
+#: difficulty range rather than the whole set, to test whether the main grid's
+#: result holds for another model without doubling its cost.
+SUBSET = {x.strip() for x in (os.environ.get("F7_SUBJECTS") or "").split(",") if x.strip()}
 
 
 def load_ledger() -> dict:
@@ -105,6 +110,12 @@ def main() -> int:
         return 2
 
     subjects = json.loads(SUBJECTS.read_text(encoding="utf-8"))["subjects"]
+    if SUBSET:
+        subjects = [s for s in subjects if f"{s['class']}.{s['method']}" in SUBSET]
+        missing = SUBSET - {f"{s['class']}.{s['method']}" for s in subjects}
+        if missing:
+            print(f"ERROR: not in the frozen subject set: {sorted(missing)}", file=sys.stderr)
+            return 2
     ledger = load_ledger()
 
     if ledger.get("partition_seed") != PARTITION_SEED:
