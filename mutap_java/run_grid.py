@@ -28,7 +28,12 @@ from pathlib import Path
 HERE = Path(__file__).parent
 SUBJECTS = Path(os.environ.get("MUTAP_SUBJECTS_FILE", str(HERE / "subjects_f7.json")))
 OUT_ROOT = Path(os.environ.get("MUTAP_OUT_ROOT", "/opt/mutap/out"))
-LEDGER = OUT_ROOT / "f7_grid_ledger.json"
+#: One ledger per model: the second model's cells are a separate experiment and
+#: must not resume, or be counted as, the first's.
+MODEL = os.environ.get("LLM_MODEL") or "qwen2.5-coder:14b"
+LEDGER = OUT_ROOT / (
+    "f7_grid_ledger.json" if MODEL == "qwen2.5-coder:14b"
+    else f"f7_grid_ledger_{MODEL.replace(':', '_')}.json")
 
 #: `or` rather than a dict default: docker-compose forwards an unset variable
 #: as the EMPTY STRING, so .get(k, default) yields "" and never the default.
@@ -111,7 +116,7 @@ def main() -> int:
     cells = [(s, c, r) for s in subjects for c in ONLY for r in range(1, REPETITIONS + 1)]
     todo = [x for x in cells if cell_key(*x) not in ledger["cells"]]
     print(f"== F7 grid: {len(subjects)} subjects x {ONLY} x {REPETITIONS} reps "
-          f"= {len(cells)} cells ==")
+          f"= {len(cells)} cells   [model {MODEL}] ==")
     print(f"   partition seed {PARTITION_SEED}; {len(cells) - len(todo)} already done, "
           f"{len(todo)} to run\n", flush=True)
 

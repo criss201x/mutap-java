@@ -24,19 +24,44 @@ from pathlib import Path
 
 OUT = Path(os.environ.get("MUTAP_OUT_ROOT", "/opt/mutap/out"))
 SUBJECTS = Path(__file__).parent / "subjects_f7.json"
-LEDGER = OUT / "f7_grid_ledger.json"
 DIRS = {"A": "a-real", "B": "f4-real", "C": "c-real"}
+#: Which model's runs to analyse. Run directories are not namespaced by model,
+#: so a second model's runs land beside the first's; without this filter the
+#: generalisation runs would be averaged into the main grid's figures and the
+#: result would look ordinary. Every condition records llm_model in meta.json.
+MODEL = os.environ.get("MUTAP_ANALYZE_MODEL") or "qwen2.5-coder:14b"
+LEDGER = OUT / ("f7_grid_ledger.json" if MODEL == "qwen2.5-coder:14b"
+                else f"f7_grid_ledger_{MODEL.replace(':', '_')}.json")
+#: Runs to keep per cell. Some subjects carry seeded runs made before the grid
+#: (the end-to-end check on LocaleUtils, the repaired cells re-run later), so
+#: taking everything would average the grid together with one-offs. Sorted by
+#: timestamped directory name, the last REPS are the grid's.
+REPS = int(os.environ.get("F7_REPETITIONS") or "3")
+
+
+def _meta(run: Path) -> dict:
+    f = run / "meta.json"
+    if f.exists():
+        try:
+            return json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {}
 
 
 def _seeded(run: Path) -> bool:
-    for name, key in (("loop_result.json", "partition_seed"), ("meta.json", "partition_seed")):
-        f = run / name
-        if f.exists():
-            try:
-                if json.loads(f.read_text(encoding="utf-8")).get(key):
-                    return True
-            except Exception:
-                pass
+    """Usable for the report: partitioned AND from the model under analysis."""
+    meta = _meta(run)
+    if meta.get("llm_model") != MODEL:
+        return False
+    if meta.get("partition_seed"):
+        return True
+    f = run / "loop_result.json"
+    if f.exists():
+        try:
+            return bool(json.loads(f.read_text(encoding="utf-8")).get("partition_seed"))
+        except Exception:
+            pass
     return False
 
 
@@ -60,7 +85,7 @@ def ms_series(cond: str, cls: str, meth: str) -> list:
                 v = json.loads(f.read_text(encoding="utf-8")).get("ms")
                 if v is not None:
                     out.append(v)
-    return out
+    return out[-REPS:]
 
 
 def killed_set(cond: str, cls: str, meth: str) -> "set | None":
@@ -112,6 +137,7 @@ def main() -> int:
     done = [r for r in rows if r["complete"]]
     cross = [r for r in done if r.get("cross_pattern")]
     summary = {
+        "model": MODEL,
         "cells": {"total": len(ledger), "ok": sum(1 for v in ledger.values() if v["rc"] == 0)},
         "subjects_complete": len(done), "subjects_total": len(rows),
         "mean_ms_over_reserved_half": {
@@ -125,9 +151,9 @@ def main() -> int:
                                 if r.get("only_B") == 0 and r.get("only_C") == 0],
         "subjects": rows,
     }
-    (OUT / "f7_analysis.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (OUT / f"f7_analysis_{MODEL.replace(':','_')}.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    print(f"== F7 grid analysis ==")
+    print(f"== F7 grid analysis (model: {MODEL}) ==")
     print(f"   cells {summary['cells']['ok']}/{summary['cells']['total']} ok; "
           f"{len(done)}/{len(rows)} subjects complete\n")
     print(f"   {'subject':38s} {'A':>7s} {'B':>7s} {'C':>7s}   onlyB onlyC both")
@@ -143,7 +169,7 @@ def main() -> int:
     print(f"   B strict superset: {len(summary['b_strict_superset'])}   "
           f"C strict superset: {len(summary['c_strict_superset'])}   "
           f"identical: {len(summary['identical_kill_sets'])}")
-    print(f"\n   -> {OUT / 'f7_analysis.json'}")
+    print(f"\n   -> {OUT / ('f7_analysis_' + MODEL.replace(':','_') + '.json')}")
     return 0
 
 
