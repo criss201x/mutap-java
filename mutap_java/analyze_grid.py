@@ -124,8 +124,14 @@ def main() -> int:
             v = ms_series(cond, s["class"], s["method"])
             row[f"ms_{cond}"] = round(sum(v) / len(v), 4) if v else None
             row[f"n_{cond}"] = len(v)
-            if v and row["complete"]:
+            # A mean over one measurable run out of eight is not a mean. F7's
+            # generalisation arm had condition A measurable in 4 of 34 runs, and
+            # an earlier version of this tool reported A=1.000 from those without
+            # saying so. Require most repetitions to have produced a number.
+            if len(v) >= max(2, REPS - 1) and row["complete"]:
                 means[cond].append(sum(v) / len(v))
+            elif v:
+                row[f"ms_{cond}_unreliable"] = True
         if row["complete"]:
             b, cc = killed_set("B", s["class"], s["method"]), killed_set("C", s["class"], s["method"])
             if b is not None and cc is not None:
@@ -140,6 +146,8 @@ def main() -> int:
         "model": MODEL,
         "cells": {"total": len(ledger), "ok": sum(1 for v in ledger.values() if v["rc"] == 0)},
         "subjects_complete": len(done), "subjects_total": len(rows),
+        "note": "means exclude subjects whose condition was measurable in "
+                "fewer than REPS-1 repetitions; see ms_*_unreliable",
         "mean_ms_over_reserved_half": {
             k: round(sum(v) / len(v), 4) for k, v in means.items() if v},
         "cross_pattern_subjects": [r["subject"] for r in cross],
@@ -156,13 +164,19 @@ def main() -> int:
     print(f"== F7 grid analysis (model: {MODEL}) ==")
     print(f"   cells {summary['cells']['ok']}/{summary['cells']['total']} ok; "
           f"{len(done)}/{len(rows)} subjects complete\n")
-    print(f"   {'subject':38s} {'A':>7s} {'B':>7s} {'C':>7s}   onlyB onlyC both")
+    print(f"   {'subject':34s} {'A':>13s} {'B':>13s} {'C':>13s}  onlyB onlyC both")
+    print(f"   ('?' marks a figure from too few measurable repetitions to average)")
     for r in rows:
         if not r["complete"]:
             continue
-        f = lambda x: f"{x:.3f}" if x is not None else "   --"
-        print(f"   {r['subject']:38.38s} {f(r['ms_A']):>7s} {f(r['ms_B']):>7s} {f(r['ms_C']):>7s}"
-              f"   {r.get('only_B','-'):>5} {r.get('only_C','-'):>5} {r.get('both','-'):>4}")
+        def f(cond):
+            x = r[f"ms_{cond}"]
+            if x is None:
+                return "     --"
+            mark = "?" if r.get(f"ms_{cond}_unreliable") else " "
+            return f"{x:.3f}{mark}(n={r[f'n_{cond}']})"
+        print(f"   {r['subject']:34.34s} {f('A'):>13s} {f('B'):>13s} {f('C'):>13s}"
+              f"  {r.get('only_B','-'):>5} {r.get('only_C','-'):>5} {r.get('both','-'):>4}")
     print(f"\n   mean MS over the RESERVED half: "
           + "  ".join(f"{k}={v:.3f}" for k, v in summary["mean_ms_over_reserved_half"].items()))
     print(f"   cross pattern (F6's headline): {len(cross)}/{len(done)} subjects")

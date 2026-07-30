@@ -41,6 +41,8 @@ class StopReason(str, Enum):
     MS_100 = "MS_100"  # every mutant killed (unreachable here: equivalent mutants, §3)
     NO_UNUSED_SURVIVORS = "NO_UNUSED_SURVIVORS"  # Alg. 5 line 8 exhaustion -- the expected stop
     ROUND_BUDGET = "ROUND_BUDGET"  # safety cap R_max
+    NOTHING_MEASURABLE = "NOTHING_MEASURABLE"  # no survivors AND no kills: every
+    # mutant problematic, so there is nothing to iterate on and nothing to score
 
 
 @dataclass
@@ -74,7 +76,15 @@ class LoopState:
 
 def should_stop(state: LoopState, round_index: int, r_max: int) -> "StopReason | None":
     if not state.survived:
-        return StopReason.MS_100  # nothing left alive at all
+        # An empty survivor set means one of two opposite things. Every mutant
+        # killed is MS_100; every mutant PROBLEMATIC is nothing measurable at
+        # all, and reporting that as a perfect score is how a degenerate run
+        # comes to look like the best one. Observed in F7's generalisation arm,
+        # where B stopped with MS_100 on runs whose 17 mutants were all
+        # PROBLEMATIC and whose MS was None.
+        if state.killed:
+            return StopReason.MS_100
+        return StopReason.NOTHING_MEASURABLE
     if state.next_survivor() is None:
         return StopReason.NO_UNUSED_SURVIVORS
     if round_index >= r_max:
