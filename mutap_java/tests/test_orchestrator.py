@@ -161,6 +161,22 @@ def main() -> int:
     check("braces stay balanced", merged.count("{") == merged.count("}"))
     check("imports are stripped from the method body", "import " not in merged)
 
+    from mutap_java.orchestrator import extract_candidate
+    prev = "@Test\npublic void test_x() { assertTrue(A.f()); }"
+    # deepseek answered one repair with nothing but import lines. Stripping them
+    # left "", which compiled inside the shell and then crashed the splitter on
+    # parseMethodDeclaration(""). The previous candidate must survive instead.
+    got, imps = extract_candidate("```java\nimport org.junit.Test;\nimport org.junit.Assert;\n```",
+                                  "test_x", fallback=prev)
+    check("a reply with imports but no method keeps the previous candidate", got == prev)
+    check("its imports are still harvested", len(imps) == 2)
+    got2, _ = extract_candidate("```java\n@Test\npublic void whatever() { assertFalse(A.g()); }\n```",
+                                "test_x", fallback=prev)
+    check("a real reply replaces the candidate and is renamed",
+          "test_x(" in got2 and "assertFalse(A.g())" in got2)
+    got3, _ = extract_candidate("no java here at all", "test_x", fallback=prev)
+    check("a reply with no method at all falls back too", got3 == prev)
+
     rp = repair_prompt("@Test void t(){}", "cannot find symbol: class HashMap")
     check("repair_prompt shows the compiler error", "cannot find symbol" in rp)
     check("repair_prompt explicitly invites imports", "import" in rp)

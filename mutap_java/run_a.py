@@ -100,13 +100,10 @@ def main() -> int:
         response = llm.complete(orchestrator.SYSTEM_WRITE, prompt)
         (out_dir / "response.java").write_text(response, encoding="utf-8")
 
-        method = orchestrator.rename_test_method(
-            orchestrator.normalize_to_single_method(
-                orchestrator.extract_method(response), "test_condition_a"),
-            "test_condition_a",
-        )
-
         extra_imports: list = []
+        method, gen_imports = orchestrator.extract_candidate(
+            response, "test_condition_a", fallback="")
+        extra_imports.extend(gen_imports)
 
         def imports() -> str:
             return orchestrator.merge_imports(entry.test_import, extra_imports)
@@ -123,11 +120,12 @@ def main() -> int:
         def reprompt_fn(candidate: str, error: str) -> str:
             raw = llm.complete(orchestrator.SYSTEM_REPAIR,
                                orchestrator.repair_prompt(candidate, error))
-            body, imps = orchestrator.split_imports(orchestrator.extract_method(raw))
+            fixed, imps = orchestrator.extract_candidate(
+                raw, "test_condition_a", fallback=candidate)
             for imp in imps:
                 if imp not in extra_imports:
                     extra_imports.append(imp)
-            return orchestrator.rename_test_method(body, "test_condition_a")
+            return fixed
 
         cr = orchestrator.compile_repair(method, compile_fn, reprompt_fn, budget=orchestrator.COMPILE_REPAIR_BUDGET)
         ws.reset()

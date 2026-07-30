@@ -272,6 +272,29 @@ def normalize_to_single_method(source: str, method_name: str = "test_generated")
     return f"@Test\npublic void {method_name}() {{\n{merged}\n}}"
 
 
+def extract_candidate(raw: str, method_name: str, fallback: str) -> "tuple[str, list]":
+    """A model reply -> (one renamed @Test method, imports it asked for).
+
+    The single place a reply becomes a candidate, so every path -- initial
+    generation and every compile-repair re-prompt -- gets the same treatment.
+    Splitting that discipline across paths is what let F7's generalisation arm
+    fail: generation was normalised while the repair reply was not.
+
+    `fallback` is returned when the reply contains no @Test method at all.
+    deepseek-coder-v2 answered one repair with nothing but two import lines;
+    stripping those left the empty string, which compiled fine inside the shell
+    and then crashed the splitter on parseMethodDeclaration(""). Keeping the
+    previous candidate instead lets compile-repair retry or exhaust its budget
+    and report honestly, which is the D4.4 degradation, rather than propagating
+    something empty into a tool that cannot say why it failed.
+    """
+    body, imports = split_imports(extract_method(raw))
+    method = normalize_to_single_method(body, method_name)
+    if "@Test" not in method or not method.strip():
+        return fallback, imports
+    return rename_test_method(method, method_name), imports
+
+
 def rename_test_method(method_src: str, new_name: str) -> str:
     """Rename the single test method's identifier so AUTs from different rounds
     never collide in the one suite class (RF4-3). Operates on the `void <name>(`
@@ -342,8 +365,10 @@ def run_loop(
 
     def refine(raw_response: str, round_dir: Path, method_name: str) -> "behavior_repair.RepairResult":
         """compile-repair (D4.4) then behavior repair against the PUT original (D4.2)."""
-        method = rename_test_method(
-            normalize_to_single_method(extract_method(raw_response), method_name), method_name)
+        method, gen_imports = extract_candidate(raw_response, method_name, fallback="")
+        for imp in gen_imports:
+            if imp not in extra_imports:
+                extra_imports.append(imp)
 
         def compile_fn(candidate: str) -> tuple:
             trial = list(suite_methods) + [candidate]
@@ -357,11 +382,11 @@ def run_loop(
 
         def reprompt_fn(candidate: str, error: str) -> str:
             raw = llm.complete(SYSTEM_REPAIR, repair_prompt(candidate, error))
-            body, imps = split_imports(extract_method(raw))
+            fixed, imps = extract_candidate(raw, method_name, fallback=candidate)
             for imp in imps:
                 if imp not in extra_imports:
                     extra_imports.append(imp)
-            return rename_test_method(body, method_name)
+            return fixed
 
         cr = compile_repair(method, compile_fn, reprompt_fn, budget=COMPILE_REPAIR_BUDGET)
         ws.reset()  # discard the dirty tree left by compile attempts; focal stays pristine

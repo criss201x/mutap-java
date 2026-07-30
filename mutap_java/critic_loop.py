@@ -148,11 +148,11 @@ def run_critic_loop(
         def reprompt_fn(candidate: str, error: str) -> str:
             raw = llm.complete(orchestrator.SYSTEM_REPAIR,
                                orchestrator.repair_prompt(candidate, error))
-            body, imps = orchestrator.split_imports(orchestrator.extract_method(raw))
+            fixed, imps = orchestrator.extract_candidate(raw, method_name, fallback=candidate)
             for imp in imps:
                 if imp not in extra_imports:
                     extra_imports.append(imp)
-            return orchestrator.rename_test_method(body, method_name)
+            return fixed
 
         cr = orchestrator.compile_repair(candidate_method, compile_fn, reprompt_fn, budget=orchestrator.COMPILE_REPAIR_BUDGET)
         ws.reset()
@@ -175,9 +175,10 @@ def run_critic_loop(
     resp0 = llm.complete(orchestrator.SYSTEM_WRITE, prompt0)
     (round0_dir / "response.java").write_text(resp0, encoding="utf-8")
 
-    method0 = orchestrator.rename_test_method(
-        orchestrator.normalize_to_single_method(
-            orchestrator.extract_method(resp0), "test_round_0"), "test_round_0")
+    method0, gen_imports = orchestrator.extract_candidate(resp0, "test_round_0", fallback="")
+    for imp in gen_imports:
+        if imp not in extra_imports:
+            extra_imports.append(imp)
     rr0, _ = refine(method0, round0_dir, "test_round_0")
     if rr0.iut_src is None:
         raise RuntimeError("round 0 produced no usable IUT (initial generation failed)")
