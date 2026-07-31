@@ -47,9 +47,9 @@ public final class AssertionSplitter {
 
         String source = new String(Files.readAllBytes(Paths.get(args[0])), StandardCharsets.UTF_8);
         MethodDeclaration method = StaticJavaParser.parseMethodDeclaration(source);
-        List<Statement> statements = method.getBody()
+        List<Statement> statements = flatten(method.getBody()
                 .orElseThrow(() -> new IllegalArgumentException("method has no body"))
-                .getStatements();
+                .getStatements());
 
         List<Statement> prefix = new ArrayList<>();
         List<Map<String, Object>> manifest = new ArrayList<>();
@@ -74,6 +74,40 @@ public final class AssertionSplitter {
         }
 
         System.out.println(new GsonBuilder().create().toJson(manifest));
+    }
+
+    /**
+     * Expand nested blocks so their assertions are visible as statements.
+     *
+     * The splitter used to walk only the method's top-level statements, so a
+     * model that wraps assertions in a block contributed nothing splittable: in
+     * F7's generalisation arm deepseek-coder-v2 wrote the expected-exception
+     * idiom, {@code try { call(); fail(); } catch (E e) {}}, and a method with
+     * ten assertions produced ONE probe. Behavior repair then had a single
+     * verdict to act on, discarded it, and round 0 reported no usable IUT.
+     *
+     * <p>Only plain blocks and a try's own block are descended into. A catch or
+     * finally body runs conditionally, and an if/loop body is guarded or
+     * repeated, so lifting an assertion out of those would change what it
+     * asserts. An assertion lifted out of a try that only held to guard against
+     * an exception simply fails its probe against the pristine PUT and gets
+     * DISCARDed, which is the conservative outcome, not a wrong one.
+     *
+     * <p>A no-op for a flat method: verified across the 121 qwen suites of F7's
+     * twelve reported subjects, none of which nests an assertion.
+     */
+    private static List<Statement> flatten(List<Statement> statements) {
+        List<Statement> out = new ArrayList<>();
+        for (Statement stmt : statements) {
+            if (stmt.isBlockStmt()) {
+                out.addAll(flatten(stmt.asBlockStmt().getStatements()));
+            } else if (stmt.isTryStmt()) {
+                out.addAll(flatten(stmt.asTryStmt().getTryBlock().getStatements()));
+            } else {
+                out.add(stmt);
+            }
+        }
+        return out;
     }
 
     private static String buildProbe(String probeMethod, List<Statement> prefix, Statement assertionStmt) {
