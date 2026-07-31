@@ -124,6 +124,19 @@ def main() -> int:
               f"different subjects scored on differently-drawn halves.", file=sys.stderr)
         return 2
 
+    # A dead model server is not an experimental result. Without this check a
+    # grid burns through cells recording connection errors as failures, which is
+    # what happened when ollama was down for part of the generalisation arm: 12
+    # cells "failed" and had to be told apart from real ones afterwards.
+    try:
+        from mutap_java.llm import make_llm
+        make_llm().complete("You reply in one word.", "Say PONG")
+    except Exception as e:
+        print(f"ERROR: the configured LLM is not reachable ({e}). Refusing to start: "
+              f"cells would be recorded as experimental failures when the cause is "
+              f"the server being down.", file=sys.stderr)
+        return 3
+
     cells = [(s, c, r) for s in subjects for c in ONLY for r in range(1, REPETITIONS + 1)]
     todo = [x for x in cells if cell_key(*x) not in ledger["cells"]]
     print(f"== F7 grid: {len(subjects)} subjects x {ONLY} x {REPETITIONS} reps "

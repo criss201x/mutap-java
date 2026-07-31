@@ -20,8 +20,8 @@ DEFAULT_TOTAL = 135                        # main grid: 15 subjects x 3 x 3
 print(f"== {datetime.datetime.now().strftime('%H:%M:%S')} ==")
 for path in sorted(glob.glob("out/f7_grid_ledger*.json")):
     name = os.path.basename(path).replace("f7_grid_ledger", "").replace(".json", "").strip("_")
-    if "before_repair" in name:
-        continue                            # archived copy, not a live run
+    if "before_repair" in name or "INVALID" in name:
+        continue        # archived snapshots of superseded runs, not live ones
     label = name or "qwen2.5-coder:14b"
     try:
         cells = json.load(open(path))["cells"]

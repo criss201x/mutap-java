@@ -11,6 +11,7 @@
 #   ./brazo.sh pause     stop after the current cell is lost; progress is kept
 #   ./brazo.sh log       follow the live output
 #   ./brazo.sh status    same as ./progreso.sh
+#   ./brazo.sh retry-failed   clear failed cells so they run again (pause first)
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -40,6 +41,23 @@ case "${1:-status}" in
     sudo docker stop "$NAME" >/dev/null 2>&1 && echo "paused; completed cells are kept in the ledger" \
       || echo "not running"
     ;;
+  retry-failed)
+    # Clear failed cells so they run again. MUST pause first: a running driver
+    # holds the whole ledger in memory and rewrites it after every cell, so
+    # edits made underneath it are silently undone on the next save.
+    if sudo docker ps --format '{{.Names}}' | grep -qx "$NAME"; then
+      echo "pause it first: ./brazo.sh pause" >&2; exit 2
+    fi
+    sudo docker compose -f docker/docker-compose.yml run --rm runner python3 -c "
+import json
+p='/opt/mutap/out/f7_grid_ledger_${MODEL/:/_}.json'
+d=json.load(open(p))
+bad=[k for k,v in d['cells'].items() if v['rc']!=0]
+for k in bad: del d['cells'][k]
+json.dump(d, open(p,'w'), indent=2)
+print(f'cleared {len(bad)} failed cells; {len(d[\"cells\"])} kept')
+"
+    ;;
   log)
     sudo docker logs -f "$NAME"
     ;;
@@ -47,6 +65,6 @@ case "${1:-status}" in
     ./progreso.sh
     ;;
   *)
-    echo "usage: $0 {start|pause|log|status}" >&2; exit 2
+    echo "usage: $0 {start|pause|retry-failed|log|status}" >&2; exit 2
     ;;
 esac
