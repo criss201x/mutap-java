@@ -177,6 +177,23 @@ def main() -> int:
     got3, _ = extract_candidate("no java here at all", "test_x", fallback=prev)
     check("a reply with no method at all falls back too", got3 == prev)
 
+    # Condition A has no behavior repair, so the unit the D6.3 filter can drop is
+    # the whole @Test method. Merging a verbose model's answer made the suite
+    # all-or-nothing and left A measurable in 4 of 34 deepseek runs.
+    from mutap_java.orchestrator import normalize_to_methods, extract_methods_candidate
+    klass = ("public class T {\n    @Test\n    public void a() { assertNull(f()); }\n"
+             "    @Test\n    public void b() { assertEquals(1, g()); }\n}")
+    sep = normalize_to_methods(klass, "test_condition_a")
+    check("condition A keeps the model's methods separate", sep.count("@Test") == 2)
+    check("separated methods get unique names",
+          "test_condition_a_1" in sep and "test_condition_a_2" in sep)
+    check("B and C still merge, since their splitter parses one declaration",
+          norm(klass, "test_round_0").count("@Test") == 1)
+    check("separation is a no-op on a single-method answer",
+          normalize_to_methods(one, "p").strip() == one.strip())
+    gotA, _ = extract_methods_candidate("```java\nimport org.junit.Test;\n```", "p", fallback=one)
+    check("A falls back too when a reply carries no method", gotA == one)
+
     rp = repair_prompt("@Test void t(){}", "cannot find symbol: class HashMap")
     check("repair_prompt shows the compiler error", "cannot find symbol" in rp)
     check("repair_prompt explicitly invites imports", "import" in rp)

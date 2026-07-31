@@ -282,6 +282,40 @@ def normalize_to_single_method(source: str, method_name: str = "test_generated")
     return f"@Test\npublic void {method_name}() {{\n{merged}\n}}"
 
 
+def normalize_to_methods(source: str, prefix: str) -> str:
+    """Keep a model's @Test methods SEPARATE, renamed uniquely.
+
+    For condition A, which has no behavior repair, the unit the D6.3 filter can
+    drop is the whole @Test method. Merging a verbose model's answer into one
+    method therefore makes the suite all-or-nothing: deepseek-coder-v2 writes six
+    to nine methods, and one wrong assertion among their thirty took the entire
+    suite out, leaving A measurable in 4 of 34 runs. A run made before the merge
+    existed shows the difference directly -- 8 valid methods, 1 invalid, MS=1.0.
+
+    B and C do not have this problem and must NOT use this: their splitter parses
+    one method declaration, and behavior repair already works per assertion, so
+    merging costs them nothing and the trunk's contract needs it.
+    """
+    body, _imports = split_imports(source)
+    bodies = _method_bodies(body)
+    if len(bodies) <= 1:
+        return body
+    return "\n\n".join(
+        f"@Test\npublic void {prefix}_{i}() {{\n{b}\n}}" for i, b in enumerate(bodies, 1))
+
+
+def extract_methods_candidate(raw: str, prefix: str, fallback: str) -> "tuple[str, list]":
+    """`extract_candidate`'s counterpart for condition A: same extraction, import
+    harvesting and empty-reply fallback, but methods are kept separate."""
+    body, imports = split_imports(extract_method(raw))
+    methods = normalize_to_methods(body, prefix)
+    if "@Test" not in methods or not methods.strip():
+        return fallback, imports
+    if methods.count("@Test") == 1:
+        methods = rename_test_method(methods, f"{prefix}_1")
+    return methods, imports
+
+
 def extract_candidate(raw: str, method_name: str, fallback: str) -> "tuple[str, list]":
     """A model reply -> (one renamed @Test method, imports it asked for).
 

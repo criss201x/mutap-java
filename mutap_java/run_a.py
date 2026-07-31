@@ -101,7 +101,7 @@ def main() -> int:
         (out_dir / "response.java").write_text(response, encoding="utf-8")
 
         extra_imports: list = []
-        method, gen_imports = orchestrator.extract_candidate(
+        method, gen_imports = orchestrator.extract_methods_candidate(
             response, "test_condition_a", fallback="")
         extra_imports.extend(gen_imports)
 
@@ -120,7 +120,7 @@ def main() -> int:
         def reprompt_fn(candidate: str, error: str) -> str:
             raw = llm.complete(orchestrator.SYSTEM_REPAIR,
                                orchestrator.repair_prompt(candidate, error))
-            fixed, imps = orchestrator.extract_candidate(
+            fixed, imps = orchestrator.extract_methods_candidate(
                 raw, "test_condition_a", fallback=candidate)
             for imp in imps:
                 if imp not in extra_imports:
