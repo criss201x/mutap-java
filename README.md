@@ -192,8 +192,7 @@ their own licenses; see [NOTICE](NOTICE).
 ```bibtex
 @software{mutap_java,
   author = {Alape, Cristian},
-  title  = {mutap-java: mutation-guided and critic-guided test oracle
-            generation for Java},
+  title  = {mutap-java: EFFECT OF REFINEMENT SIGNALS ON OPEN-SOURCE LLM TEST ORACLES},
   year   = {2026},
   url    = {https://github.com/criss201x/mutap-java}
 }
