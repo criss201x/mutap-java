@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # Estrategia: repo con SOLO nuestro código. Terceros y material con copyright NO
-# se versionan; se reconstruyen vía THIRD_PARTY.md (URL + SHA). Ver FASE_0_ENTORNO.md §4.
+# se versionan; se reconstruyen vía THIRD_PARTY.md (URL + SHA).
 # ─────────────────────────────────────────────────────────────────────────────
 
 # Árboles de terceros sin licencia (MuTAP, ChatTester = all rights reserved).
@@ -31,3 +31,20 @@ out/*
 
 # Config local (rutas de máquina, elección de modelo) -- ver docker/.env.example
 docker/.env
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Documentos de trabajo interno: planificación por fases y plan de migración.
+# Son la bitácora de CÓMO se construyó el estudio, no sus resultados; estos
+# viven en docs/ (informes, guía de replicación, diagramas). Quedan fuera del
+# repositorio público por ruido, no por confidencialidad: siguen presentes en
+# el historial de commits.
+# ─────────────────────────────────────────────────────────────────────────────
+FASE_0_ENTORNO.md
+FASE_1_ARNES.md
+FASE_2_MUTANTES.md
+FASE_3_REPARACION.md
+FASE_4_BUCLE.md
+FASE_5_VERIFICACION.md
+FASE_6_ABLACION_ABC.md
+FASE_7_ESCALA_Y_PARTICION.md
+PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md

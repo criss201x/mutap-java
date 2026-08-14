@@ -1,6 +1,6 @@
 # Informe de ablación A/B/C — la señal de fortalecimiento como única variable
 
-Entregable culminante de [FASE_6_ABLACION_ABC.md](../FASE_6_ABLACION_ABC.md). Documento **hermano**, no sustituto, de [INFORME_EVIDENCIA.md](INFORME_EVIDENCIA.md), que queda cerrado y auto-contenido: aquel verifica que el mecanismo de MuTAP se comporta como las fuentes lo describen; este pregunta **qué aporta cada capa de refinamiento**, y si una señal semántica puede sustituir a la señal de mutantes.
+Entregable culminante de FASE_6_ABLACION_ABC.md. Documento **hermano**, no sustituto, de [INFORME_EVIDENCIA.md](INFORME_EVIDENCIA.md), que queda cerrado y auto-contenido: aquel verifica que el mecanismo de MuTAP se comporta como las fuentes lo describen; este pregunta **qué aporta cada capa de refinamiento**, y si una señal semántica puede sustituir a la señal de mutantes.
 
 Todas las cifras se verificaron contra los artefactos crudos (`rounds.jsonl`, `measurement.json`, `mutant-verdict.json`, `critic_audit.md`, `signal_set.json`) antes de escribirse. Donde se afirma un mecanismo, se cita el veredicto por-mutante que lo demuestra, no el razonamiento que lo predecía.
 
@@ -14,7 +14,7 @@ Tres condiciones que comparten el mismo tronco y difieren en **una sola variable
 - **B** — la condición ya medida en F0–F5: behavior repair + inyección de mutantes supervivientes en el prompt.
 - **C** — la propuesta: mismo tronco que B, pero la señal es un **agente crítico** que razona sobre la especificación implícita del método y **nunca ve un mutante**.
 
-**Resultado principal:** C y B alcanzan puntajes comparables **matando mutantes distintos**. C mata `m014` en las 3 repeticiones — el mutante que B no mató en ninguna de sus 3, ni siquiera mostrándoselo explícitamente, y que sobrevivió incluso al diagnóstico con pista ordinal de [INFORME_EVIDENCIA.md §5.2.1](INFORME_EVIDENCIA.md). A cambio, C no mata `m025`, que B mata siempre. Es el **patrón cruzado** pre-registrado en [FASE_6 §5.4](../FASE_6_ABLACION_ABC.md): las dos señales elicitan razonamientos complementarios, lo que argumenta a favor de **combinarlas**, no de sustituir una por otra.
+**Resultado principal:** C y B alcanzan puntajes comparables **matando mutantes distintos**. C mata `m014` en las 3 repeticiones — el mutante que B no mató en ninguna de sus 3, ni siquiera mostrándoselo explícitamente, y que sobrevivió incluso al diagnóstico con pista ordinal de [INFORME_EVIDENCIA.md §5.2.1](INFORME_EVIDENCIA.md). A cambio, C no mata `m025`, que B mata siempre. Es el **patrón cruzado** pre-registrado en FASE_6 §5.4: las dos señales elicitan razonamientos complementarios, lo que argumenta a favor de **combinarlas**, no de sustituir una por otra.
 
 **Resultado secundario, y el de mayor consecuencia metodológica:** adoptar salida estructurada (D6.4) mejoró la robustez del parseo pero **costó la reproducibilidad**. Se aisló de forma controlada: con el mismo prompt, la ruta estructurada diverge entre cargas del modelo; la ruta de texto plano no. Esto convierte las ≥3 repeticiones recomendadas por las fuentes en genuinamente necesarias para C, donde en B eran un rango degenerado.
 
@@ -33,7 +33,7 @@ Tres condiciones que comparten el mismo tronco y difieren en **una sola variable
 
 ### 2.1 Las tres capas, y por qué A es interpretable
 
-El protocolo agrupaba implícitamente "sin anclaje ni refinamiento" como un bloque. Son tres capas distintas ([FASE_6 §2.2](../FASE_6_ABLACION_ABC.md)):
+El protocolo agrupaba implícitamente "sin anclaje ni refinamiento" como un bloque. Son tres capas distintas (FASE_6 §2.2):
 
 | Capa | Naturaleza | Estatus |
 |---|---|---|
@@ -123,7 +123,7 @@ Falla contra el PUT prístino, luego viola el invariante de oráculo de regresi�
 
 Esto cuantifica lo que aporta el behavior repair de forma más nítida que cualquier diferencia de MS: **no aporta solo más muertes, aporta validez.** En el mismo sujeto, B y C —que sí lo tienen— alcanzan 1.0 legítimamente con 0 violaciones.
 
-**C se comportó como el control exigía.** Lo pre-registrado en [FASE_6 §7](../FASE_6_ABLACION_ABC.md) era que, en un método simple con la suite ya correcta, *no proponer casi nada* es la respuesta correcta, y una tasa de intervención alta sería evidencia de ruido. C propuso una sola aserción, el tronco la descartó, y paró en `CRITIC_FIXPOINT` con tasa de intervención **0.0**, en las 3 repeticiones. No inventó trabajo.
+**C se comportó como el control exigía.** Lo pre-registrado en FASE_6 §7 era que, en un método simple con la suite ya correcta, *no proponer casi nada* es la respuesta correcta, y una tasa de intervención alta sería evidencia de ruido. C propuso una sola aserción, el tronco la descartó, y paró en `CRITIC_FIXPOINT` con tasa de intervención **0.0**, en las 3 repeticiones. No inventó trabajo.
 
 *(La propuesta descartada era `assertEquals("{one -> 1, two -> 2}", …)`. Compile-repair tuvo que añadirle el `Map` que le faltaba; el behavior repair la descartó porque el valor real contiene `->` y activa la compactación de mensajes de JUnit, límite ya documentado en [INFORME_EVIDENCIA.md §7](INFORME_EVIDENCIA.md). Es decir: el `DISCARD` fue correcto y por la razón conocida.)*
 
@@ -149,7 +149,7 @@ Ejemplos representativos de cada dimensión:
 
 **Matiz que la inspección obliga a registrar:** varias intervenciones son *fácticamente incorrectas* sobre el método (afirman "no maneja espacios" como si fuera un defecto, y proponen `assertTrue(isNumber(" 123"))`, que es falso). El behavior repair las corrige por `FLIP`. Esto no viola la validez de constructo —el razonamiento sigue siendo semántico— pero muestra que el crítico a veces confunde *"el método no maneja X"* con *"ningún test cubre X"*. Es una observación cualitativa sobre la calidad del crítico, no sobre el aislamiento.
 
-**Tasa de intervención** (diagnóstico anti-circularidad, [FASE_6 §5.3](../FASE_6_ABLACION_ABC.md)): 0.67, 0.67 y 0.42 en `isNumber`; 0.0 en `MapUtils`. Ni ≈0 en el sujeto complejo (C no colapsa a A) ni uniformemente máxima sin converger (no es ruido). Todas las corridas paran por señal agotada, no por presupuesto.
+**Tasa de intervención** (diagnóstico anti-circularidad, FASE_6 §5.3): 0.67, 0.67 y 0.42 en `isNumber`; 0.0 en `MapUtils`. Ni ≈0 en el sujeto complejo (C no colapsa a A) ni uniformemente máxima sin converger (no es ruido). Todas las corridas paran por señal agotada, no por presupuesto.
 
 ---
 

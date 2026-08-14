@@ -25,10 +25,29 @@ ChatTester
   No license file published by the authors — referenced as academic prior work;
   its source is NOT redistributed here.
 
-Experimental subjects (Java projects used as compilation/execution targets):
+Experimental subjects, phases 0-6 (Java projects used as compilation/execution
+targets):
   - Zappos zappos-json — Apache License 2.0 — github.com/Zappos/zappos-json
-  - jInstagram        — MIT License        — github.com/sachin-handiekar/jInstagram
+  - jInstagram         — MIT License        — github.com/sachin-handiekar/jInstagram
   - tabula-java        — MIT License        — github.com/tabulapdf/tabula-java
+
+Experimental subjects, phase 7 (checked out at pinned tags; see THIRD_PARTY.md
+for the resolved commit of each):
+  - Apache Commons Lang 3.8.1  — Apache License 2.0 — github.com/apache/commons-lang
+  - Apache Commons Codec 1.11  — Apache License 2.0 — github.com/apache/commons-codec
+  - Apache Commons CLI 1.4     — Apache License 2.0 — github.com/apache/commons-cli
+  - Apache Commons CSV 1.5-RC1 — Apache License 2.0 — github.com/apache/commons-csv
+
+  Portions of this study's experimental results were produced by executing
+  generated tests against unmodified source files of the above Apache Commons
+  projects, which are licensed under the Apache License, Version 2.0. Their source
+  is NOT redistributed here; it is checked out from upstream at build time.
+
+Source of project checkouts:
+  Defects4J — MIT License — github.com/rjust/defects4j
+  Used ONLY as a source of bare git repositories for the phase-7 subjects. None of
+  its own components (Major, EvoSuite, Randoop, the defects4j CLI, its fault data)
+  is used by this study, and none is redistributed here.
 
 Tooling dependency:
   - JavaParser (javaparser-core 3.24.7) — dual Apache-2.0 / LGPL-3.0 — resolved

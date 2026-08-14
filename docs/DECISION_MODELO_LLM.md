@@ -2,7 +2,7 @@
 
 **Estado:** **aceptado y cableado.** El usuario confirmó `qwen2.5-coder:14b` como primario el 2026-07-24 ("he probado el 14b localmente y funciona bien"), con la salvedad de que falta probarlo con el razonamiento que exige el experimento (eso ocurre en la corrida real, §5). La conectividad contra Ollama quedó implementada y verificada (§4.1): `LLM-CHECK OK` en 4.7s contra el 14B real.
 **Fecha:** 2026-07-24.
-**Contexto:** cierre de F4 ([FASE_4_BUCLE.md](../FASE_4_BUCLE.md) §11.7, decisión D4.1). La maquinaria del bucle está verificada con un doble determinista; faltaba elegir el modelo real para la corrida de verificación. Todos los candidatos son modelos locales (tags de Ollama), lo que confirma el camino de endpoint local previsto desde F0 (servicio `llm` en el compose + red `mutap-net`).
+**Contexto:** cierre de F4 (FASE_4_BUCLE.md §11.7, decisión D4.1). La maquinaria del bucle está verificada con un doble determinista; faltaba elegir el modelo real para la corrida de verificación. Todos los candidatos son modelos locales (tags de Ollama), lo que confirma el camino de endpoint local previsto desde F0 (servicio `llm` en el compose + red `mutap-net`).
 
 Esta decisión debe quedar **fundamentada y justificada en la documentación** (requisito explícito del usuario); este archivo es ese registro.
 
@@ -13,9 +13,9 @@ Esta decisión debe quedar **fundamentada y justificada en la documentación** (
 | # | Criterio | Origen |
 |---|---|---|
 | **C1** | La tarea es generar **métodos de test JUnit en Java** → tarea de *código*, no de lenguaje general | Objetivo del proyecto; arnés F1-F4 |
-| **C2** | Objetivo = **verificación cualitativa** de los 3 patrones (behavior repair; inyección de supervivientes; fortalecimiento por rondas). **No** se maximiza el MS ni se replican los números de MuTAP | [README](../README.md), [PLAN_MIGRACION](../PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md) |
+| **C2** | Objetivo = **verificación cualitativa** de los 3 patrones (behavior repair; inyección de supervivientes; fortalecimiento por rondas). **No** se maximiza el MS ni se replican los números de MuTAP | [README](../README.md), PLAN_MIGRACION |
 | **C3** | Los tests generados deben **compilar**. ChatTester documentó que un LLM general produce solo **~24.8%** de tests ejecutables; un especialista de código reduce la carga de compile-repair y mantiene limpia la verificación | [INFORME_ARQUITECTURA_CHATTESTER](INFORME_ARQUITECTURA_CHATTESTER.md) §1 |
-| **C4** | El bucle corre **local** con muchas llamadas (inicial + 1 por mutante superviviente + reintentos de compile-repair) × ≥3 repeticiones × 1-2 sujetos → velocidad e impronta de memoria importan | [FASE_4_BUCLE.md](../FASE_4_BUCLE.md) §5.2 |
+| **C4** | El bucle corre **local** con muchas llamadas (inicial + 1 por mutante superviviente + reintentos de compile-repair) × ≥3 repeticiones × 1-2 sujetos → velocidad e impronta de memoria importan | FASE_4_BUCLE.md §5.2 |
 | **C5** | Reproducibilidad con `temperature=0` (soportado localmente por todos vía Ollama) | PLAN_MIGRACION §11 |
 | **C6** | Precedente de las fuentes: MuTAP usó **Codex** (modelo de código) + llama-2-chat; ChatTester usó gpt-3.5-turbo, **CodeLlama-Instruct-34B** y **CodeFuse-CodeLlama-34B** (ambos de código). La familia de código es el precedente establecido | ambos informes |
 

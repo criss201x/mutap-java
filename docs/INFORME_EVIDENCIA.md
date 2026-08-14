@@ -3,7 +3,7 @@
 **Fecha:** 2026-07-25.
 **Objetivo del informe:** confirmar, con evidencia real producida por el pipeline construido en F0-F5, que el mecanismo reimplementado reproduce el patrón algorítmico documentado en las fuentes (Dakhel et al. 2024, MuTAP; Yuan et al. 2024, ChatTester) — **no** replicar sus cifras numéricas, objetivo explícitamente descartado desde el plan inicial por ser inalcanzable (modelos distintos, deriva de versión, lenguaje distinto).
 
-**Los tres patrones de verificación** (definidos en [PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md](../PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md) §9):
+**Los tres patrones de verificación** (definidos en PLAN_MIGRACION_MUTAP_EN_CHATTESTER.md §9):
 1. El behavior repair corrige valores de aserción divergentes y descarta aserciones inválidas.
 2. El bucle detecta mutantes supervivientes del conjunto-señal y los inyecta en el prompt.
 3. Las iteraciones sucesivas fortalecen la suite (matan más mutantes ronda a ronda).
@@ -28,11 +28,11 @@
 
 ### 2.1 `Strings.isNumber(String s)` — Zappos zappos-json
 
-Método estático, `String → boolean`. Conjunto-señal congelado (F2): **35 mutantes generados**, **4 nonatos** descartados (variantes ROR de `s == null` contra `<`,`<=`,`>`,`>=` — Java no define operadores de orden para tipos referencia), **31 medidos**. De los 7 supervivientes tras el test-semilla de F2, **4 son matables** (m014, m016, m025, m027) y **3 son mutantes equivalentes** (m009, m019, m032), clasificados por razonamiento directo del código antes de cualquier corrida real ([FASE_4_BUCLE.md](../FASE_4_BUCLE.md) §3) — el techo alcanzable es **24/27 ≈ 0.8889**, nunca 100%.
+Método estático, `String → boolean`. Conjunto-señal congelado (F2): **35 mutantes generados**, **4 nonatos** descartados (variantes ROR de `s == null` contra `<`,`<=`,`>`,`>=` — Java no define operadores de orden para tipos referencia), **31 medidos**. De los 7 supervivientes tras el test-semilla de F2, **4 son matables** (m014, m016, m025, m027) y **3 son mutantes equivalentes** (m009, m019, m032), clasificados por razonamiento directo del código antes de cualquier corrida real (FASE_4_BUCLE.md §3) — el techo alcanzable es **24/27 ≈ 0.8889**, nunca 100%.
 
 ### 2.2 `MapUtils.toString(Map<K,V> map)` — sachin-handiekar jInstagram
 
-Método estático, `Map → String`, de un **proyecto Maven distinto** (verifica portabilidad del arnés). Conjunto-señal: **5 mutantes generados**, **4 nonatos**, **1 medido** (`map == null` → `map != null`) — elegido deliberadamente como sujeto de amplitud, no de segundo bucle: su rol es ejercitar la ruta de reparación de **String** (con `ComparisonFailure`) que `isNumber` (booleano) nunca activa, y probar portabilidad a otro proyecto ([FASE_5_VERIFICACION.md](../FASE_5_VERIFICACION.md) §2, D5.1).
+Método estático, `Map → String`, de un **proyecto Maven distinto** (verifica portabilidad del arnés). Conjunto-señal: **5 mutantes generados**, **4 nonatos**, **1 medido** (`map == null` → `map != null`) — elegido deliberadamente como sujeto de amplitud, no de segundo bucle: su rol es ejercitar la ruta de reparación de **String** (con `ComparisonFailure`) que `isNumber` (booleano) nunca activa, y probar portabilidad a otro proyecto (FASE_5_VERIFICACION.md §2, D5.1).
 
 Ambos sujetos usan el mismo arnés sin ningún cambio de código entre uno y otro — solo tres variables de entorno (`MUTAP_SUBJECT/CLASS/METHOD`).
 
@@ -42,7 +42,7 @@ Ambos sujetos usan el mismo arnés sin ningún cambio de código entre uno y otr
 
 ### 3.1 Caso de control determinista (sin LLM), ambos sujetos
 
-Antes de involucrar al modelo, se verificó el mecanismo con casos de control razonados directamente del código ([FASE_3_REPARACION.md](../FASE_3_REPARACION.md) §8, [FASE_5_VERIFICACION.md](../FASE_5_VERIFICACION.md) §3):
+Antes de involucrar al modelo, se verificó el mecanismo con casos de control razonados directamente del código (FASE_3_REPARACION.md §8, FASE_5_VERIFICACION.md §3):
 
 | Sujeto | Aserción de control | Predicción | Resultado real |
 |---|---|---|---|
@@ -74,7 +74,7 @@ Esto no fue un caso preparado — es el mecanismo corrigiendo un error real y es
 
 ### 3.3 El hallazgo más significativo: un bug real de extracción, encontrado por la verificación con LLM real
 
-La primera corrida real de `MapUtils.toString` produjo una aserción reparada con un valor claramente corrupto: `assertEquals("{[ ]one -", ...)`. Investigado a fondo ([FASE_5_VERIFICACION.md](../FASE_5_VERIFICACION.md) §9.9):
+La primera corrida real de `MapUtils.toString` produjo una aserción reparada con un valor claramente corrupto: `assertEquals("{[ ]one -", ...)`. Investigado a fondo (FASE_5_VERIFICACION.md §9.9):
 
 - **Causa:** `org.junit.ComparisonFailure` de JUnit **trunca su propio mensaje** con `"..."` cuando expected/actual comparten un prefijo largo — el valor completo nunca llega al texto del error. Además, el extractor de `expected`/`actual` (`surefire.py`, desde F1) usaba un regex perezoso que se cortaba en el **primer** `>` que encontrara, y el formato de `MapUtils.toString` usa flechas `"->"` que contienen un `>` literal — nunca antes puesto a prueba por un valor con su propio delimitador embebido.
 - **Gravedad, verificada empíricamente antes de corregir nada:** se inyectó la suite generada contra el `MapUtils.java` **prístino** en un contenedor aislado — **falló**. El `MS=1.0` reportado era válido respecto al mutante, pero la aserción superviviente era falsa independientemente de la mutación: violaba el invariante central del mecanismo.
@@ -115,7 +115,7 @@ Verificado estructuralmente (determinista, independiente del LLM: el orden de se
 
 ### 5.2 Dónde el modelo tuvo éxito y dónde no, con el razonamiento exacto
 
-De los 4 mutantes matables predichos por razonamiento manual antes de cualquier corrida ([FASE_4_BUCLE.md](../FASE_4_BUCLE.md) §3):
+De los 4 mutantes matables predichos por razonamiento manual antes de cualquier corrida (FASE_4_BUCLE.md §3):
 
 | Mutante | Resultado | Análisis |
 |---|---|---|
@@ -128,7 +128,7 @@ De los 4 mutantes matables predichos por razonamiento manual antes de cualquier 
 
 ### 5.2.1 Amenaza a la validez y su resolución empírica: ¿el prompt no recalibrado explica los dos fallos?
 
-Los prompts de MuTAP y ChatTester fueron sintonizados para Codex/GPT-3.5; este estudio usa `qwen2.5-coder:14b`. Al revisar el código se confirmó que la adaptación fue **parcial**: se eliminó deliberadamente el truco de completado de la era Codex (justificado, `qwen2.5-coder` es un modelo de instrucción, no de completado — [FASE_4_BUCLE.md](../FASE_4_BUCLE.md) §4), pero el *estilo* del system prompt (`"You are a professional who writes..."`, heredado casi literal del `"I want you to play the role of..."` de ChatTester) y, sobre todo, la **extracción de la respuesta por bloque `` ```java ``` `` + regex** nunca se recalibraron para este modelo — es el mismo mecanismo que el propio informe de arquitectura de ChatTester (§11) señala como "la parte más frágil" y recomienda reemplazar por salida estructurada en una migración moderna. Ollama soporta salida estructurada (`format` en su API) y no se usó.
+Los prompts de MuTAP y ChatTester fueron sintonizados para Codex/GPT-3.5; este estudio usa `qwen2.5-coder:14b`. Al revisar el código se confirmó que la adaptación fue **parcial**: se eliminó deliberadamente el truco de completado de la era Codex (justificado, `qwen2.5-coder` es un modelo de instrucción, no de completado — FASE_4_BUCLE.md §4), pero el *estilo* del system prompt (`"You are a professional who writes..."`, heredado casi literal del `"I want you to play the role of..."` de ChatTester) y, sobre todo, la **extracción de la respuesta por bloque `` ```java ``` `` + regex** nunca se recalibraron para este modelo — es el mismo mecanismo que el propio informe de arquitectura de ChatTester (§11) señala como "la parte más frágil" y recomienda reemplazar por salida estructurada en una migración moderna. Ollama soporta salida estructurada (`format` en su API) y no se usó.
 
 Esto deja abierta una pregunta real: ¿los dos fallos de §5.2 (`m014`, `m027`) reflejan un techo del modelo, o solo que el prompt genérico (sin recalibrar) no logró elicitar el razonamiento? Se resolvió **empíricamente**, no por argumento: se reconstruyó el prompt exacto de cada ronda (verbatim, verificado idéntico en las 3 repeticiones) y se le añadió **una única pista genérica** de dominio (comparación por valor ordinal de caracteres; sin revelar el input concreto), manteniendo todo lo demás — mismo modelo, mismo `temperature=0`, mismo mutante, mismo contexto de suite acumulada — igual (`mutap_java/diagnostic_prompt_hint.py`, evidencia diagnóstica separada del pipeline verificado, no una compuerta):
 
@@ -141,7 +141,7 @@ Esto deja abierta una pregunta real: ¿los dos fallos de §5.2 (`m014`, `m027`) 
 
 ### 5.3 `MapUtils.toString` — bucle fino, resultado correcto por la razón correcta
 
-Con un solo mutante en el conjunto-señal, el test inicial del modelo (que incluye un caso de mapa vacío, correcto y suficiente) lo mata en la ronda 0 → `MS=1.0`, cero rondas de augmentación. No es una demostración pobre del patrón 3 — es la consecuencia esperada de un método con superficie de mutación mínima, predicha en el plan antes de correr nada ([FASE_5_VERIFICACION.md](../FASE_5_VERIFICACION.md) §2).
+Con un solo mutante en el conjunto-señal, el test inicial del modelo (que incluye un caso de mapa vacío, correcto y suficiente) lo mata en la ronda 0 → `MS=1.0`, cero rondas de augmentación. No es una demostración pobre del patrón 3 — es la consecuencia esperada de un método con superficie de mutación mínima, predicha en el plan antes de correr nada (FASE_5_VERIFICACION.md §2).
 
 ### 5.4 Determinismo entre repeticiones
 
@@ -151,7 +151,7 @@ Las 3 repeticiones de cada sujeto (`temperature=0`) dieron resultados **idéntic
 
 ## 6. Amplitud y portabilidad
 
-El arnés completo (F0-F4) corrió sin ningún cambio de código sobre un segundo proyecto Maven (jInstagram, licencia MIT, distinto de Zappos), cambiando solo tres variables de entorno. Esto demuestra que el diseño no está sobreajustado al primer sujeto — incluyendo la generalización del compile-repair (D4.4) y la robustez de solidez desacoplada de potencia (§4 de [FASE_4_BUCLE.md](../FASE_4_BUCLE.md): un AUT que no compila se descarta, nunca produce un kill erróneo).
+El arnés completo (F0-F4) corrió sin ningún cambio de código sobre un segundo proyecto Maven (jInstagram, licencia MIT, distinto de Zappos), cambiando solo tres variables de entorno. Esto demuestra que el diseño no está sobreajustado al primer sujeto — incluyendo la generalización del compile-repair (D4.4) y la robustez de solidez desacoplada de potencia (§4 de FASE_4_BUCLE.md: un AUT que no compila se descarta, nunca produce un kill erróneo).
 
 El segundo sujeto también ejercitó una ruta del mecanismo que el primero no cubría: la reparación de aserciones **String** vía `ComparisonFailure` (frente al `FLIP` booleano de `isNumber`) — y fue precisamente esa ruta la que expuso el bug de extracción documentado en §3.3.
 
@@ -167,7 +167,7 @@ El segundo sujeto también ejercitó una ruta del mecanismo que el primero no cu
 | Compile-repair v1 acotado (retry con el error), sin el Code Analyzer completo de ChatTester | Suficiente para ambos sujetos (estáticos, sobre tipos JDK); robustez argumentada en D4.4 | Degradación grácil documentada: un sujeto que sí necesitara el Code Analyzer completo lo mostraría como errores de compilación persistidos, no como fallo silencioso |
 | Código muerto tras un DISCARD con prefijo (statements de setup que quedan sin usar) | Observado en `MapUtils` (F3 control case y en la corrida real corregida) | Inofensivo (no viola el invariante de regresión); arreglarlo requeriría análisis de vida de variables, fuera del alcance de v1 |
 | Determinismo perfecto en las repeticiones, no un "rango" | `temperature=0` sobre un modelo local | Consistente con la práctica documentada de ambas fuentes de fijar `temperature=0` para reproducibilidad |
-| Recalibración de prompts incompleta para el modelo real (`qwen2.5-coder:14b` vs. Codex/GPT-3.5 de las fuentes) | Se adaptó deliberadamente lo estructural (Alg. 5, mantenido fiel como variable de control; se eliminó el truco de completado de Codex, no aplicable a un modelo de instrucción — [FASE_4_BUCLE.md](../FASE_4_BUCLE.md) §4). No se recalibró la *mecánica*: fraseo del system prompt heredado casi literal de ChatTester, y extracción por bloque `` ```java ``` `` + regex en vez de salida estructurada (Ollama soporta `format` y no se usó) | Riesgo real, no hipotético: resuelto empíricamente en §5.2.1 para los 2 mutantes supervivientes de `isNumber` — con una única pista genérica (sin revelar el input), 1 de 2 se mata (`m027`), confirmando que parte de la brecha original era atribuible al prompt sin recalibrar y no a un techo del modelo. La salida estructurada de Ollama queda como mejora identificada y deliberadamente no adoptada en esta iteración, no como omisión silenciosa |
+| Recalibración de prompts incompleta para el modelo real (`qwen2.5-coder:14b` vs. Codex/GPT-3.5 de las fuentes) | Se adaptó deliberadamente lo estructural (Alg. 5, mantenido fiel como variable de control; se eliminó el truco de completado de Codex, no aplicable a un modelo de instrucción — FASE_4_BUCLE.md §4). No se recalibró la *mecánica*: fraseo del system prompt heredado casi literal de ChatTester, y extracción por bloque `` ```java ``` `` + regex en vez de salida estructurada (Ollama soporta `format` y no se usó) | Riesgo real, no hipotético: resuelto empíricamente en §5.2.1 para los 2 mutantes supervivientes de `isNumber` — con una única pista genérica (sin revelar el input), 1 de 2 se mata (`m027`), confirmando que parte de la brecha original era atribuible al prompt sin recalibrar y no a un techo del modelo. La salida estructurada de Ollama queda como mejora identificada y deliberadamente no adoptada en esta iteración, no como omisión silenciosa |
 
 ---
 
@@ -183,4 +183,4 @@ El proceso de verificación, además, cumplió una función que ningún caso de 
 
 ---
 
-*Informe redactado a partir de la evidencia real producida por 6 corridas (`out/f4-real/`: 3× `isNumber`, 3× `MapUtils.toString`, con el fix de extracción activo en las 3 de MapUtils) más los casos de control deterministas de F3/F5, todo con `qwen2.5-coder:14b` vía Ollama local, `temperature=0`. Ver [FASE_4_BUCLE.md](../FASE_4_BUCLE.md) y [FASE_5_VERIFICACION.md](../FASE_5_VERIFICACION.md) para el detalle de implementación y ejecución que sustenta cada afirmación de este informe.*
+*Informe redactado a partir de la evidencia real producida por 6 corridas (`out/f4-real/`: 3× `isNumber`, 3× `MapUtils.toString`, con el fix de extracción activo en las 3 de MapUtils) más los casos de control deterministas de F3/F5, todo con `qwen2.5-coder:14b` vía Ollama local, `temperature=0`. Ver FASE_4_BUCLE.md y FASE_5_VERIFICACION.md para el detalle de implementación y ejecución que sustenta cada afirmación de este informe.*
