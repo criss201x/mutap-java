@@ -5,6 +5,10 @@
 ![LLM: Ollama](https://img.shields.io/badge/LLM-Ollama-black)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+**Companion artifact for:** *Effect of Refinement Signals on Open-Source LLM
+Test Oracles* — in Spanish, *Efecto de la señal de refinamiento en la calidad
+de oráculos de prueba generados por modelos de lenguaje de código abierto*.
+
 `mutap-java` reimplements **MuTAP**'s test-oracle generation and surviving-mutant
 feedback loop for **Java**, running on a real Maven compile-and-execute validation
 harness in the style of **ChatTester**. It is the research artifact of a study on
@@ -78,6 +82,81 @@ docker compose -f docker/docker-compose.yml run -d --name f7-grid \
 ./progreso.sh                                # progress, read-only, safe anytime
 docker compose -f docker/docker-compose.yml run --rm runner f7-analyze
 ```
+
+## Results
+
+Full analysis, dispersion, significance tests and threats to validity are in
+[docs/INFORME_ESCALA_F7.md](docs/INFORME_ESCALA_F7.md). The two tables below —
+reproduced with the paper's own numbering for cross-reference — summarize the
+frozen subject set and the headline finding: how much of what each refinement
+signal detects is exclusive to it.
+
+**The 15 frozen experimental subjects**, checked out at pinned tags from
+[Apache Commons Lang](https://github.com/apache/commons-lang/tree/LANG_3_8_1),
+[Commons Codec](https://github.com/apache/commons-codec/tree/commons-codec-1.11) and
+[Commons CLI](https://github.com/apache/commons-cli/tree/cli-1.4). *Mutantes
+generados* is the raw output of the mutation operator before any filtering;
+*mutantes tras deduplicación y filtrado* is the frozen signal set actually used
+for scoring; *medible* marks whether the subject yielded a complete three-way
+comparison in the main grid (`qwen2.5-coder:14b`) — the three "No" are the
+`commons-codec` methods returning `byte[]`/`char[]`, whose generated assertions
+compare against non-literal expected values that the repair strategy cannot
+rebuild (see [docs/INFORME_ESCALA_F7.md §4](docs/INFORME_ESCALA_F7.md)).
+
+| Proyecto | Clase | Método | Mutantes generados | Mutantes tras deduplicación y filtrado | Medible |
+|---|---|---|---:|---:|:---:|
+| commons-lang 3.8.1 | LocaleUtils | toLocale | 38 | 34 | Sí |
+| commons-lang 3.8.1 | ArrayUtils | insert | 37 | 29 | Sí |
+| commons-lang 3.8.1 | Fraction | getReducedFraction | 37 | 37 | Sí |
+| commons-lang 3.8.1 | StringUtils | stripStart | 35 | 26 | Sí |
+| commons-lang 3.8.1 | CharSetUtils | squeeze | 34 | 26 | Sí |
+| commons-codec 1.11 | QuotedPrintableCodec | decodeQuotedPrintable | 34 | 30 | No |
+| commons-cli 1.4 | PatternOptionBuilder | parsePattern | 32 | 24 | Sí |
+| commons-lang 3.8.1 | DurationFormatUtils | formatDurationWords | 31 | 31 | Sí |
+| commons-lang 3.8.1 | Conversion | intArrayToLong | 28 | 28 | Sí |
+| commons-codec 1.11 | BinaryCodec | fromAscii | 28 | 24 | No |
+| commons-codec 1.11 | Base64 | isBase64 | 23 | 23 | Sí |
+| commons-codec 1.11 | URLCodec | decodeUrl | 23 | 19 | No |
+| commons-lang 3.8.1 | ExceptionUtils | removeCommonFrames | 22 | 14 | Sí |
+| commons-lang 3.8.1 | ClassUtils | toClass | 21 | 13 | Sí |
+| commons-lang 3.8.1 | InheritanceUtils | distance | 21 | 13 | Sí |
+| **Total** | | | **444** | **371** | **12/15** |
+
+*Tabla 7. Sujetos experimentales.*
+*Fuente: elaboración propia.*
+
+**Complementarity between signals**, over the 12 measurable subjects: how many
+mutants each condition kills that the other does not, on the reserved
+evaluation half neither ever trains on. B is the mutant-injection signal
+(MuTAP's mechanism); C is the semantic-critic signal, which never sees a
+mutant.
+
+| Sujeto | Relación | Solo B | Solo C | Ambos |
+|---|---|---:|---:|---:|
+| ArrayUtils.insert | cruzado | 1 | 4 | 7 |
+| Fraction.getReducedFraction | B ⊃ C | 10 | 0 | 8 |
+| CharSetUtils.squeeze | B ⊃ C | 7 | 0 | 3 |
+| Conversion.intArrayToLong | B ⊃ C | 4 | 0 | 8 |
+| LocaleUtils.toLocale | B ⊃ C | 1 | 0 | 0 |
+| ClassUtils.toClass | C ⊃ B | 0 | 1 | 1 |
+| InheritanceUtils.distance | C ⊃ B | 0 | 1 | 4 |
+| StringUtils.stripStart | idénticos | 0 | 0 | 7 |
+| PatternOptionBuilder.parsePattern | idénticos | 0 | 0 | 5 |
+| DurationFormatUtils.formatDurationWords | idénticos | 0 | 0 | 15 |
+| Base64.isBase64 | idénticos | 0 | 0 | 9 |
+| ExceptionUtils.removeCommonFrames | idénticos | 0 | 0 | 3 |
+| **Total** | | **23** | **6** | **70** |
+
+*Tabla 5. Composición de los conjuntos de mutantes detectados: señal de
+mutantes frente a señal semántica.*
+*Fuente: elaboración propia.*
+
+Only 1 of 12 subjects shows the cross-pattern (each signal killing something
+the other cannot) that motivated comparing them in the first place, and it
+does not hold across all three repetitions of that subject — see
+[docs/INFORME_ESCALA_F7.md](docs/INFORME_ESCALA_F7.md) for the paired
+significance tests (Wilcoxon exact, p = 0.297) and the reproducibility
+caveat behind that number.
 
 ## Documentation
 
