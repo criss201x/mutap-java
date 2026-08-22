@@ -2,6 +2,12 @@
 
 Figuras al estilo de las de MuTAP y ChatTester: el pipeline completo de un vistazo. Complementan los diagramas ASCII de [INFORME_ARQUITECTURA_REPLICACION.md](INFORME_ARQUITECTURA_REPLICACION.md), que muestran *topología de despliegue* y *capas de software*; estas muestran **flujo de proceso**.
 
+> **Correspondencia con la numeración del artículo.** Este documento numera sus
+> figuras de forma independiente. La Figura 1 del artículo (diseño de ablación)
+> es la **Figura 2** de aquí; la Figura 2 del artículo (partición señal/evaluación)
+> es la **Figura 3**. Las versiones publicadas en el artículo están renderizadas
+> en `fig/` en la raíz del repositorio.
+
 Escritas en **Mermaid**: GitHub las renderiza en línea, y [mermaid.live](https://mermaid.live) las exporta a SVG/PNG para el artículo. El texto de este archivo es la fuente editable.
 
 ---
