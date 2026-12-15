@@ -1,0 +1,19 @@
+{
+  "assessment": [
+    {
+      "dimension": "postcondition",
+      "issue": "The method 'stripStart' is supposed to strip any of a set of characters from the start of a String. However, none of the current assertions check for the case where 'str' is not null and 'stripChars' is null, which should result in the original string being returned if it starts with whitespace characters.",
+      "new_or_revised_assertion": "assertEquals(\"abc\", StringUtils.stripStart(\"  abc\", null));"
+    },
+    {
+      "dimension": "edge_case",
+      "issue": "The current assertions do not test the case where 'str' is an empty string and 'stripChars' is any value, including null or an empty string.",
+      "new_or_revised_assertion": "assertEquals(\"\", StringUtils.stripStart(\"\", \"a\"));"
+    },
+    {
+      "dimension": "discriminative_strength",
+      "issue": "The assertion 'Assert.assertNull(StringUtils.stripStart(null, null));' is too weak to distinguish between a result of null and a result of the original string because both cases return null.",
+      "new_or_revised_assertion": "assertEquals(\"\", StringUtils.stripStart(\"\", \"\"));"
+    }
+  ]
+}

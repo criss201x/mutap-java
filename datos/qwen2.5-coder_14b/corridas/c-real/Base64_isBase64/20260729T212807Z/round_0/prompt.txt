@@ -1,0 +1,21 @@
+# Class under test
+package org.apache.commons.codec.binary;
+public class Base64 {
+    // ... other members omitted ...
+}
+
+# Focal method
+/**
+ * Returns whether or not the <code>octet</code> is in the base 64 alphabet.
+ *
+ * @param octet
+ *            The value to test
+ * @return <code>true</code> if the value is defined in the the base 64 alphabet, <code>false</code> otherwise.
+ * @since 1.4
+ */
+public static boolean isBase64(final byte octet) {
+    return octet == PAD_DEFAULT || (octet >= 0 && octet < DECODE_TABLE.length && DECODE_TABLE[octet] != -1);
+}
+
+# Instruction
+Write a JUnit 4 test method for `isBase64(byte octet)`. Use only JUnit 4 assertions (assertTrue/assertFalse/assertEquals). Return only the test method body (a single @Test method), enclosed in ``` ```.

@@ -1,0 +1,9 @@
+{
+  "stop_reason": "ROUND_BUDGET",
+  "n_rounds": 10,
+  "n_proposed_total": 27,
+  "n_accepted_total": 15,
+  "n_duplicate_total": 7,
+  "intervention_rate": 0.5555555555555556,
+  "ms": 1.0
+}

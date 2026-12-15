@@ -1,0 +1,194 @@
+# Class under test
+package org.apache.commons.cli;
+public class PatternOptionBuilder {
+    // ... other members omitted ...
+}
+
+# Focal method
+/**
+ * Returns the {@link Options} instance represented by <code>pattern</code>.
+ *
+ * @param pattern the pattern string
+ * @return The {@link Options} instance
+ */
+public static Options parsePattern(String pattern) {
+    char opt = ' ';
+    boolean required = false;
+    Class<?> type = null;
+    Options options = new Options();
+    for (int i = 0; i < pattern.length(); i++) {
+        char ch = pattern.charAt(i);
+        // a value code comes after an option and specifies
+        // details about it
+        if (!isValueCode(ch)) {
+            if (opt != ' ') {
+                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();
+                // we have a previous one to deal with
+                options.addOption(option);
+                required = false;
+                type = null;
+                opt = ' ';
+            }
+            opt = ch;
+        } else if (ch == '!') {
+            required = true;
+        } else {
+            type = (Class<?>) getValueClass(ch);
+        }
+    }
+    if (opt != ' ') {
+        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();
+        // we have a final one to deal with
+        options.addOption(option);
+    }
+    return options;
+}
+
+# Current test method
+@Test
+public void test_round_0() {
+    String pattern = "ab!c";
+    Options options = PatternOptionBuilder.parsePattern(pattern);
+
+    assertEquals(3, options.getOptions().size());
+
+    Option optionA = options.getOption("a");
+    assertNotNull(optionA);
+    assertFalse(optionA.isRequired());
+    assertNull(optionA.getType());
+
+    Option optionB = options.getOption("b");
+    assertNotNull(optionB);
+    assertTrue(optionB.isRequired());
+    assertNull(optionB.getType());
+
+    Option optionC = options.getOption("c");
+    assertNotNull(optionC);
+    assertFalse(optionC.isRequired());
+    assertNull(optionC.getType());
+}
+
+
+@Test
+public void test_round_1() {
+    String pattern = "ab!c";
+    Options options = PatternOptionBuilder.parsePattern(pattern);
+
+    assertEquals(3, options.getOptions().size());
+
+    Option optionA = options.getOption("a");
+    assertNotNull(optionA);
+    assertFalse(optionA.isRequired());
+    assertNull(optionA.getType());
+
+    Option optionB = options.getOption("b");
+    assertNotNull(optionB);
+    assertTrue(optionB.isRequired());
+    assertNull(optionB.getType());
+
+    Option optionC = options.getOption("c");
+    assertNotNull(optionC);
+    assertFalse(optionC.isRequired());
+    assertNull(optionC.getType());
+
+    // Additional test to detect the change in the mutated version
+    String patternWithSpace = " a!b";
+    Options optionsWithSpace = PatternOptionBuilder.parsePattern(patternWithSpace);
+
+    assertEquals(2, optionsWithSpace.getOptions().size());
+
+    Option optionAWithSpace = optionsWithSpace.getOption("a");
+    assertNotNull(optionAWithSpace);
+    assertTrue(optionAWithSpace.isRequired());
+    assertNull(optionAWithSpace.getType());
+
+    Option optionBWithSpace = optionsWithSpace.getOption("b");
+    assertNotNull(optionBWithSpace);
+    assertFalse(optionBWithSpace.isRequired());
+    assertNull(optionBWithSpace.getType());
+}
+
+
+@Test
+public void test_round_2() {
+    String pattern = "ab!c";
+    Options options = PatternOptionBuilder.parsePattern(pattern);
+
+    assertEquals(3, options.getOptions().size());
+
+    Option optionA = options.getOption("a");
+    assertNotNull(optionA);
+    assertFalse(optionA.isRequired());
+    assertNull(optionA.getType());
+
+    Option optionB = options.getOption("b");
+    assertNotNull(optionB);
+    assertTrue(optionB.isRequired());
+    assertNull(optionB.getType());
+
+    Option optionC = options.getOption("c");
+    assertNotNull(optionC);
+    assertFalse(optionC.isRequired());
+    assertNull(optionC.getType());
+
+    // Additional test to detect the change in the mutated version
+    String patternWithSpace = " a!b";
+    Options optionsWithSpace = PatternOptionBuilder.parsePattern(patternWithSpace);
+
+    assertEquals(2, optionsWithSpace.getOptions().size());
+
+    Option optionAWithSpace = optionsWithSpace.getOption("a");
+    assertNotNull(optionAWithSpace);
+    assertTrue(optionAWithSpace.isRequired()); // This should be false in the mutated version
+    assertNull(optionAWithSpace.getType());
+
+    Option optionBWithSpace = optionsWithSpace.getOption("b");
+    assertNotNull(optionBWithSpace);
+    assertFalse(optionBWithSpace.isRequired());
+    assertNull(optionBWithSpace.getType());
+}
+
+
+# Instruction
+The previous test method cannot detect the change in the following code snippet (a mutated version of the focal method):
+```java
+/**
+ * Returns the {@link Options} instance represented by <code>pattern</code>.
+ *
+ * @param pattern the pattern string
+ * @return The {@link Options} instance
+ */
+public static Options parsePattern(String pattern) {
+    char opt = ' ';
+    boolean required = false;
+    Class<?> type = null;
+    Options options = new Options();
+    for (int i = 0; i < pattern.length(); i++) {
+        char ch = pattern.charAt(i);
+        // a value code comes after an option and specifies
+        // details about it
+        if (!isValueCode(ch)) {
+            if (opt != ' ') {
+                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();
+                // we have a previous one to deal with
+                options.addOption(option);
+                required = false;
+                type = null;
+                opt = ' ';
+            }
+            opt = ch;
+        } else if (ch <= '!') {
+            required = true;
+        } else {
+            type = (Class<?>) getValueClass(ch);
+        }
+    }
+    if (opt != ' ') {
+        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();
+        // we have a final one to deal with
+        options.addOption(option);
+    }
+    return options;
+}
+```
+Generate a NEW JUnit 4 test method that detects the fault: it must fail on the mutated version and pass on the original focal method. Use only JUnit 4 assertions (assertTrue/assertFalse/assertEquals). Return only the test method body (a single @Test method), enclosed in ``` ```.

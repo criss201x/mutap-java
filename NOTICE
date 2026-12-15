@@ -2,10 +2,16 @@ MuTAP-on-ChatTester — reimplementation of MuTAP's oracle-generation and
 surviving-mutant feedback loop over ChatTester's Java validation harness, for a
 research study on test oracles.
 
-This repository contains ONLY original code and documents authored for this
-study. It does not redistribute any third-party source code. Third-party
-components are referenced (not vendored) and are reconstructed at build time from
-their canonical upstreams as recorded in THIRD_PARTY.md.
+This repository contains original code and documents authored for this study,
+plus the study's experimental data under datos/. It does not redistribute any
+third-party project tree. Third-party components are referenced (not vendored)
+and are reconstructed at build time from their canonical upstreams as recorded
+in THIRD_PARTY.md. The one exception is the source excerpts that the data
+necessarily contains (see "Experimental data" below).
+
+Licensing of this repository:
+  - Code (mutap_java/, docker/, *.py, *.sh): MIT License, see LICENSE.
+  - Data (datos/): CC BY 4.0, see datos/LICENSE.
 
 ────────────────────────────────────────────────────────────────────────────────
 Third-party works this study builds upon or uses as experimental subjects
@@ -52,5 +58,14 @@ Source of project checkouts:
 Tooling dependency:
   - JavaParser (javaparser-core 3.24.7) — dual Apache-2.0 / LGPL-3.0 — resolved
     via Maven, not vendored into this repository.
+
+Experimental data (datos/):
+  The prompts, model responses, generated test suites and mutant sets under
+  datos/ quote the source code and Javadoc of the fifteen focal methods of
+  Apache Commons Lang 3.8.1, Codec 1.11 and CLI 1.4, as well as mutated versions
+  of them. Those excerpts are Copyright The Apache Software Foundation and remain
+  under the Apache License, Version 2.0
+  (https://www.apache.org/licenses/LICENSE-2.0). No other file of those projects
+  is included.
 
 All trademarks and copyrights are the property of their respective owners.

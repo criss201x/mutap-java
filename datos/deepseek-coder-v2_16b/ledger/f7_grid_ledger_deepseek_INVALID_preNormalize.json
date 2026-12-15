@@ -1,0 +1,131 @@
+{
+  "partition_seed": "20260728",
+  "cells": {
+    "commons-lang_3_8_1::LocaleUtils.toLocale::A::1": {
+      "rc": 0,
+      "minutes": 8.9,
+      "at": "2026-07-30T02:18:40.465839+00:00",
+      "tail": "_3_8_1 :: LocaleUtils.toLocale ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/LocaleUtils_toLocale/20260730T020947Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing the signal set (measuring instrument only) --\n   34 mutants in the signal set; scored on 17 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 2\n   regression violations  = 1/9 (rate: 0.1111111111111111)\n   MS (valid tests only)  = 1.0\n   MS unfiltered          = 1.0  <- NOT interpretable, spurious kills\n   out                    = /opt/mutap/out/a-real/LocaleUtils_toLocale/20260730T020947Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::A::2": {
+      "rc": 0,
+      "minutes": 5.6,
+      "at": "2026-07-30T02:24:13.905906+00:00",
+      "tail": "== Condition A (no refinement): commons-lang_3_8_1 :: LocaleUtils.toLocale ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/LocaleUtils_toLocale/20260730T021840Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing the signal set (measuring instrument only) --\n   34 mutants in the signal set; scored on 17 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 2\n   regression violations  = 0/0 (rate: None)\n   MS (valid tests only)  = None\n   out                    = /opt/mutap/out/a-real/LocaleUtils_toLocale/20260730T021840Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::A::3": {
+      "rc": 0,
+      "minutes": 5.4,
+      "at": "2026-07-30T02:29:40.033278+00:00",
+      "tail": "== Condition A (no refinement): commons-lang_3_8_1 :: LocaleUtils.toLocale ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/LocaleUtils_toLocale/20260730T022413Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing the signal set (measuring instrument only) --\n   34 mutants in the signal set; scored on 17 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 2\n   regression violations  = 0/0 (rate: None)\n   MS (valid tests only)  = None\n   out                    = /opt/mutap/out/a-real/LocaleUtils_toLocale/20260730T022413Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::B::1": {
+      "rc": 1,
+      "minutes": 2.7,
+      "at": "2026-07-30T02:32:21.717210+00:00",
+      "tail": "== Real run: commons-lang_3_8_1 :: LocaleUtils.toLocale ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/f4-real/LocaleUtils_toLocale/20260730T022940Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing signal set --\n   partition seed=20260728: 17 signal / 17 eval (disjoint)\n   operator balance: {'signal': {'ROR': 15, 'LCR': 1, 'COD': 1}, 'eval': {'ROR': 16, 'COD': 1}}\n   34 mutants measured (38 generated, 4 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n",
+      "err": "er.java:547)\n  com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n  mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n\tat com.github.javaparser.StaticJavaParser.handleResult(StaticJavaParser.java:280)\n\tat com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n\tat mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n"
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::B::2": {
+      "rc": 1,
+      "minutes": 2.5,
+      "at": "2026-07-30T02:34:52.269409+00:00",
+      "tail": "== Real run: commons-lang_3_8_1 :: LocaleUtils.toLocale ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/f4-real/LocaleUtils_toLocale/20260730T023221Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing signal set --\n   partition seed=20260728: 17 signal / 17 eval (disjoint)\n   operator balance: {'signal': {'ROR': 15, 'LCR': 1, 'COD': 1}, 'eval': {'ROR': 16, 'COD': 1}}\n   34 mutants measured (38 generated, 4 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n",
+      "err": "er.java:547)\n  com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n  mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n\tat com.github.javaparser.StaticJavaParser.handleResult(StaticJavaParser.java:280)\n\tat com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n\tat mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n"
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::B::3": {
+      "rc": 1,
+      "minutes": 2.5,
+      "at": "2026-07-30T02:37:20.980963+00:00",
+      "tail": "== Real run: commons-lang_3_8_1 :: LocaleUtils.toLocale ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/f4-real/LocaleUtils_toLocale/20260730T023452Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing signal set --\n   partition seed=20260728: 17 signal / 17 eval (disjoint)\n   operator balance: {'signal': {'ROR': 15, 'LCR': 1, 'COD': 1}, 'eval': {'ROR': 16, 'COD': 1}}\n   34 mutants measured (38 generated, 4 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n",
+      "err": "er.java:547)\n  com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n  mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n\tat com.github.javaparser.StaticJavaParser.handleResult(StaticJavaParser.java:280)\n\tat com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n\tat mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n"
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::C::1": {
+      "rc": 1,
+      "minutes": 2.5,
+      "at": "2026-07-30T02:39:49.895903+00:00",
+      "tail": "== Condition C (semantic critic): commons-lang_3_8_1 :: LocaleUtils.toLocale ==\n   provider=local model='deepseek-coder-v2:16b'\n   critic prompt v1 sha256=7065e2041680a0e9...\n   out: /opt/mutap/out/c-real/LocaleUtils_toLocale/20260730T023721Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing the signal set (measuring instrument only) --\n   34 mutants in the signal set (the critic never sees them); scored on 17 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n",
+      "err": "er.java:547)\n  com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n  mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n\tat com.github.javaparser.StaticJavaParser.handleResult(StaticJavaParser.java:280)\n\tat com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n\tat mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n"
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::C::2": {
+      "rc": 1,
+      "minutes": 2.6,
+      "at": "2026-07-30T02:42:26.636274+00:00",
+      "tail": "== Condition C (semantic critic): commons-lang_3_8_1 :: LocaleUtils.toLocale ==\n   provider=local model='deepseek-coder-v2:16b'\n   critic prompt v1 sha256=7065e2041680a0e9...\n   out: /opt/mutap/out/c-real/LocaleUtils_toLocale/20260730T023949Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing the signal set (measuring instrument only) --\n   34 mutants in the signal set (the critic never sees them); scored on 17 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n",
+      "err": "er.java:547)\n  com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n  mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n\tat com.github.javaparser.StaticJavaParser.handleResult(StaticJavaParser.java:280)\n\tat com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n\tat mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n"
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::C::3": {
+      "rc": 1,
+      "minutes": 2.6,
+      "at": "2026-07-30T02:45:01.731736+00:00",
+      "tail": "== Condition C (semantic critic): commons-lang_3_8_1 :: LocaleUtils.toLocale ==\n   provider=local model='deepseek-coder-v2:16b'\n   critic prompt v1 sha256=7065e2041680a0e9...\n   out: /opt/mutap/out/c-real/LocaleUtils_toLocale/20260730T024226Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing the signal set (measuring instrument only) --\n   34 mutants in the signal set (the critic never sees them); scored on 17 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n",
+      "err": "er.java:547)\n  com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n  mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n\tat com.github.javaparser.StaticJavaParser.handleResult(StaticJavaParser.java:280)\n\tat com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n\tat mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n"
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::A::1": {
+      "rc": 0,
+      "minutes": 7.2,
+      "at": "2026-07-30T02:52:13.767940+00:00",
+      "tail": "ngUtils.stripStart ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/StringUtils_stripStart/20260730T024501Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing the signal set (measuring instrument only) --\n   26 mutants in the signal set; scored on 13 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 2\n   regression violations  = 1/8 (rate: 0.125)\n   MS (valid tests only)  = 1.0\n   MS unfiltered          = 1.0  <- NOT interpretable, spurious kills\n   out                    = /opt/mutap/out/a-real/StringUtils_stripStart/20260730T024501Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::A::2": {
+      "rc": 0,
+      "minutes": 8.4,
+      "at": "2026-07-30T03:00:38.183354+00:00",
+      "tail": "tart ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/StringUtils_stripStart/20260730T025213Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing the signal set (measuring instrument only) --\n   26 mutants in the signal set; scored on 13 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 2\n   regression violations  = 1/7 (rate: 0.14285714285714285)\n   MS (valid tests only)  = 1.0\n   MS unfiltered          = 1.0  <- NOT interpretable, spurious kills\n   out                    = /opt/mutap/out/a-real/StringUtils_stripStart/20260730T025213Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::A::3": {
+      "rc": 0,
+      "minutes": 7.3,
+      "at": "2026-07-30T03:07:56.985033+00:00",
+      "tail": "ringUtils.stripStart ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/StringUtils_stripStart/20260730T030038Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing the signal set (measuring instrument only) --\n   26 mutants in the signal set; scored on 13 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 2\n   regression violations  = 3/6 (rate: 0.5)\n   MS (valid tests only)  = 1.0\n   MS unfiltered          = 1.0  <- NOT interpretable, spurious kills\n   out                    = /opt/mutap/out/a-real/StringUtils_stripStart/20260730T030038Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::B::1": {
+      "rc": 1,
+      "minutes": 2.7,
+      "at": "2026-07-30T03:10:41.770784+00:00",
+      "tail": "== Real run: commons-lang_3_8_1 :: StringUtils.stripStart ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/f4-real/StringUtils_stripStart/20260730T030757Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing signal set --\n   partition seed=20260728: 13 signal / 13 eval (disjoint)\n   operator balance: {'signal': {'ROR': 11, 'LCR': 1, 'INC': 1}, 'eval': {'ROR': 11, 'LCR': 1, 'INC': 1}}\n   26 mutants measured (35 generated, 9 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n",
+      "err": "er.java:547)\n  com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n  mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n\tat com.github.javaparser.StaticJavaParser.handleResult(StaticJavaParser.java:280)\n\tat com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n\tat mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n"
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::B::2": {
+      "rc": 1,
+      "minutes": 2.6,
+      "at": "2026-07-30T03:13:17.256397+00:00",
+      "tail": "== Real run: commons-lang_3_8_1 :: StringUtils.stripStart ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/f4-real/StringUtils_stripStart/20260730T031041Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing signal set --\n   partition seed=20260728: 13 signal / 13 eval (disjoint)\n   operator balance: {'signal': {'ROR': 11, 'LCR': 1, 'INC': 1}, 'eval': {'ROR': 11, 'LCR': 1, 'INC': 1}}\n   26 mutants measured (35 generated, 9 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n",
+      "err": "er.java:547)\n  com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n  mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n\tat com.github.javaparser.StaticJavaParser.handleResult(StaticJavaParser.java:280)\n\tat com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n\tat mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n"
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::B::3": {
+      "rc": 1,
+      "minutes": 2.4,
+      "at": "2026-07-30T03:15:43.056631+00:00",
+      "tail": "== Real run: commons-lang_3_8_1 :: StringUtils.stripStart ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/f4-real/StringUtils_stripStart/20260730T031317Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing signal set --\n   partition seed=20260728: 13 signal / 13 eval (disjoint)\n   operator balance: {'signal': {'ROR': 11, 'LCR': 1, 'INC': 1}, 'eval': {'ROR': 11, 'LCR': 1, 'INC': 1}}\n   26 mutants measured (35 generated, 9 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n",
+      "err": "3.10/http/client.py\", line 1404, in getresponse\n    response.begin()\n  File \"/usr/lib/python3.10/http/client.py\", line 323, in begin\n    version, status, reason = self._read_status()\n  File \"/usr/lib/python3.10/http/client.py\", line 292, in _read_status\n    raise RemoteDisconnected(\"Remote end closed connection without\"\nhttp.client.RemoteDisconnected: Remote end closed connection without response\n"
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::C::1": {
+      "rc": 1,
+      "minutes": 3.2,
+      "at": "2026-07-30T14:22:09.340123+00:00",
+      "tail": "== Condition C (semantic critic): commons-lang_3_8_1 :: StringUtils.stripStart ==\n   provider=local model='deepseek-coder-v2:16b'\n   critic prompt v1 sha256=7065e2041680a0e9...\n   out: /opt/mutap/out/c-real/StringUtils_stripStart/20260730T141855Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing the signal set (measuring instrument only) --\n   26 mutants in the signal set (the critic never sees them); scored on 13 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n",
+      "err": "er.java:547)\n  com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n  mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n\tat com.github.javaparser.StaticJavaParser.handleResult(StaticJavaParser.java:280)\n\tat com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n\tat mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n"
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::C::2": {
+      "rc": 1,
+      "minutes": 2.7,
+      "at": "2026-07-30T14:24:50.605880+00:00",
+      "tail": "== Condition C (semantic critic): commons-lang_3_8_1 :: StringUtils.stripStart ==\n   provider=local model='deepseek-coder-v2:16b'\n   critic prompt v1 sha256=7065e2041680a0e9...\n   out: /opt/mutap/out/c-real/StringUtils_stripStart/20260730T142209Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing the signal set (measuring instrument only) --\n   26 mutants in the signal set (the critic never sees them); scored on 13 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n",
+      "err": "er.java:547)\n  com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n  mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n\tat com.github.javaparser.StaticJavaParser.handleResult(StaticJavaParser.java:280)\n\tat com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n\tat mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n"
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::C::3": {
+      "rc": 1,
+      "minutes": 2.7,
+      "at": "2026-07-30T14:27:31.034764+00:00",
+      "tail": "== Condition C (semantic critic): commons-lang_3_8_1 :: StringUtils.stripStart ==\n   provider=local model='deepseek-coder-v2:16b'\n   critic prompt v1 sha256=7065e2041680a0e9...\n   out: /opt/mutap/out/c-real/StringUtils_stripStart/20260730T142450Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing the signal set (measuring instrument only) --\n   26 mutants in the signal set (the critic never sees them); scored on 13 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n",
+      "err": "er.java:547)\n  com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n  mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n\tat com.github.javaparser.StaticJavaParser.handleResult(StaticJavaParser.java:280)\n\tat com.github.javaparser.StaticJavaParser.parseMethodDeclaration(StaticJavaParser.java:500)\n\tat mutap.AssertionSplitter.main(AssertionSplitter.java:49)\n\n"
+    }
+  }
+}

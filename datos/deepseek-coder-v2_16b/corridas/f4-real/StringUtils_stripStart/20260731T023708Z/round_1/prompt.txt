@@ -1,0 +1,111 @@
+# Class under test
+package org.apache.commons.lang3;
+public class StringUtils {
+    // ... other members omitted ...
+}
+
+# Focal method
+/**
+ * <p>Strips any of a set of characters from the start of a String.</p>
+ *
+ * <p>A {@code null} input String returns {@code null}.
+ * An empty string ("") input returns the empty string.</p>
+ *
+ * <p>If the stripChars String is {@code null}, whitespace is
+ * stripped as defined by {@link Character#isWhitespace(char)}.</p>
+ *
+ * <pre>
+ * StringUtils.stripStart(null, *)          = null
+ * StringUtils.stripStart("", *)            = ""
+ * StringUtils.stripStart("abc", "")        = "abc"
+ * StringUtils.stripStart("abc", null)      = "abc"
+ * StringUtils.stripStart("  abc", null)    = "abc"
+ * StringUtils.stripStart("abc  ", null)    = "abc  "
+ * StringUtils.stripStart(" abc ", null)    = "abc "
+ * StringUtils.stripStart("yxabc  ", "xyz") = "abc  "
+ * </pre>
+ *
+ * @param str  the String to remove characters from, may be null
+ * @param stripChars  the characters to remove, null treated as whitespace
+ * @return the stripped String, {@code null} if null String input
+ */
+public static String stripStart(final String str, final String stripChars) {
+    int strLen;
+    if (str == null || (strLen = str.length()) == 0) {
+        return str;
+    }
+    int start = 0;
+    if (stripChars == null) {
+        while (start != strLen && Character.isWhitespace(str.charAt(start))) {
+            start++;
+        }
+    } else if (stripChars.isEmpty()) {
+        return str;
+    } else {
+        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {
+            start++;
+        }
+    }
+    return str.substring(start);
+}
+
+# Current test method
+@Test
+public void test_round_0() {
+Assert.assertNull(StringUtils.stripStart(null, null));
+Assert.assertEquals("", StringUtils.stripStart("", ""));
+Assert.assertEquals("abc", StringUtils.stripStart("abc", ""));
+Assert.assertEquals("abc", StringUtils.stripStart("  abc", null));
+Assert.assertEquals("abc  ", StringUtils.stripStart("  abc  ", null));
+Assert.assertEquals("abc", StringUtils.stripStart("yxabc", "xyz"));
+}
+
+
+# Instruction
+The previous test method cannot detect the change in the following code snippet (a mutated version of the focal method):
+```java
+/**
+ * <p>Strips any of a set of characters from the start of a String.</p>
+ *
+ * <p>A {@code null} input String returns {@code null}.
+ * An empty string ("") input returns the empty string.</p>
+ *
+ * <p>If the stripChars String is {@code null}, whitespace is
+ * stripped as defined by {@link Character#isWhitespace(char)}.</p>
+ *
+ * <pre>
+ * StringUtils.stripStart(null, *)          = null
+ * StringUtils.stripStart("", *)            = ""
+ * StringUtils.stripStart("abc", "")        = "abc"
+ * StringUtils.stripStart("abc", null)      = "abc"
+ * StringUtils.stripStart("  abc", null)    = "abc"
+ * StringUtils.stripStart("abc  ", null)    = "abc  "
+ * StringUtils.stripStart(" abc ", null)    = "abc "
+ * StringUtils.stripStart("yxabc  ", "xyz") = "abc  "
+ * </pre>
+ *
+ * @param str  the String to remove characters from, may be null
+ * @param stripChars  the characters to remove, null treated as whitespace
+ * @return the stripped String, {@code null} if null String input
+ */
+public static String stripStart(final String str, final String stripChars) {
+    int strLen;
+    if (str == null || (strLen = str.length()) <= 0) {
+        return str;
+    }
+    int start = 0;
+    if (stripChars == null) {
+        while (start != strLen && Character.isWhitespace(str.charAt(start))) {
+            start++;
+        }
+    } else if (stripChars.isEmpty()) {
+        return str;
+    } else {
+        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {
+            start++;
+        }
+    }
+    return str.substring(start);
+}
+```
+Generate a NEW JUnit 4 test method that detects the fault: it must fail on the mutated version and pass on the original focal method. Use only JUnit 4 assertions (assertTrue/assertFalse/assertEquals). Return only the test method body (a single @Test method), enclosed in ``` ```.

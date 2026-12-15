@@ -1,0 +1,126 @@
+# Class under test
+package org.apache.commons.lang3;
+public class Conversion {
+    // ... other members omitted ...
+}
+
+# Focal method
+/**
+ * <p>
+ * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit
+ * ordering.
+ * </p>
+ *
+ * @param src the int array to convert
+ * @param srcPos the position in {@code src}, in int unit, from where to start the
+ *            conversion
+ * @param dstInit initial value of the destination long
+ * @param dstPos the position of the lsb, in bits, in the result long
+ * @param nInts the number of ints to convert
+ * @return a long containing the selected bits
+ * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}
+ * @throws NullPointerException if {@code src} is {@code null}
+ * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}
+ */
+public static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {
+    if (src.length == 0 && srcPos == 0 || 0 == nInts) {
+        return dstInit;
+    }
+    if ((nInts - 1) * 32 + dstPos >= 64) {
+        throw new IllegalArgumentException("(nInts-1)*32+dstPos is greater or equal to than 64");
+    }
+    long out = dstInit;
+    for (int i = 0; i < nInts; i++) {
+        final int shift = i * 32 + dstPos;
+        final long bits = (0xffffffffL & src[i + srcPos]) << shift;
+        final long mask = 0xffffffffL << shift;
+        out = (out & ~mask) | bits;
+    }
+    return out;
+}
+
+# Current test method
+@Test
+public void test_round_0() {
+    // Test with an empty source array and no integers to convert
+    assertEquals(0L, Conversion.intArrayToLong(new int[0], 0, 0L, 0, 0));
+
+    // Test with a single integer that fits within the destination long
+    assertEquals(123456789L, Conversion.intArrayToLong(new int[]{123456789}, 0, 0L, 0, 1));
+
+    // Test with multiple integers and different positions
+    int[] src = {0x12345678, 0x9abcdef0};
+
+    // Test with a partial integer at the end of the destination long
+    assertEquals(0x12345678L, Conversion.intArrayToLong(new int[]{0x12345678}, 0, 0L, 0, 1));
+    assertEquals(0x1234567800000000L, Conversion.intArrayToLong(new int[]{0x12345678}, 0, 0L, 32, 1));
+
+    // Test with an initial value in the destination long
+    assertEquals(0x9abcdef012345678L, Conversion.intArrayToLong(src, 0, 0x9abcdef0L, 0, 2));
+
+    // Test with a single integer that partially overlaps the destination long
+
+    // Test with an exception for too many integers to convert
+    try {
+        Conversion.intArrayToLong(new int[0], 0, 0L, 0, 3);
+        fail("Expected IllegalArgumentException");
+    } catch (IllegalArgumentException e) {
+        assertEquals("(nInts-1)*32+dstPos is greater or equal to than 64", e.getMessage());
+    }
+
+    // Test with an exception for null source array
+    try {
+        Conversion.intArrayToLong(null, 0, 0L, 0, 1);
+        fail("Expected NullPointerException");
+    } catch (NullPointerException e) {
+        // Expected exception
+    }
+
+    // Test with an exception for out-of-bounds source position
+    try {
+        Conversion.intArrayToLong(new int[]{1}, 1, 0L, 0, 1);
+        fail("Expected ArrayIndexOutOfBoundsException");
+    } catch (ArrayIndexOutOfBoundsException e) {
+        // Expected exception
+    }
+}
+
+
+# Instruction
+The previous test method cannot detect the change in the following code snippet (a mutated version of the focal method):
+```java
+/**
+ * <p>
+ * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit
+ * ordering.
+ * </p>
+ *
+ * @param src the int array to convert
+ * @param srcPos the position in {@code src}, in int unit, from where to start the
+ *            conversion
+ * @param dstInit initial value of the destination long
+ * @param dstPos the position of the lsb, in bits, in the result long
+ * @param nInts the number of ints to convert
+ * @return a long containing the selected bits
+ * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}
+ * @throws NullPointerException if {@code src} is {@code null}
+ * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}
+ */
+public static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {
+    if (src.length < 0 && srcPos == 0 || 0 == nInts) {
+        return dstInit;
+    }
+    if ((nInts - 1) * 32 + dstPos >= 64) {
+        throw new IllegalArgumentException("(nInts-1)*32+dstPos is greater or equal to than 64");
+    }
+    long out = dstInit;
+    for (int i = 0; i < nInts; i++) {
+        final int shift = i * 32 + dstPos;
+        final long bits = (0xffffffffL & src[i + srcPos]) << shift;
+        final long mask = 0xffffffffL << shift;
+        out = (out & ~mask) | bits;
+    }
+    return out;
+}
+```
+Generate a NEW JUnit 4 test method that detects the fault: it must fail on the mutated version and pass on the original focal method. Use only JUnit 4 assertions (assertTrue/assertFalse/assertEquals). Return only the test method body (a single @Test method), enclosed in ``` ```.

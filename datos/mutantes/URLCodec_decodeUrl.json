@@ -1,0 +1,230 @@
+{
+  "subject": "commons-codec_1_11",
+  "focal_class": "org.apache.commons.codec.net.URLCodec",
+  "focal_method": "decodeUrl(byte[] bytes)",
+  "mutator_version": "v1",
+  "total_generated": 23,
+  "total_stillborn": 4,
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "ROR",
+      "line": 167,
+      "original": "bytes == null",
+      "mutated": "bytes != null",
+      "file": "mutant_m001.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes != null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == '+') {\n            buffer.write(' ');\n        } else if (b == ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m006",
+      "operator": "ROR",
+      "line": 171,
+      "original": "i < bytes.length",
+      "mutated": "i == bytes.length",
+      "file": "mutant_m006.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i == bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == '+') {\n            buffer.write(' ');\n        } else if (b == ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m007",
+      "operator": "ROR",
+      "line": 171,
+      "original": "i < bytes.length",
+      "mutated": "i != bytes.length",
+      "file": "mutant_m007.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i != bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == '+') {\n            buffer.write(' ');\n        } else if (b == ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m008",
+      "operator": "ROR",
+      "line": 171,
+      "original": "i < bytes.length",
+      "mutated": "i <= bytes.length",
+      "file": "mutant_m008.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i <= bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == '+') {\n            buffer.write(' ');\n        } else if (b == ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m009",
+      "operator": "ROR",
+      "line": 171,
+      "original": "i < bytes.length",
+      "mutated": "i > bytes.length",
+      "file": "mutant_m009.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i > bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == '+') {\n            buffer.write(' ');\n        } else if (b == ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m010",
+      "operator": "ROR",
+      "line": 171,
+      "original": "i < bytes.length",
+      "mutated": "i >= bytes.length",
+      "file": "mutant_m010.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i >= bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == '+') {\n            buffer.write(' ');\n        } else if (b == ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m011",
+      "operator": "ROR",
+      "line": 173,
+      "original": "b == '+'",
+      "mutated": "b != '+'",
+      "file": "mutant_m011.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b != '+') {\n            buffer.write(' ');\n        } else if (b == ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m012",
+      "operator": "ROR",
+      "line": 173,
+      "original": "b == '+'",
+      "mutated": "b < '+'",
+      "file": "mutant_m012.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b < '+') {\n            buffer.write(' ');\n        } else if (b == ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m013",
+      "operator": "ROR",
+      "line": 173,
+      "original": "b == '+'",
+      "mutated": "b <= '+'",
+      "file": "mutant_m013.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b <= '+') {\n            buffer.write(' ');\n        } else if (b == ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m014",
+      "operator": "ROR",
+      "line": 173,
+      "original": "b == '+'",
+      "mutated": "b > '+'",
+      "file": "mutant_m014.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b > '+') {\n            buffer.write(' ');\n        } else if (b == ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m015",
+      "operator": "ROR",
+      "line": 173,
+      "original": "b == '+'",
+      "mutated": "b >= '+'",
+      "file": "mutant_m015.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b >= '+') {\n            buffer.write(' ');\n        } else if (b == ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m016",
+      "operator": "ROR",
+      "line": 175,
+      "original": "b == ESCAPE_CHAR",
+      "mutated": "b != ESCAPE_CHAR",
+      "file": "mutant_m016.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == '+') {\n            buffer.write(' ');\n        } else if (b != ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m017",
+      "operator": "ROR",
+      "line": 175,
+      "original": "b == ESCAPE_CHAR",
+      "mutated": "b < ESCAPE_CHAR",
+      "file": "mutant_m017.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == '+') {\n            buffer.write(' ');\n        } else if (b < ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m018",
+      "operator": "ROR",
+      "line": 175,
+      "original": "b == ESCAPE_CHAR",
+      "mutated": "b <= ESCAPE_CHAR",
+      "file": "mutant_m018.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == '+') {\n            buffer.write(' ');\n        } else if (b <= ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m019",
+      "operator": "ROR",
+      "line": 175,
+      "original": "b == ESCAPE_CHAR",
+      "mutated": "b > ESCAPE_CHAR",
+      "file": "mutant_m019.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == '+') {\n            buffer.write(' ');\n        } else if (b > ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m020",
+      "operator": "ROR",
+      "line": 175,
+      "original": "b == ESCAPE_CHAR",
+      "mutated": "b >= ESCAPE_CHAR",
+      "file": "mutant_m020.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == '+') {\n            buffer.write(' ');\n        } else if (b >= ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m021",
+      "operator": "INC",
+      "line": 171,
+      "original": "i++",
+      "mutated": "i--",
+      "file": "mutant_m021.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i--) {\n        final int b = bytes[i];\n        if (b == '+') {\n            buffer.write(' ');\n        } else if (b == ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m022",
+      "operator": "INC",
+      "line": 177,
+      "original": "++i",
+      "mutated": "--i",
+      "file": "mutant_m022.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == '+') {\n            buffer.write(' ');\n        } else if (b == ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[--i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m023",
+      "operator": "INC",
+      "line": 178,
+      "original": "++i",
+      "mutated": "--i",
+      "file": "mutant_m023.java",
+      "mutated_method_src": "/**\n * Decodes an array of URL safe 7-bit characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n *\n * @param bytes\n *            array of URL safe characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if URL decoding is unsuccessful\n */\npublic static final byte[] decodeUrl(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == '+') {\n            buffer.write(' ');\n        } else if (b == ESCAPE_CHAR) {\n            try {\n                final int u = Utils.digit16(bytes[++i]);\n                final int l = Utils.digit16(bytes[--i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid URL encoding: \", e);\n            }\n        } else {\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    }
+  ],
+  "partition": {
+    "seed": 20260728,
+    "eval_fraction": 0.5,
+    "signal_ids": [
+      "m021",
+      "m023",
+      "m006",
+      "m010",
+      "m009",
+      "m014",
+      "m015",
+      "m016",
+      "m018",
+      "m020"
+    ],
+    "eval_ids": [
+      "m022",
+      "m001",
+      "m007",
+      "m008",
+      "m011",
+      "m012",
+      "m013",
+      "m019",
+      "m017"
+    ],
+    "n_signal": 10,
+    "n_eval": 9,
+    "partitionable": true
+  }
+}

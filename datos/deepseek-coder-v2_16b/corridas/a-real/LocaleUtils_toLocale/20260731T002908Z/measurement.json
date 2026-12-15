@@ -1,0 +1,43 @@
+{
+  "ms": null,
+  "ms_unfiltered": null,
+  "per_mutant": {
+    "m001": "PROBLEMATIC",
+    "m007": "PROBLEMATIC",
+    "m010": "PROBLEMATIC",
+    "m011": "PROBLEMATIC",
+    "m012": "PROBLEMATIC",
+    "m013": "PROBLEMATIC",
+    "m017": "PROBLEMATIC",
+    "m019": "PROBLEMATIC",
+    "m024": "PROBLEMATIC",
+    "m025": "PROBLEMATIC",
+    "m026": "PROBLEMATIC",
+    "m028": "PROBLEMATIC",
+    "m031": "PROBLEMATIC",
+    "m033": "PROBLEMATIC",
+    "m034": "PROBLEMATIC",
+    "m035": "PROBLEMATIC",
+    "m037": "PROBLEMATIC"
+  },
+  "validity": {
+    "compiled": true,
+    "valid_methods": [
+      "test_condition_a_1",
+      "test_condition_a_2",
+      "test_condition_a_4",
+      "test_condition_a_9",
+      "test_condition_a_10",
+      "test_condition_a_11"
+    ],
+    "invalid_methods": [
+      "test_condition_a_3",
+      "test_condition_a_5",
+      "test_condition_a_6",
+      "test_condition_a_7",
+      "test_condition_a_8"
+    ],
+    "violation_rate": 0.45454545454545453,
+    "infra_error": null
+  }
+}

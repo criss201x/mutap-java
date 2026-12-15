@@ -1,0 +1,19 @@
+{
+  "assessment": [
+    {
+      "dimension": "postcondition",
+      "issue": "The method promises to return a new array always, but there is no assertion checking if the returned array is indeed a new instance.",
+      "new_or_revised_assertion": "assertNotSame(\"Result should be a new array\", originalArray, ArrayUtils.insert(1, originalArray, valuesToInsert));"
+    },
+    {
+      "dimension": "edge_case",
+      "issue": "The method does not handle the case where the index is exactly equal to the length of the array. This edge case is not tested.",
+      "new_or_revised_assertion": "boolean[] result14 = ArrayUtils.insert(3, originalArray, valuesToInsert); assertEquals(\"Result should have 5 elements\", 5, result14.length); assertTrue(\"Fourth element should be false\", !result14[3]); assertTrue(\"Fifth element should be true\", result14[4]);"
+    },
+    {
+      "dimension": "discriminative_strength",
+      "issue": "The assertion in test_round_0 for inserting at the beginning does not check if the elements before the inserted values are correctly copied.",
+      "new_or_revised_assertion": "assertTrue(\"First element should be true\", result1[2]); assertTrue(\"Second element should be false\", !result1[3]);"
+    }
+  ]
+}

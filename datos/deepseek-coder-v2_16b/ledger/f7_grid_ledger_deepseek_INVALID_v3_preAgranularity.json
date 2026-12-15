@@ -1,0 +1,320 @@
+{
+  "partition_seed": "20260728",
+  "cells": {
+    "commons-lang_3_8_1::LocaleUtils.toLocale::A::1": {
+      "rc": 0,
+      "minutes": 7.0,
+      "at": "2026-07-30T19:03:54.359825+00:00",
+      "tail": "== Condition A (no refinement): commons-lang_3_8_1 :: LocaleUtils.toLocale ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/LocaleUtils_toLocale/20260730T185652Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing the signal set (measuring instrument only) --\n   34 mutants in the signal set; scored on 17 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 2\n   regression violations  = 1/1 (rate: 1.0)\n   MS (valid tests only)  = None\n   out                    = /opt/mutap/out/a-real/LocaleUtils_toLocale/20260730T185652Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::A::2": {
+      "rc": 0,
+      "minutes": 5.8,
+      "at": "2026-07-30T19:09:40.223640+00:00",
+      "tail": "== Condition A (no refinement): commons-lang_3_8_1 :: LocaleUtils.toLocale ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/LocaleUtils_toLocale/20260730T190354Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing the signal set (measuring instrument only) --\n   34 mutants in the signal set; scored on 17 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 2\n   regression violations  = 1/1 (rate: 1.0)\n   MS (valid tests only)  = None\n   out                    = /opt/mutap/out/a-real/LocaleUtils_toLocale/20260730T190354Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::A::3": {
+      "rc": 0,
+      "minutes": 5.5,
+      "at": "2026-07-30T19:15:11.208206+00:00",
+      "tail": "== Condition A (no refinement): commons-lang_3_8_1 :: LocaleUtils.toLocale ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/LocaleUtils_toLocale/20260730T190940Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing the signal set (measuring instrument only) --\n   34 mutants in the signal set; scored on 17 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 2\n   regression violations  = 1/1 (rate: 1.0)\n   MS (valid tests only)  = None\n   out                    = /opt/mutap/out/a-real/LocaleUtils_toLocale/20260730T190940Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::B::1": {
+      "rc": 0,
+      "minutes": 11.6,
+      "at": "2026-07-30T19:26:47.844794+00:00",
+      "tail": "v2:16b'\n   out: /opt/mutap/out/f4-real/LocaleUtils_toLocale/20260730T191511Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing signal set --\n   partition seed=20260728: 17 signal / 17 eval (disjoint)\n   operator balance: {'signal': {'ROR': 15, 'LCR': 1, 'COD': 1}, 'eval': {'ROR': 16, 'COD': 1}}\n   34 mutants measured (38 generated, 4 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n-- scoring over the RESERVED evaluation set (never shown to the loop) --\n\n== Done ==\n   stop_reason = MS_100\n   rounds      = 1\n   loop MS (on M_signal, internal)   = None\n   **MS on the RESERVED eval set**   = None\n   regression check   = 1/1 violations\n   out         = /opt/mutap/out/f4-real/LocaleUtils_toLocale/20260730T191511Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::B::2": {
+      "rc": 0,
+      "minutes": 11.8,
+      "at": "2026-07-30T19:38:36.802722+00:00",
+      "tail": "v2:16b'\n   out: /opt/mutap/out/f4-real/LocaleUtils_toLocale/20260730T192647Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing signal set --\n   partition seed=20260728: 17 signal / 17 eval (disjoint)\n   operator balance: {'signal': {'ROR': 15, 'LCR': 1, 'COD': 1}, 'eval': {'ROR': 16, 'COD': 1}}\n   34 mutants measured (38 generated, 4 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n-- scoring over the RESERVED evaluation set (never shown to the loop) --\n\n== Done ==\n   stop_reason = MS_100\n   rounds      = 1\n   loop MS (on M_signal, internal)   = None\n   **MS on the RESERVED eval set**   = None\n   regression check   = 1/1 violations\n   out         = /opt/mutap/out/f4-real/LocaleUtils_toLocale/20260730T192647Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::B::3": {
+      "rc": 0,
+      "minutes": 11.6,
+      "at": "2026-07-30T19:50:10.135533+00:00",
+      "tail": "v2:16b'\n   out: /opt/mutap/out/f4-real/LocaleUtils_toLocale/20260730T193836Z\n   focal: org.apache.commons.lang3.LocaleUtils.toLocale(String str)\n-- generating + freezing signal set --\n   partition seed=20260728: 17 signal / 17 eval (disjoint)\n   operator balance: {'signal': {'ROR': 15, 'LCR': 1, 'COD': 1}, 'eval': {'ROR': 16, 'COD': 1}}\n   34 mutants measured (38 generated, 4 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n-- scoring over the RESERVED evaluation set (never shown to the loop) --\n\n== Done ==\n   stop_reason = MS_100\n   rounds      = 1\n   loop MS (on M_signal, internal)   = None\n   **MS on the RESERVED eval set**   = None\n   regression check   = 1/1 violations\n   out         = /opt/mutap/out/f4-real/LocaleUtils_toLocale/20260730T193836Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::C::1": {
+      "rc": 0,
+      "minutes": 3.9,
+      "at": "2026-07-30T19:54:01.466930+00:00",
+      "tail": "g str)\n-- generating + freezing the signal set (measuring instrument only) --\n   34 mutants in the signal set (the critic never sees them); scored on 17 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n   stopped: CRITIC_FIXPOINT after 2 rounds\n-- post-hoc measurement over the frozen signal set --\n\n== Done (condition C) ==\n   stop reason        = CRITIC_FIXPOINT\n   rounds             = 2\n   proposed/accepted  = 3/0 (intervention rate: 0.0)\n   duplicates dropped = 0 (re-proposals of assertions already in the suite)\n   regression check   = 0/0 violations (expected 0: behavior repair guarantees it)\n   MS                 = None\n   audit for manual inspection -> /opt/mutap/out/c-real/LocaleUtils_toLocale/20260730T195010Z/critic_audit.md\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::C::2": {
+      "rc": 0,
+      "minutes": 6.9,
+      "at": "2026-07-30T20:00:57.881309+00:00",
+      "tail": "rating + freezing the signal set (measuring instrument only) --\n   34 mutants in the signal set (the critic never sees them); scored on 17 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n   stopped: CRITIC_FIXPOINT after 3 rounds\n-- post-hoc measurement over the frozen signal set --\n\n== Done (condition C) ==\n   stop reason        = CRITIC_FIXPOINT\n   rounds             = 3\n   proposed/accepted  = 6/5 (intervention rate: 0.8333333333333334)\n   duplicates dropped = 0 (re-proposals of assertions already in the suite)\n   regression check   = 1/2 violations (expected 0: behavior repair guarantees it)\n   MS                 = 1.0\n   audit for manual inspection -> /opt/mutap/out/c-real/LocaleUtils_toLocale/20260730T195401Z/critic_audit.md\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::LocaleUtils.toLocale::C::3": {
+      "rc": 0,
+      "minutes": 6.0,
+      "at": "2026-07-30T20:06:55.728187+00:00",
+      "tail": " generating + freezing the signal set (measuring instrument only) --\n   34 mutants in the signal set (the critic never sees them); scored on 17 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n   stopped: CRITIC_NO_PROPOSALS after 2 rounds\n-- post-hoc measurement over the frozen signal set --\n\n== Done (condition C) ==\n   stop reason        = CRITIC_NO_PROPOSALS\n   rounds             = 2\n   proposed/accepted  = 0/0 (intervention rate: None)\n   duplicates dropped = 0 (re-proposals of assertions already in the suite)\n   regression check   = 1/1 violations (expected 0: behavior repair guarantees it)\n   MS                 = None\n   audit for manual inspection -> /opt/mutap/out/c-real/LocaleUtils_toLocale/20260730T200057Z/critic_audit.md\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::A::1": {
+      "rc": 0,
+      "minutes": 5.0,
+      "at": "2026-07-30T20:11:56.424200+00:00",
+      "tail": "ingUtils.stripStart ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/StringUtils_stripStart/20260730T200655Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing the signal set (measuring instrument only) --\n   26 mutants in the signal set; scored on 13 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 1\n   regression violations  = 1/1 (rate: 1.0)\n   MS (valid tests only)  = None\n   MS unfiltered          = 1.0  <- NOT interpretable, spurious kills\n   out                    = /opt/mutap/out/a-real/StringUtils_stripStart/20260730T200655Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::A::2": {
+      "rc": 0,
+      "minutes": 5.1,
+      "at": "2026-07-30T20:17:03.943496+00:00",
+      "tail": "ingUtils.stripStart ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/StringUtils_stripStart/20260730T201156Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing the signal set (measuring instrument only) --\n   26 mutants in the signal set; scored on 13 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 1\n   regression violations  = 1/1 (rate: 1.0)\n   MS (valid tests only)  = None\n   MS unfiltered          = 1.0  <- NOT interpretable, spurious kills\n   out                    = /opt/mutap/out/a-real/StringUtils_stripStart/20260730T201156Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::A::3": {
+      "rc": 0,
+      "minutes": 4.9,
+      "at": "2026-07-30T20:22:00.101705+00:00",
+      "tail": "ingUtils.stripStart ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/StringUtils_stripStart/20260730T201703Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing the signal set (measuring instrument only) --\n   26 mutants in the signal set; scored on 13 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 1\n   regression violations  = 1/1 (rate: 1.0)\n   MS (valid tests only)  = None\n   MS unfiltered          = 1.0  <- NOT interpretable, spurious kills\n   out                    = /opt/mutap/out/a-real/StringUtils_stripStart/20260730T201703Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::B::1": {
+      "rc": 0,
+      "minutes": 12.8,
+      "at": "2026-07-30T20:34:48.059734+00:00",
+      "tail": "0Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing signal set --\n   partition seed=20260728: 13 signal / 13 eval (disjoint)\n   operator balance: {'signal': {'ROR': 11, 'LCR': 1, 'INC': 1}, 'eval': {'ROR': 11, 'LCR': 1, 'INC': 1}}\n   26 mutants measured (35 generated, 9 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n-- scoring over the RESERVED evaluation set (never shown to the loop) --\n\n== Done ==\n   stop_reason = NO_UNUSED_SURVIVORS\n   rounds      = 4\n   loop MS (on M_signal, internal)   = 0.6666666666666666\n   **MS on the RESERVED eval set**   = 0.6363636363636364\n   regression check   = 0/4 violations\n   out         = /opt/mutap/out/f4-real/StringUtils_stripStart/20260730T202200Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::B::2": {
+      "rc": 0,
+      "minutes": 12.1,
+      "at": "2026-07-30T20:46:56.155909+00:00",
+      "tail": "-real/StringUtils_stripStart/20260730T203448Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing signal set --\n   partition seed=20260728: 13 signal / 13 eval (disjoint)\n   operator balance: {'signal': {'ROR': 11, 'LCR': 1, 'INC': 1}, 'eval': {'ROR': 11, 'LCR': 1, 'INC': 1}}\n   26 mutants measured (35 generated, 9 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n-- scoring over the RESERVED evaluation set (never shown to the loop) --\n\n== Done ==\n   stop_reason = MS_100\n   rounds      = 3\n   loop MS (on M_signal, internal)   = 1.0\n   **MS on the RESERVED eval set**   = 1.0\n   regression check   = 1/3 violations\n   out         = /opt/mutap/out/f4-real/StringUtils_stripStart/20260730T203448Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::B::3": {
+      "rc": 0,
+      "minutes": 12.2,
+      "at": "2026-07-30T20:59:09.981932+00:00",
+      "tail": "-real/StringUtils_stripStart/20260730T204656Z\n   focal: org.apache.commons.lang3.StringUtils.stripStart(String str, String stripChars)\n-- generating + freezing signal set --\n   partition seed=20260728: 13 signal / 13 eval (disjoint)\n   operator balance: {'signal': {'ROR': 11, 'LCR': 1, 'INC': 1}, 'eval': {'ROR': 11, 'LCR': 1, 'INC': 1}}\n   26 mutants measured (35 generated, 9 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n-- scoring over the RESERVED evaluation set (never shown to the loop) --\n\n== Done ==\n   stop_reason = MS_100\n   rounds      = 3\n   loop MS (on M_signal, internal)   = 1.0\n   **MS on the RESERVED eval set**   = 1.0\n   regression check   = 1/3 violations\n   out         = /opt/mutap/out/f4-real/StringUtils_stripStart/20260730T204656Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::C::1": {
+      "rc": 0,
+      "minutes": 5.4,
+      "at": "2026-07-30T21:04:33.426388+00:00",
+      "tail": "ting + freezing the signal set (measuring instrument only) --\n   26 mutants in the signal set (the critic never sees them); scored on 13 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n   stopped: CRITIC_FIXPOINT after 2 rounds\n-- post-hoc measurement over the frozen signal set --\n\n== Done (condition C) ==\n   stop reason        = CRITIC_FIXPOINT\n   rounds             = 2\n   proposed/accepted  = 3/0 (intervention rate: 0.0)\n   duplicates dropped = 0 (re-proposals of assertions already in the suite)\n   regression check   = 0/1 violations (expected 0: behavior repair guarantees it)\n   MS                 = 0.6363636363636364\n   audit for manual inspection -> /opt/mutap/out/c-real/StringUtils_stripStart/20260730T205910Z/critic_audit.md\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::C::2": {
+      "rc": 0,
+      "minutes": 6.2,
+      "at": "2026-07-30T21:10:46.376086+00:00",
+      "tail": "ing + freezing the signal set (measuring instrument only) --\n   26 mutants in the signal set (the critic never sees them); scored on 13 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n   stopped: CRITIC_ONLY_DUPLICATES after 5 rounds\n-- post-hoc measurement over the frozen signal set --\n\n== Done (condition C) ==\n   stop reason        = CRITIC_ONLY_DUPLICATES\n   rounds             = 5\n   proposed/accepted  = 12/12 (intervention rate: 1.0)\n   duplicates dropped = 4 (re-proposals of assertions already in the suite)\n   regression check   = 1/4 violations (expected 0: behavior repair guarantees it)\n   MS                 = 1.0\n   audit for manual inspection -> /opt/mutap/out/c-real/StringUtils_stripStart/20260730T210433Z/critic_audit.md\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::StringUtils.stripStart::C::3": {
+      "rc": 0,
+      "minutes": 7.1,
+      "at": "2026-07-30T21:17:53.719032+00:00",
+      "tail": "he signal set (measuring instrument only) --\n   26 mutants in the signal set (the critic never sees them); scored on 13 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n   stopped: CRITIC_ONLY_DUPLICATES after 8 rounds\n-- post-hoc measurement over the frozen signal set --\n\n== Done (condition C) ==\n   stop reason        = CRITIC_ONLY_DUPLICATES\n   rounds             = 8\n   proposed/accepted  = 21/9 (intervention rate: 0.42857142857142855)\n   duplicates dropped = 10 (re-proposals of assertions already in the suite)\n   regression check   = 1/7 violations (expected 0: behavior repair guarantees it)\n   MS                 = 1.0\n   audit for manual inspection -> /opt/mutap/out/c-real/StringUtils_stripStart/20260730T211046Z/critic_audit.md\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::CharSetUtils.squeeze::A::2": {
+      "rc": 0,
+      "minutes": 4.6,
+      "at": "2026-07-30T21:27:07.149139+00:00",
+      "tail": "ng_3_8_1 :: CharSetUtils.squeeze ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/CharSetUtils_squeeze/20260730T212231Z\n   focal: org.apache.commons.lang3.CharSetUtils.squeeze(String str, String set)\n-- generating + freezing the signal set (measuring instrument only) --\n   26 mutants in the signal set; scored on 13 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 1\n   regression violations  = 1/1 (rate: 1.0)\n   MS (valid tests only)  = None\n   MS unfiltered          = 1.0  <- NOT interpretable, spurious kills\n   out                    = /opt/mutap/out/a-real/CharSetUtils_squeeze/20260730T212231Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::CharSetUtils.squeeze::A::3": {
+      "rc": 0,
+      "minutes": 4.6,
+      "at": "2026-07-30T21:31:42.315696+00:00",
+      "tail": "ng_3_8_1 :: CharSetUtils.squeeze ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/CharSetUtils_squeeze/20260730T212707Z\n   focal: org.apache.commons.lang3.CharSetUtils.squeeze(String str, String set)\n-- generating + freezing the signal set (measuring instrument only) --\n   26 mutants in the signal set; scored on 13 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 1\n   regression violations  = 1/1 (rate: 1.0)\n   MS (valid tests only)  = None\n   MS unfiltered          = 1.0  <- NOT interpretable, spurious kills\n   out                    = /opt/mutap/out/a-real/CharSetUtils_squeeze/20260730T212707Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::CharSetUtils.squeeze::B::1": {
+      "rc": 0,
+      "minutes": 16.4,
+      "at": "2026-07-30T21:48:08.915506+00:00",
+      "tail": "/CharSetUtils_squeeze/20260730T213142Z\n   focal: org.apache.commons.lang3.CharSetUtils.squeeze(String str, String set)\n-- generating + freezing signal set --\n   partition seed=20260728: 13 signal / 13 eval (disjoint)\n   operator balance: {'signal': {'ROR': 11, 'LCR': 1, 'INC': 1}, 'eval': {'LCR': 2, 'ROR': 11}}\n   26 mutants measured (34 generated, 8 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n-- scoring over the RESERVED evaluation set (never shown to the loop) --\n\n== Done ==\n   stop_reason = NO_UNUSED_SURVIVORS\n   rounds      = 7\n   loop MS (on M_signal, internal)   = 0.5\n   **MS on the RESERVED eval set**   = 0.3333333333333333\n   regression check   = 0/7 violations\n   out         = /opt/mutap/out/f4-real/CharSetUtils_squeeze/20260730T213142Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::CharSetUtils.squeeze::B::2": {
+      "rc": 0,
+      "minutes": 15.0,
+      "at": "2026-07-30T22:03:07.766995+00:00",
+      "tail": "/CharSetUtils_squeeze/20260730T214808Z\n   focal: org.apache.commons.lang3.CharSetUtils.squeeze(String str, String set)\n-- generating + freezing signal set --\n   partition seed=20260728: 13 signal / 13 eval (disjoint)\n   operator balance: {'signal': {'ROR': 11, 'LCR': 1, 'INC': 1}, 'eval': {'LCR': 2, 'ROR': 11}}\n   26 mutants measured (34 generated, 8 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n-- scoring over the RESERVED evaluation set (never shown to the loop) --\n\n== Done ==\n   stop_reason = NO_UNUSED_SURVIVORS\n   rounds      = 6\n   loop MS (on M_signal, internal)   = 0.5\n   **MS on the RESERVED eval set**   = 0.3333333333333333\n   regression check   = 0/6 violations\n   out         = /opt/mutap/out/f4-real/CharSetUtils_squeeze/20260730T214808Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::CharSetUtils.squeeze::B::3": {
+      "rc": 0,
+      "minutes": 15.0,
+      "at": "2026-07-30T22:18:06.542837+00:00",
+      "tail": "/CharSetUtils_squeeze/20260730T220307Z\n   focal: org.apache.commons.lang3.CharSetUtils.squeeze(String str, String set)\n-- generating + freezing signal set --\n   partition seed=20260728: 13 signal / 13 eval (disjoint)\n   operator balance: {'signal': {'ROR': 11, 'LCR': 1, 'INC': 1}, 'eval': {'LCR': 2, 'ROR': 11}}\n   26 mutants measured (34 generated, 8 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n-- scoring over the RESERVED evaluation set (never shown to the loop) --\n\n== Done ==\n   stop_reason = NO_UNUSED_SURVIVORS\n   rounds      = 6\n   loop MS (on M_signal, internal)   = 0.5\n   **MS on the RESERVED eval set**   = 0.3333333333333333\n   regression check   = 0/6 violations\n   out         = /opt/mutap/out/f4-real/CharSetUtils_squeeze/20260730T220307Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::CharSetUtils.squeeze::C::1": {
+      "rc": 0,
+      "minutes": 5.4,
+      "at": "2026-07-30T22:23:28.283718+00:00",
+      "tail": "g the signal set (measuring instrument only) --\n   26 mutants in the signal set (the critic never sees them); scored on 13 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n   stopped: CRITIC_ONLY_DUPLICATES after 5 rounds\n-- post-hoc measurement over the frozen signal set --\n\n== Done (condition C) ==\n   stop reason        = CRITIC_ONLY_DUPLICATES\n   rounds             = 5\n   proposed/accepted  = 12/3 (intervention rate: 0.25)\n   duplicates dropped = 7 (re-proposals of assertions already in the suite)\n   regression check   = 0/4 violations (expected 0: behavior repair guarantees it)\n   MS                 = 0.3333333333333333\n   audit for manual inspection -> /opt/mutap/out/c-real/CharSetUtils_squeeze/20260730T221806Z/critic_audit.md\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::CharSetUtils.squeeze::C::2": {
+      "rc": 0,
+      "minutes": 5.1,
+      "at": "2026-07-30T22:28:36.491606+00:00",
+      "tail": "ng the signal set (measuring instrument only) --\n   26 mutants in the signal set (the critic never sees them); scored on 13 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n   stopped: CRITIC_ONLY_DUPLICATES after 5 rounds\n-- post-hoc measurement over the frozen signal set --\n\n== Done (condition C) ==\n   stop reason        = CRITIC_ONLY_DUPLICATES\n   rounds             = 5\n   proposed/accepted  = 12/6 (intervention rate: 0.5)\n   duplicates dropped = 6 (re-proposals of assertions already in the suite)\n   regression check   = 0/4 violations (expected 0: behavior repair guarantees it)\n   MS                 = 0.3333333333333333\n   audit for manual inspection -> /opt/mutap/out/c-real/CharSetUtils_squeeze/20260730T222328Z/critic_audit.md\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::CharSetUtils.squeeze::C::3": {
+      "rc": 0,
+      "minutes": 4.7,
+      "at": "2026-07-30T22:33:16.176471+00:00",
+      "tail": "ing the signal set (measuring instrument only) --\n   26 mutants in the signal set (the critic never sees them); scored on 13 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n   stopped: CRITIC_ONLY_DUPLICATES after 3 rounds\n-- post-hoc measurement over the frozen signal set --\n\n== Done (condition C) ==\n   stop reason        = CRITIC_ONLY_DUPLICATES\n   rounds             = 3\n   proposed/accepted  = 6/3 (intervention rate: 0.5)\n   duplicates dropped = 3 (re-proposals of assertions already in the suite)\n   regression check   = 0/2 violations (expected 0: behavior repair guarantees it)\n   MS                 = 0.3333333333333333\n   audit for manual inspection -> /opt/mutap/out/c-real/CharSetUtils_squeeze/20260730T222836Z/critic_audit.md\n",
+      "err": ""
+    },
+    "commons-cli_1_4::PatternOptionBuilder.parsePattern::A::1": {
+      "rc": 1,
+      "minutes": 2.3,
+      "at": "2026-07-30T22:35:35.090527+00:00",
+      "tail": "== Condition A (no refinement): commons-cli_1_4 :: PatternOptionBuilder.parsePattern ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/PatternOptionBuilder_parsePattern/20260730T223316Z\n   focal: org.apache.commons.cli.PatternOptionBuilder.parsePattern(String pattern)\n-- generating + freezing the signal set (measuring instrument only) --\n   24 mutants in the signal set; scored on 12 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n   suite never compiled after 3 attempts -- A is unmeasurable here\n",
+      "err": ""
+    },
+    "commons-cli_1_4::PatternOptionBuilder.parsePattern::A::2": {
+      "rc": 0,
+      "minutes": 3.6,
+      "at": "2026-07-30T22:39:09.748060+00:00",
+      "tail": "ern ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/PatternOptionBuilder_parsePattern/20260730T223535Z\n   focal: org.apache.commons.cli.PatternOptionBuilder.parsePattern(String pattern)\n-- generating + freezing the signal set (measuring instrument only) --\n   24 mutants in the signal set; scored on 12 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 1\n   regression violations  = 1/1 (rate: 1.0)\n   MS (valid tests only)  = None\n   MS unfiltered          = 1.0  <- NOT interpretable, spurious kills\n   out                    = /opt/mutap/out/a-real/PatternOptionBuilder_parsePattern/20260730T223535Z\n",
+      "err": ""
+    },
+    "commons-cli_1_4::PatternOptionBuilder.parsePattern::A::3": {
+      "rc": 0,
+      "minutes": 3.5,
+      "at": "2026-07-30T22:42:39.652226+00:00",
+      "tail": "ern ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/PatternOptionBuilder_parsePattern/20260730T223909Z\n   focal: org.apache.commons.cli.PatternOptionBuilder.parsePattern(String pattern)\n-- generating + freezing the signal set (measuring instrument only) --\n   24 mutants in the signal set; scored on 12 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 1\n   regression violations  = 1/1 (rate: 1.0)\n   MS (valid tests only)  = None\n   MS unfiltered          = 1.0  <- NOT interpretable, spurious kills\n   out                    = /opt/mutap/out/a-real/PatternOptionBuilder_parsePattern/20260730T223909Z\n",
+      "err": ""
+    },
+    "commons-cli_1_4::PatternOptionBuilder.parsePattern::B::1": {
+      "rc": 0,
+      "minutes": 6.9,
+      "at": "2026-07-30T22:49:30.837868+00:00",
+      "tail": "t/f4-real/PatternOptionBuilder_parsePattern/20260730T224239Z\n   focal: org.apache.commons.cli.PatternOptionBuilder.parsePattern(String pattern)\n-- generating + freezing signal set --\n   partition seed=20260728: 12 signal / 12 eval (disjoint)\n   operator balance: {'signal': {'ROR': 11, 'COD': 1}, 'eval': {'ROR': 11, 'INC': 1}}\n   24 mutants measured (32 generated, 8 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n-- scoring over the RESERVED evaluation set (never shown to the loop) --\n\n== Done ==\n   stop_reason = MS_100\n   rounds      = 1\n   loop MS (on M_signal, internal)   = 1.0\n   **MS on the RESERVED eval set**   = 1.0\n   regression check   = 1/1 violations\n   out         = /opt/mutap/out/f4-real/PatternOptionBuilder_parsePattern/20260730T224239Z\n",
+      "err": ""
+    },
+    "commons-cli_1_4::PatternOptionBuilder.parsePattern::B::2": {
+      "rc": 0,
+      "minutes": 7.1,
+      "at": "2026-07-30T22:56:39.188264+00:00",
+      "tail": "t/f4-real/PatternOptionBuilder_parsePattern/20260730T224930Z\n   focal: org.apache.commons.cli.PatternOptionBuilder.parsePattern(String pattern)\n-- generating + freezing signal set --\n   partition seed=20260728: 12 signal / 12 eval (disjoint)\n   operator balance: {'signal': {'ROR': 11, 'COD': 1}, 'eval': {'ROR': 11, 'INC': 1}}\n   24 mutants measured (32 generated, 8 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n-- scoring over the RESERVED evaluation set (never shown to the loop) --\n\n== Done ==\n   stop_reason = MS_100\n   rounds      = 1\n   loop MS (on M_signal, internal)   = 1.0\n   **MS on the RESERVED eval set**   = 1.0\n   regression check   = 1/1 violations\n   out         = /opt/mutap/out/f4-real/PatternOptionBuilder_parsePattern/20260730T224930Z\n",
+      "err": ""
+    },
+    "commons-cli_1_4::PatternOptionBuilder.parsePattern::B::3": {
+      "rc": 0,
+      "minutes": 9.4,
+      "at": "2026-07-30T23:06:03.586693+00:00",
+      "tail": "r_parsePattern/20260730T225639Z\n   focal: org.apache.commons.cli.PatternOptionBuilder.parsePattern(String pattern)\n-- generating + freezing signal set --\n   partition seed=20260728: 12 signal / 12 eval (disjoint)\n   operator balance: {'signal': {'ROR': 11, 'COD': 1}, 'eval': {'ROR': 11, 'INC': 1}}\n   24 mutants measured (32 generated, 8 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n-- scoring over the RESERVED evaluation set (never shown to the loop) --\n\n== Done ==\n   stop_reason = NO_UNUSED_SURVIVORS\n   rounds      = 4\n   loop MS (on M_signal, internal)   = 0.7272727272727273\n   **MS on the RESERVED eval set**   = 0.75\n   regression check   = 0/4 violations\n   out         = /opt/mutap/out/f4-real/PatternOptionBuilder_parsePattern/20260730T225639Z\n",
+      "err": ""
+    },
+    "commons-cli_1_4::PatternOptionBuilder.parsePattern::C::1": {
+      "rc": 0,
+      "minutes": 5.0,
+      "at": "2026-07-30T23:11:05.823077+00:00",
+      "tail": "nerating + freezing the signal set (measuring instrument only) --\n   24 mutants in the signal set (the critic never sees them); scored on 12 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n   stopped: CRITIC_FIXPOINT after 2 rounds\n-- post-hoc measurement over the frozen signal set --\n\n== Done (condition C) ==\n   stop reason        = CRITIC_FIXPOINT\n   rounds             = 2\n   proposed/accepted  = 3/0 (intervention rate: 0.0)\n   duplicates dropped = 0 (re-proposals of assertions already in the suite)\n   regression check   = 1/1 violations (expected 0: behavior repair guarantees it)\n   MS                 = 1.0\n   audit for manual inspection -> /opt/mutap/out/c-real/PatternOptionBuilder_parsePattern/20260730T230603Z/critic_audit.md\n",
+      "err": ""
+    },
+    "commons-cli_1_4::PatternOptionBuilder.parsePattern::C::2": {
+      "rc": 0,
+      "minutes": 4.6,
+      "at": "2026-07-30T23:15:39.898490+00:00",
+      "tail": "zing the signal set (measuring instrument only) --\n   24 mutants in the signal set (the critic never sees them); scored on 12 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n   stopped: CRITIC_FIXPOINT after 3 rounds\n-- post-hoc measurement over the frozen signal set --\n\n== Done (condition C) ==\n   stop reason        = CRITIC_FIXPOINT\n   rounds             = 3\n   proposed/accepted  = 6/2 (intervention rate: 0.3333333333333333)\n   duplicates dropped = 0 (re-proposals of assertions already in the suite)\n   regression check   = 1/2 violations (expected 0: behavior repair guarantees it)\n   MS                 = 1.0\n   audit for manual inspection -> /opt/mutap/out/c-real/PatternOptionBuilder_parsePattern/20260730T231105Z/critic_audit.md\n",
+      "err": ""
+    },
+    "commons-cli_1_4::PatternOptionBuilder.parsePattern::C::3": {
+      "rc": 0,
+      "minutes": 4.1,
+      "at": "2026-07-30T23:19:43.621901+00:00",
+      "tail": "nerating + freezing the signal set (measuring instrument only) --\n   24 mutants in the signal set (the critic never sees them); scored on 12 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n   stopped: CRITIC_FIXPOINT after 2 rounds\n-- post-hoc measurement over the frozen signal set --\n\n== Done (condition C) ==\n   stop reason        = CRITIC_FIXPOINT\n   rounds             = 2\n   proposed/accepted  = 3/0 (intervention rate: 0.0)\n   duplicates dropped = 0 (re-proposals of assertions already in the suite)\n   regression check   = 1/1 violations (expected 0: behavior repair guarantees it)\n   MS                 = 1.0\n   audit for manual inspection -> /opt/mutap/out/c-real/PatternOptionBuilder_parsePattern/20260730T231539Z/critic_audit.md\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::Conversion.intArrayToLong::A::2": {
+      "rc": 0,
+      "minutes": 4.3,
+      "at": "2026-07-30T23:28:29.123453+00:00",
+      "tail": "al model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/Conversion_intArrayToLong/20260730T232408Z\n   focal: org.apache.commons.lang3.Conversion.intArrayToLong(int[] src, int srcPos, long dstInit, int dstPos, int nInts)\n-- generating + freezing the signal set (measuring instrument only) --\n   28 mutants in the signal set; scored on 14 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 1\n   regression violations  = 1/1 (rate: 1.0)\n   MS (valid tests only)  = None\n   MS unfiltered          = 1.0  <- NOT interpretable, spurious kills\n   out                    = /opt/mutap/out/a-real/Conversion_intArrayToLong/20260730T232408Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::Conversion.intArrayToLong::A::3": {
+      "rc": 0,
+      "minutes": 4.3,
+      "at": "2026-07-30T23:32:47.525768+00:00",
+      "tail": "al model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/Conversion_intArrayToLong/20260730T232829Z\n   focal: org.apache.commons.lang3.Conversion.intArrayToLong(int[] src, int srcPos, long dstInit, int dstPos, int nInts)\n-- generating + freezing the signal set (measuring instrument only) --\n   28 mutants in the signal set; scored on 14 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 1\n   regression violations  = 1/1 (rate: 1.0)\n   MS (valid tests only)  = None\n   MS unfiltered          = 1.0  <- NOT interpretable, spurious kills\n   out                    = /opt/mutap/out/a-real/Conversion_intArrayToLong/20260730T232829Z\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::Conversion.intArrayToLong::B::1": {
+      "rc": 1,
+      "minutes": 1.9,
+      "at": "2026-07-30T23:34:41.243513+00:00",
+      "tail": "== Real run: commons-lang_3_8_1 :: Conversion.intArrayToLong ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/f4-real/Conversion_intArrayToLong/20260730T233247Z\n   focal: org.apache.commons.lang3.Conversion.intArrayToLong(int[] src, int srcPos, long dstInit, int dstPos, int nInts)\n-- generating + freezing signal set --\n   partition seed=20260728: 14 signal / 14 eval (disjoint)\n   operator balance: {'signal': {'LCR': 1, 'ROR': 12, 'INC': 1}, 'eval': {'LCR': 1, 'ROR': 13}}\n   28 mutants measured (28 generated, 0 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n",
+      "err": "_experiment.py\", line 198, in <module>\n    raise SystemExit(main())\n  File \"/opt/mutap/mutap_java/run_experiment.py\", line 137, in main\n    result = orchestrator.run_loop(\n  File \"/opt/mutap/mutap_java/orchestrator.py\", line 412, in run_loop\n    raise RuntimeError(\"round 0 produced no usable IUT (initial generation failed)\")\nRuntimeError: round 0 produced no usable IUT (initial generation failed)\n"
+    },
+    "commons-lang_3_8_1::Conversion.intArrayToLong::B::2": {
+      "rc": 1,
+      "minutes": 1.9,
+      "at": "2026-07-30T23:36:34.017399+00:00",
+      "tail": "== Real run: commons-lang_3_8_1 :: Conversion.intArrayToLong ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/f4-real/Conversion_intArrayToLong/20260730T233441Z\n   focal: org.apache.commons.lang3.Conversion.intArrayToLong(int[] src, int srcPos, long dstInit, int dstPos, int nInts)\n-- generating + freezing signal set --\n   partition seed=20260728: 14 signal / 14 eval (disjoint)\n   operator balance: {'signal': {'LCR': 1, 'ROR': 12, 'INC': 1}, 'eval': {'LCR': 1, 'ROR': 13}}\n   28 mutants measured (28 generated, 0 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n",
+      "err": "_experiment.py\", line 198, in <module>\n    raise SystemExit(main())\n  File \"/opt/mutap/mutap_java/run_experiment.py\", line 137, in main\n    result = orchestrator.run_loop(\n  File \"/opt/mutap/mutap_java/orchestrator.py\", line 412, in run_loop\n    raise RuntimeError(\"round 0 produced no usable IUT (initial generation failed)\")\nRuntimeError: round 0 produced no usable IUT (initial generation failed)\n"
+    },
+    "commons-lang_3_8_1::Conversion.intArrayToLong::B::3": {
+      "rc": 1,
+      "minutes": 2.0,
+      "at": "2026-07-30T23:38:31.710433+00:00",
+      "tail": "== Real run: commons-lang_3_8_1 :: Conversion.intArrayToLong ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/f4-real/Conversion_intArrayToLong/20260730T233634Z\n   focal: org.apache.commons.lang3.Conversion.intArrayToLong(int[] src, int srcPos, long dstInit, int dstPos, int nInts)\n-- generating + freezing signal set --\n   partition seed=20260728: 14 signal / 14 eval (disjoint)\n   operator balance: {'signal': {'LCR': 1, 'ROR': 12, 'INC': 1}, 'eval': {'LCR': 1, 'ROR': 13}}\n   28 mutants measured (28 generated, 0 stillborn)\n-- running the augmentation loop (calls the real model; can take a while) --\n",
+      "err": "_experiment.py\", line 198, in <module>\n    raise SystemExit(main())\n  File \"/opt/mutap/mutap_java/run_experiment.py\", line 137, in main\n    result = orchestrator.run_loop(\n  File \"/opt/mutap/mutap_java/orchestrator.py\", line 412, in run_loop\n    raise RuntimeError(\"round 0 produced no usable IUT (initial generation failed)\")\nRuntimeError: round 0 produced no usable IUT (initial generation failed)\n"
+    },
+    "commons-lang_3_8_1::Conversion.intArrayToLong::C::1": {
+      "rc": 1,
+      "minutes": 1.9,
+      "at": "2026-07-30T23:40:28.429840+00:00",
+      "tail": "== Condition C (semantic critic): commons-lang_3_8_1 :: Conversion.intArrayToLong ==\n   provider=local model='deepseek-coder-v2:16b'\n   critic prompt v1 sha256=7065e2041680a0e9...\n   out: /opt/mutap/out/c-real/Conversion_intArrayToLong/20260730T233831Z\n   focal: org.apache.commons.lang3.Conversion.intArrayToLong(int[] src, int srcPos, long dstInit, int dstPos, int nInts)\n-- generating + freezing the signal set (measuring instrument only) --\n   28 mutants in the signal set (the critic never sees them); scored on 14 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n",
+      "err": "ise SystemExit(main())\n  File \"/opt/mutap/mutap_java/run_c.py\", line 91, in main\n    result = critic_loop.run_critic_loop(ws, entry, llm, out_dir, SUBJECT, r_max=10)\n  File \"/opt/mutap/mutap_java/critic_loop.py\", line 184, in run_critic_loop\n    raise RuntimeError(\"round 0 produced no usable IUT (initial generation failed)\")\nRuntimeError: round 0 produced no usable IUT (initial generation failed)\n"
+    },
+    "commons-lang_3_8_1::Conversion.intArrayToLong::C::2": {
+      "rc": 1,
+      "minutes": 1.9,
+      "at": "2026-07-30T23:42:24.824855+00:00",
+      "tail": "== Condition C (semantic critic): commons-lang_3_8_1 :: Conversion.intArrayToLong ==\n   provider=local model='deepseek-coder-v2:16b'\n   critic prompt v1 sha256=7065e2041680a0e9...\n   out: /opt/mutap/out/c-real/Conversion_intArrayToLong/20260730T234028Z\n   focal: org.apache.commons.lang3.Conversion.intArrayToLong(int[] src, int srcPos, long dstInit, int dstPos, int nInts)\n-- generating + freezing the signal set (measuring instrument only) --\n   28 mutants in the signal set (the critic never sees them); scored on 14 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n",
+      "err": "ise SystemExit(main())\n  File \"/opt/mutap/mutap_java/run_c.py\", line 91, in main\n    result = critic_loop.run_critic_loop(ws, entry, llm, out_dir, SUBJECT, r_max=10)\n  File \"/opt/mutap/mutap_java/critic_loop.py\", line 184, in run_critic_loop\n    raise RuntimeError(\"round 0 produced no usable IUT (initial generation failed)\")\nRuntimeError: round 0 produced no usable IUT (initial generation failed)\n"
+    },
+    "commons-lang_3_8_1::Conversion.intArrayToLong::C::3": {
+      "rc": 1,
+      "minutes": 1.9,
+      "at": "2026-07-30T23:44:21.171289+00:00",
+      "tail": "== Condition C (semantic critic): commons-lang_3_8_1 :: Conversion.intArrayToLong ==\n   provider=local model='deepseek-coder-v2:16b'\n   critic prompt v1 sha256=7065e2041680a0e9...\n   out: /opt/mutap/out/c-real/Conversion_intArrayToLong/20260730T234224Z\n   focal: org.apache.commons.lang3.Conversion.intArrayToLong(int[] src, int srcPos, long dstInit, int dstPos, int nInts)\n-- generating + freezing the signal set (measuring instrument only) --\n   28 mutants in the signal set (the critic never sees them); scored on 14 (reserved eval half, seed=20260728)\n-- running the critic loop (calls the real model; can take a while) --\n",
+      "err": "ise SystemExit(main())\n  File \"/opt/mutap/mutap_java/run_c.py\", line 91, in main\n    result = critic_loop.run_critic_loop(ws, entry, llm, out_dir, SUBJECT, r_max=10)\n  File \"/opt/mutap/mutap_java/critic_loop.py\", line 184, in run_critic_loop\n    raise RuntimeError(\"round 0 produced no usable IUT (initial generation failed)\")\nRuntimeError: round 0 produced no usable IUT (initial generation failed)\n"
+    },
+    "commons-lang_3_8_1::Conversion.intArrayToLong::A::1": {
+      "rc": 1,
+      "minutes": 2.5,
+      "at": "2026-07-31T00:20:46.514521+00:00",
+      "tail": "== Condition A (no refinement): commons-lang_3_8_1 :: Conversion.intArrayToLong ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/Conversion_intArrayToLong/20260731T001819Z\n   focal: org.apache.commons.lang3.Conversion.intArrayToLong(int[] src, int srcPos, long dstInit, int dstPos, int nInts)\n-- generating + freezing the signal set (measuring instrument only) --\n   28 mutants in the signal set; scored on 14 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n   suite never compiled after 3 attempts -- A is unmeasurable here\n",
+      "err": ""
+    },
+    "commons-lang_3_8_1::CharSetUtils.squeeze::A::1": {
+      "rc": 0,
+      "minutes": 4.2,
+      "at": "2026-07-31T00:25:53.056704+00:00",
+      "tail": "== Condition A (no refinement): commons-lang_3_8_1 :: CharSetUtils.squeeze ==\n   provider=local model='deepseek-coder-v2:16b'\n   out: /opt/mutap/out/a-real/CharSetUtils_squeeze/20260731T002138Z\n   focal: org.apache.commons.lang3.CharSetUtils.squeeze(String str, String set)\n-- generating + freezing the signal set (measuring instrument only) --\n   26 mutants in the signal set; scored on 13 (reserved eval half, seed=20260728)\n-- single-pass generation (no behavior repair, no iteration) --\n-- post-hoc measurement (regression-oracle filter, D6.3) --\n\n== Done (condition A) ==\n   compile attempts       = 1\n   regression violations  = 0/6 (rate: 0.0)\n   MS (valid tests only)  = 0.3333333333333333\n   out                    = /opt/mutap/out/a-real/CharSetUtils_squeeze/20260731T002138Z\n",
+      "err": ""
+    }
+  }
+}

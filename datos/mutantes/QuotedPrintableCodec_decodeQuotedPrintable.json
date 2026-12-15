@@ -1,0 +1,351 @@
+{
+  "subject": "commons-codec_1_11",
+  "focal_class": "org.apache.commons.codec.net.QuotedPrintableCodec",
+  "focal_method": "decodeQuotedPrintable(byte[] bytes)",
+  "mutator_version": "v1",
+  "total_generated": 34,
+  "total_stillborn": 4,
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "ROR",
+      "line": 352,
+      "original": "bytes == null",
+      "mutated": "bytes != null",
+      "file": "mutant_m001.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes != null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m006",
+      "operator": "ROR",
+      "line": 356,
+      "original": "i < bytes.length",
+      "mutated": "i == bytes.length",
+      "file": "mutant_m006.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i == bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m007",
+      "operator": "ROR",
+      "line": 356,
+      "original": "i < bytes.length",
+      "mutated": "i != bytes.length",
+      "file": "mutant_m007.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i != bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m008",
+      "operator": "ROR",
+      "line": 356,
+      "original": "i < bytes.length",
+      "mutated": "i <= bytes.length",
+      "file": "mutant_m008.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i <= bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m009",
+      "operator": "ROR",
+      "line": 356,
+      "original": "i < bytes.length",
+      "mutated": "i > bytes.length",
+      "file": "mutant_m009.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i > bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m010",
+      "operator": "ROR",
+      "line": 356,
+      "original": "i < bytes.length",
+      "mutated": "i >= bytes.length",
+      "file": "mutant_m010.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i >= bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m011",
+      "operator": "ROR",
+      "line": 358,
+      "original": "b == ESCAPE_CHAR",
+      "mutated": "b != ESCAPE_CHAR",
+      "file": "mutant_m011.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b != ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m012",
+      "operator": "ROR",
+      "line": 358,
+      "original": "b == ESCAPE_CHAR",
+      "mutated": "b < ESCAPE_CHAR",
+      "file": "mutant_m012.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b < ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m013",
+      "operator": "ROR",
+      "line": 358,
+      "original": "b == ESCAPE_CHAR",
+      "mutated": "b <= ESCAPE_CHAR",
+      "file": "mutant_m013.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b <= ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m014",
+      "operator": "ROR",
+      "line": 358,
+      "original": "b == ESCAPE_CHAR",
+      "mutated": "b > ESCAPE_CHAR",
+      "file": "mutant_m014.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b > ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m015",
+      "operator": "ROR",
+      "line": 358,
+      "original": "b == ESCAPE_CHAR",
+      "mutated": "b >= ESCAPE_CHAR",
+      "file": "mutant_m015.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b >= ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m016",
+      "operator": "ROR",
+      "line": 361,
+      "original": "bytes[++i] == CR",
+      "mutated": "bytes[++i] != CR",
+      "file": "mutant_m016.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] != CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m017",
+      "operator": "ROR",
+      "line": 361,
+      "original": "bytes[++i] == CR",
+      "mutated": "bytes[++i] < CR",
+      "file": "mutant_m017.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] < CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m018",
+      "operator": "ROR",
+      "line": 361,
+      "original": "bytes[++i] == CR",
+      "mutated": "bytes[++i] <= CR",
+      "file": "mutant_m018.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] <= CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m019",
+      "operator": "ROR",
+      "line": 361,
+      "original": "bytes[++i] == CR",
+      "mutated": "bytes[++i] > CR",
+      "file": "mutant_m019.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] > CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m020",
+      "operator": "ROR",
+      "line": 361,
+      "original": "bytes[++i] == CR",
+      "mutated": "bytes[++i] >= CR",
+      "file": "mutant_m020.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] >= CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m021",
+      "operator": "LCR",
+      "line": 370,
+      "original": "b != CR && b != LF",
+      "mutated": "b != CR || b != LF",
+      "file": "mutant_m021.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR || b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m022",
+      "operator": "ROR",
+      "line": 370,
+      "original": "b != CR",
+      "mutated": "b == CR",
+      "file": "mutant_m022.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b == CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m023",
+      "operator": "ROR",
+      "line": 370,
+      "original": "b != CR",
+      "mutated": "b < CR",
+      "file": "mutant_m023.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b < CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m024",
+      "operator": "ROR",
+      "line": 370,
+      "original": "b != CR",
+      "mutated": "b <= CR",
+      "file": "mutant_m024.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b <= CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m025",
+      "operator": "ROR",
+      "line": 370,
+      "original": "b != CR",
+      "mutated": "b > CR",
+      "file": "mutant_m025.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b > CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m026",
+      "operator": "ROR",
+      "line": 370,
+      "original": "b != CR",
+      "mutated": "b >= CR",
+      "file": "mutant_m026.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b >= CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m027",
+      "operator": "ROR",
+      "line": 370,
+      "original": "b != LF",
+      "mutated": "b == LF",
+      "file": "mutant_m027.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b == LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m028",
+      "operator": "ROR",
+      "line": 370,
+      "original": "b != LF",
+      "mutated": "b < LF",
+      "file": "mutant_m028.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b < LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m029",
+      "operator": "ROR",
+      "line": 370,
+      "original": "b != LF",
+      "mutated": "b <= LF",
+      "file": "mutant_m029.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b <= LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m030",
+      "operator": "ROR",
+      "line": 370,
+      "original": "b != LF",
+      "mutated": "b > LF",
+      "file": "mutant_m030.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b > LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m031",
+      "operator": "ROR",
+      "line": 370,
+      "original": "b != LF",
+      "mutated": "b >= LF",
+      "file": "mutant_m031.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b >= LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m032",
+      "operator": "INC",
+      "line": 356,
+      "original": "i++",
+      "mutated": "i--",
+      "file": "mutant_m032.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i--) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m033",
+      "operator": "INC",
+      "line": 361,
+      "original": "++i",
+      "mutated": "--i",
+      "file": "mutant_m033.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[--i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[++i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m034",
+      "operator": "INC",
+      "line": 365,
+      "original": "++i",
+      "mutated": "--i",
+      "file": "mutant_m034.java",
+      "mutated_method_src": "/**\n * Decodes an array quoted-printable characters into an array of original bytes. Escaped characters are converted\n * back to their original representation.\n * <p>\n * This function fully implements the quoted-printable encoding specification (rule #1 through rule #5) as\n * defined in RFC 1521.\n *\n * @param bytes\n *            array of quoted-printable characters\n * @return array of original bytes\n * @throws DecoderException\n *             Thrown if quoted-printable decoding is unsuccessful\n */\npublic static final byte[] decodeQuotedPrintable(final byte[] bytes) throws DecoderException {\n    if (bytes == null) {\n        return null;\n    }\n    final ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n    for (int i = 0; i < bytes.length; i++) {\n        final int b = bytes[i];\n        if (b == ESCAPE_CHAR) {\n            try {\n                // if the next octet is a CR we have found a soft line break\n                if (bytes[++i] == CR) {\n                    continue;\n                }\n                final int u = Utils.digit16(bytes[i]);\n                final int l = Utils.digit16(bytes[--i]);\n                buffer.write((char) ((u << 4) + l));\n            } catch (final ArrayIndexOutOfBoundsException e) {\n                throw new DecoderException(\"Invalid quoted-printable encoding\", e);\n            }\n        } else if (b != CR && b != LF) {\n            // every other octet is appended except for CR & LF\n            buffer.write(b);\n        }\n    }\n    return buffer.toByteArray();\n}",
+      "compiles": true
+    }
+  ],
+  "partition": {
+    "seed": 20260728,
+    "eval_fraction": 0.5,
+    "signal_ids": [
+      "m032",
+      "m034",
+      "m001",
+      "m010",
+      "m009",
+      "m013",
+      "m014",
+      "m015",
+      "m018",
+      "m020",
+      "m030",
+      "m023",
+      "m026",
+      "m024",
+      "m022"
+    ],
+    "eval_ids": [
+      "m033",
+      "m021",
+      "m007",
+      "m008",
+      "m006",
+      "m011",
+      "m012",
+      "m019",
+      "m017",
+      "m016",
+      "m025",
+      "m027",
+      "m029",
+      "m028",
+      "m031"
+    ],
+    "n_signal": 15,
+    "n_eval": 15,
+    "partitionable": true
+  }
+}

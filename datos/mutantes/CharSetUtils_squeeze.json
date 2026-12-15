@@ -1,0 +1,307 @@
+{
+  "subject": "commons-lang_3_8_1",
+  "focal_class": "org.apache.commons.lang3.CharSetUtils",
+  "focal_method": "squeeze(String str, String set)",
+  "mutator_version": "v1",
+  "total_generated": 34,
+  "total_stillborn": 8,
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "LCR",
+      "line": 64,
+      "original": "StringUtils.isEmpty(str) || deepEmpty(set)",
+      "mutated": "StringUtils.isEmpty(str) && deepEmpty(set)",
+      "file": "mutant_m001.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) && deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m002",
+      "operator": "ROR",
+      "line": 76,
+      "original": "i < sz",
+      "mutated": "i == sz",
+      "file": "mutant_m002.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i == sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m003",
+      "operator": "ROR",
+      "line": 76,
+      "original": "i < sz",
+      "mutated": "i != sz",
+      "file": "mutant_m003.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i != sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m004",
+      "operator": "ROR",
+      "line": 76,
+      "original": "i < sz",
+      "mutated": "i <= sz",
+      "file": "mutant_m004.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i <= sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m005",
+      "operator": "ROR",
+      "line": 76,
+      "original": "i < sz",
+      "mutated": "i > sz",
+      "file": "mutant_m005.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i > sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m006",
+      "operator": "ROR",
+      "line": 76,
+      "original": "i < sz",
+      "mutated": "i >= sz",
+      "file": "mutant_m006.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i >= sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m007",
+      "operator": "ROR",
+      "line": 78,
+      "original": "ch == lastChar",
+      "mutated": "ch != lastChar",
+      "file": "mutant_m007.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch != lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m008",
+      "operator": "ROR",
+      "line": 78,
+      "original": "ch == lastChar",
+      "mutated": "ch < lastChar",
+      "file": "mutant_m008.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch < lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m009",
+      "operator": "ROR",
+      "line": 78,
+      "original": "ch == lastChar",
+      "mutated": "ch <= lastChar",
+      "file": "mutant_m009.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch <= lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m010",
+      "operator": "ROR",
+      "line": 78,
+      "original": "ch == lastChar",
+      "mutated": "ch > lastChar",
+      "file": "mutant_m010.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch > lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m011",
+      "operator": "ROR",
+      "line": 78,
+      "original": "ch == lastChar",
+      "mutated": "ch >= lastChar",
+      "file": "mutant_m011.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch >= lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m012",
+      "operator": "LCR",
+      "line": 79,
+      "original": "inChars != null && ch == inChars",
+      "mutated": "inChars != null || ch == inChars",
+      "file": "mutant_m012.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null || ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m013",
+      "operator": "ROR",
+      "line": 79,
+      "original": "inChars != null",
+      "mutated": "inChars == null",
+      "file": "mutant_m013.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars == null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m018",
+      "operator": "ROR",
+      "line": 79,
+      "original": "ch == inChars",
+      "mutated": "ch != inChars",
+      "file": "mutant_m018.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch != inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m019",
+      "operator": "ROR",
+      "line": 79,
+      "original": "ch == inChars",
+      "mutated": "ch < inChars",
+      "file": "mutant_m019.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch < inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m020",
+      "operator": "ROR",
+      "line": 79,
+      "original": "ch == inChars",
+      "mutated": "ch <= inChars",
+      "file": "mutant_m020.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch <= inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m021",
+      "operator": "ROR",
+      "line": 79,
+      "original": "ch == inChars",
+      "mutated": "ch > inChars",
+      "file": "mutant_m021.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch > inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m022",
+      "operator": "ROR",
+      "line": 79,
+      "original": "ch == inChars",
+      "mutated": "ch >= inChars",
+      "file": "mutant_m022.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch >= inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m023",
+      "operator": "LCR",
+      "line": 82,
+      "original": "notInChars == null || ch != notInChars",
+      "mutated": "notInChars == null && ch != notInChars",
+      "file": "mutant_m023.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null && ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m024",
+      "operator": "ROR",
+      "line": 82,
+      "original": "notInChars == null",
+      "mutated": "notInChars != null",
+      "file": "mutant_m024.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars != null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m029",
+      "operator": "ROR",
+      "line": 82,
+      "original": "ch != notInChars",
+      "mutated": "ch == notInChars",
+      "file": "mutant_m029.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch == notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m030",
+      "operator": "ROR",
+      "line": 82,
+      "original": "ch != notInChars",
+      "mutated": "ch < notInChars",
+      "file": "mutant_m030.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch < notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m031",
+      "operator": "ROR",
+      "line": 82,
+      "original": "ch != notInChars",
+      "mutated": "ch <= notInChars",
+      "file": "mutant_m031.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch <= notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m032",
+      "operator": "ROR",
+      "line": 82,
+      "original": "ch != notInChars",
+      "mutated": "ch > notInChars",
+      "file": "mutant_m032.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch > notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m033",
+      "operator": "ROR",
+      "line": 82,
+      "original": "ch != notInChars",
+      "mutated": "ch >= notInChars",
+      "file": "mutant_m033.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i++) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch >= notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    },
+    {
+      "id": "m034",
+      "operator": "INC",
+      "line": 76,
+      "original": "i++",
+      "mutated": "i--",
+      "file": "mutant_m034.java",
+      "mutated_method_src": "// Squeeze\n// -----------------------------------------------------------------------\n/**\n * <p>Squeezes any repetitions of a character that is mentioned in the\n * supplied set.</p>\n *\n * <pre>\n * CharSetUtils.squeeze(null, *)        = null\n * CharSetUtils.squeeze(\"\", *)          = \"\"\n * CharSetUtils.squeeze(*, null)        = *\n * CharSetUtils.squeeze(*, \"\")          = *\n * CharSetUtils.squeeze(\"hello\", \"k-p\") = \"helo\"\n * CharSetUtils.squeeze(\"hello\", \"a-e\") = \"hello\"\n * </pre>\n *\n * @see CharSet#getInstance(java.lang.String...) for set-syntax.\n * @param str  the string to squeeze, may be null\n * @param set  the character set to use for manipulation, may be null\n * @return the modified String, {@code null} if null string input\n */\npublic static String squeeze(final String str, final String... set) {\n    if (StringUtils.isEmpty(str) || deepEmpty(set)) {\n        return str;\n    }\n    final CharSet chars = CharSet.getInstance(set);\n    final StringBuilder buffer = new StringBuilder(str.length());\n    final char[] chrs = str.toCharArray();\n    final int sz = chrs.length;\n    char lastChar = chrs[0];\n    char ch = ' ';\n    Character inChars = null;\n    Character notInChars = null;\n    buffer.append(lastChar);\n    for (int i = 1; i < sz; i--) {\n        ch = chrs[i];\n        if (ch == lastChar) {\n            if (inChars != null && ch == inChars) {\n                continue;\n            }\n            if (notInChars == null || ch != notInChars) {\n                if (chars.contains(ch)) {\n                    inChars = ch;\n                    continue;\n                }\n                notInChars = ch;\n            }\n        }\n        buffer.append(ch);\n        lastChar = ch;\n    }\n    return buffer.toString();\n}",
+      "compiles": true
+    }
+  ],
+  "partition": {
+    "seed": 20260728,
+    "eval_fraction": 0.5,
+    "signal_ids": [
+      "m034",
+      "m012",
+      "m002",
+      "m006",
+      "m005",
+      "m010",
+      "m011",
+      "m013",
+      "m019",
+      "m021",
+      "m033",
+      "m030",
+      "m029"
+    ],
+    "eval_ids": [
+      "m001",
+      "m023",
+      "m003",
+      "m004",
+      "m007",
+      "m008",
+      "m009",
+      "m022",
+      "m020",
+      "m018",
+      "m032",
+      "m024",
+      "m031"
+    ],
+    "n_signal": 13,
+    "n_eval": 13,
+    "partitionable": true
+  }
+}

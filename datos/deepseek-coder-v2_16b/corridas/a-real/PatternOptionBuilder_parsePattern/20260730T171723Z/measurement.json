@@ -1,0 +1,25 @@
+{
+  "ms": null,
+  "ms_unfiltered": null,
+  "per_mutant": {
+    "m002": "PROBLEMATIC",
+    "m003": "PROBLEMATIC",
+    "m006": "PROBLEMATIC",
+    "m007": "PROBLEMATIC",
+    "m008": "PROBLEMATIC",
+    "m016": "PROBLEMATIC",
+    "m017": "PROBLEMATIC",
+    "m019": "PROBLEMATIC",
+    "m023": "PROBLEMATIC",
+    "m025": "PROBLEMATIC",
+    "m026": "PROBLEMATIC",
+    "m031": "PROBLEMATIC"
+  },
+  "validity": {
+    "compiled": true,
+    "valid_methods": [],
+    "invalid_methods": [],
+    "violation_rate": null,
+    "infra_error": "no surefire report"
+  }
+}

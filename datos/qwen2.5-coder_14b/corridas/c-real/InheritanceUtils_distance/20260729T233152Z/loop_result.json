@@ -1,0 +1,9 @@
+{
+  "stop_reason": "CRITIC_REDUNDANT_AFTER_REPAIR",
+  "n_rounds": 3,
+  "n_proposed_total": 6,
+  "n_accepted_total": 3,
+  "n_duplicate_total": 2,
+  "intervention_rate": 0.5,
+  "ms": 0.8333333333333334
+}

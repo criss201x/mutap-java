@@ -1,0 +1,10 @@
+{
+  "subject": "commons-lang_3_8_1",
+  "class": "Conversion",
+  "method": "intArrayToLong",
+  "llm_provider": "local",
+  "llm_model": "qwen2.5-coder:14b",
+  "partition_seed": 20260728,
+  "timestamp": "2026-07-30T00:47:47.753983+00:00",
+  "hostname": "cristian"
+}

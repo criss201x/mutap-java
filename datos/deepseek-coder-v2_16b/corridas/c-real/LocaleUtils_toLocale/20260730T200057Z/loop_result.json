@@ -1,0 +1,9 @@
+{
+  "stop_reason": "CRITIC_NO_PROPOSALS",
+  "n_rounds": 2,
+  "n_proposed_total": 0,
+  "n_accepted_total": 0,
+  "n_duplicate_total": 0,
+  "intervention_rate": null,
+  "ms": null
+}

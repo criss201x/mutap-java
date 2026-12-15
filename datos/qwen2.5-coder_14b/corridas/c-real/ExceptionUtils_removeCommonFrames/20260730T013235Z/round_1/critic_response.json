@@ -1,0 +1,19 @@
+{
+  "assessment": [
+    {
+      "dimension": "postcondition",
+      "issue": "The method promises to remove common frames from the cause trace given two stack traces. The current assertion checks that 'Frame3' is removed from 'causeFrames', but it does not check if any other common frames are removed or if no common frames exist.",
+      "new_or_revised_assertion": "assertEquals(Arrays.asList(), ExceptionUtils.removeCommonFrames(new ArrayList<>(Arrays.asList()), new ArrayList<>(Arrays.asList())));"
+    },
+    {
+      "dimension": "edge_case",
+      "issue": "The method does not handle the case where either of the input lists is empty. The current assertions do not cover this edge case.",
+      "new_or_revised_assertion": "ExceptionUtils.removeCommonFrames(new ArrayList<>(Arrays.asList()), new ArrayList<>(Arrays.asList()));"
+    },
+    {
+      "dimension": "discriminative_strength",
+      "issue": "The current assertion only checks that 'Frame3' is removed from 'causeFrames', but it does not check if any other common frames are removed or if no common frames exist.",
+      "new_or_revised_assertion": "assertEquals(Arrays.asList(), ExceptionUtils.removeCommonFrames(new ArrayList<>(Arrays.asList()), new ArrayList<>(Arrays.asList())));"
+    }
+  ]
+}

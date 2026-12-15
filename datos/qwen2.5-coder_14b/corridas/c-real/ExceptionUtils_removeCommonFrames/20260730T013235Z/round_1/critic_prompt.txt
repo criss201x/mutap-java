@@ -1,0 +1,76 @@
+# Method under test
+removeCommonFrames(List<String> causeFrames, List<String> wrapperFrames)
+
+/**
+ * <p>Removes common frames from the cause trace given the two stack traces.</p>
+ *
+ * @param causeFrames  stack trace of a cause throwable
+ * @param wrapperFrames  stack trace of a wrapper throwable
+ * @throws IllegalArgumentException if either argument is null
+ * @since 2.0
+ */
+public static void removeCommonFrames(final List<String> causeFrames, final List<String> wrapperFrames) {
+    if (causeFrames == null || wrapperFrames == null) {
+        throw new IllegalArgumentException("The List must not be null");
+    }
+    int causeFrameIndex = causeFrames.size() - 1;
+    int wrapperFrameIndex = wrapperFrames.size() - 1;
+    while (causeFrameIndex >= 0 && wrapperFrameIndex >= 0) {
+        // Remove the frame from the cause trace if it is the same
+        // as in the wrapper trace
+        final String causeFrame = causeFrames.get(causeFrameIndex);
+        final String wrapperFrame = wrapperFrames.get(wrapperFrameIndex);
+        if (causeFrame.equals(wrapperFrame)) {
+            causeFrames.remove(causeFrameIndex);
+        }
+        causeFrameIndex--;
+        wrapperFrameIndex--;
+    }
+}
+
+# Current test assertions
+@Test
+public void test_round_0() {
+    List<String> causeFrames = new ArrayList<>(Arrays.asList(
+        "Frame1",
+        "Frame2",
+        "Frame3"
+    ));
+    List<String> wrapperFrames = new ArrayList<>(Arrays.asList(
+        "Frame4",
+        "Frame3"
+    ));
+
+    ExceptionUtils.removeCommonFrames(causeFrames, wrapperFrames);
+
+    assertEquals(Arrays.asList("Frame1", "Frame2"), causeFrames);
+}
+
+# Instruction
+You are reviewing the test assertions above for SUFFICIENCY, by reasoning about
+what the method under test is supposed to do. Judge the assertions on exactly
+three dimensions:
+
+1. postcondition -- What observable effects does this method promise, judging
+   from its signature, its name, its documentation if any, and its code? Which
+   of those promised effects is no current assertion checking at all?
+
+2. edge_case -- Given the types and domain of the inputs, which boundaries are
+   not exercised by any current assertion? Consider null, empty, minimum and
+   maximum values, and the branch transitions visible in the method body.
+
+3. discriminative_strength -- Is any current assertion too weak to tell correct
+   behaviour apart from incorrect behaviour? An assertion that only checks that
+   a result is non-null, when the method promises a specific value, is an
+   example of a weak assertion.
+
+For every gap you find, propose ONE new JUnit 4 assertion that closes it. Write
+each assertion as a single Java statement, using only assertTrue, assertFalse or
+assertEquals, and calling the method under test by its class and method name
+exactly as the existing assertions do. Reason only from the source code and the
+assertions shown above. Do not propose an assertion that duplicates one that is
+already present.
+
+Answer with JSON matching the required schema. If the current assertions are
+already sufficient on all three dimensions, answer with an empty assessment
+list.

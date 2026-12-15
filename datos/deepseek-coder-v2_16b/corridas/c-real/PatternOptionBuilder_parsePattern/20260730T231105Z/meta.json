@@ -1,0 +1,13 @@
+{
+  "condition": "C",
+  "subject": "commons-cli_1_4",
+  "class": "PatternOptionBuilder",
+  "method": "parsePattern",
+  "llm_provider": "local",
+  "llm_model": "deepseek-coder-v2:16b",
+  "critic_prompt_version": "v1",
+  "critic_prompt_sha256": "7065e2041680a0e9e9227ecd0e5e55955c7c16d33a0dbe0c1b7c8d4ca22849bf",
+  "partition_seed": 20260728,
+  "timestamp": "2026-07-30T23:15:39.891947+00:00",
+  "hostname": "cristian"
+}

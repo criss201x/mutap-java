@@ -1,0 +1,9 @@
+{
+  "stop_reason": "CRITIC_ONLY_DUPLICATES",
+  "n_rounds": 3,
+  "n_proposed_total": 3,
+  "n_accepted_total": 1,
+  "n_duplicate_total": 1,
+  "intervention_rate": 0.3333333333333333,
+  "ms": 0.6666666666666666
+}

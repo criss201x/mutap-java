@@ -1,0 +1,19 @@
+{
+  "assessment": [
+    {
+      "dimension": "postcondition",
+      "issue": "The method does not check if the string contains characters that should be squeezed based on the set.",
+      "new_or_revised_assertion": "assertEquals(\"hello\", CharSetUtils.squeeze(\"hello\", \"a-e\"));"
+    },
+    {
+      "dimension": "edge_case",
+      "issue": "The test does not cover the case where the string contains characters that are in the set but not at consecutive positions.",
+      "new_or_revised_assertion": "assertEquals(\"helo\", CharSetUtils.squeeze(\"hello\", \"k-p\"));"
+    },
+    {
+      "dimension": "discriminative_strength",
+      "issue": "The assertion for non-null result when input is null does not provide discriminative strength as it only checks a basic condition.",
+      "new_or_revised_assertion": "assertNull(CharSetUtils.squeeze(null, \"k-p\"));"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+# Method under test
+squeeze(String str, String set)
+
+// Squeeze
+// -----------------------------------------------------------------------
+/**
+ * <p>Squeezes any repetitions of a character that is mentioned in the
+ * supplied set.</p>
+ *
+ * <pre>
+ * CharSetUtils.squeeze(null, *)        = null
+ * CharSetUtils.squeeze("", *)          = ""
+ * CharSetUtils.squeeze(*, null)        = *
+ * CharSetUtils.squeeze(*, "")          = *
+ * CharSetUtils.squeeze("hello", "k-p") = "helo"
+ * CharSetUtils.squeeze("hello", "a-e") = "hello"
+ * </pre>
+ *
+ * @see CharSet#getInstance(java.lang.String...) for set-syntax.
+ * @param str  the string to squeeze, may be null
+ * @param set  the character set to use for manipulation, may be null
+ * @return the modified String, {@code null} if null string input
+ */
+public static String squeeze(final String str, final String... set) {
+    if (StringUtils.isEmpty(str) || deepEmpty(set)) {
+        return str;
+    }
+    final CharSet chars = CharSet.getInstance(set);
+    final StringBuilder buffer = new StringBuilder(str.length());
+    final char[] chrs = str.toCharArray();
+    final int sz = chrs.length;
+    char lastChar = chrs[0];
+    char ch = ' ';
+    Character inChars = null;
+    Character notInChars = null;
+    buffer.append(lastChar);
+    for (int i = 1; i < sz; i++) {
+        ch = chrs[i];
+        if (ch == lastChar) {
+            if (inChars != null && ch == inChars) {
+                continue;
+            }
+            if (notInChars == null || ch != notInChars) {
+                if (chars.contains(ch)) {
+                    inChars = ch;
+                    continue;
+                }
+                notInChars = ch;
+            }
+        }
+        buffer.append(ch);
+        lastChar = ch;
+    }
+    return buffer.toString();
+}
+
+# Current test assertions
+@Test
+public void test_round_0() {
+Assert.assertNull(CharSetUtils.squeeze(null, "a-z"));
+Assert.assertEquals("", CharSetUtils.squeeze("", "a-z"));
+Assert.assertEquals("hello", CharSetUtils.squeeze("hello", null));
+Assert.assertEquals("hello", CharSetUtils.squeeze("hello", ""));
+}
+
+
+@Test
+public void test_critic_round_1() {
+    assertEquals("helo", CharSetUtils.squeeze("hello", "k-p"));
+}
+
+
+@Test
+public void test_critic_round_2() {
+    assertEquals("hello", CharSetUtils.squeeze("hello", "a-e"));
+}
+
+# Instruction
+You are reviewing the test assertions above for SUFFICIENCY, by reasoning about
+what the method under test is supposed to do. Judge the assertions on exactly
+three dimensions:
+
+1. postcondition -- What observable effects does this method promise, judging
+   from its signature, its name, its documentation if any, and its code? Which
+   of those promised effects is no current assertion checking at all?
+
+2. edge_case -- Given the types and domain of the inputs, which boundaries are
+   not exercised by any current assertion? Consider null, empty, minimum and
+   maximum values, and the branch transitions visible in the method body.
+
+3. discriminative_strength -- Is any current assertion too weak to tell correct
+   behaviour apart from incorrect behaviour? An assertion that only checks that
+   a result is non-null, when the method promises a specific value, is an
+   example of a weak assertion.
+
+For every gap you find, propose ONE new JUnit 4 assertion that closes it. Write
+each assertion as a single Java statement, using only assertTrue, assertFalse or
+assertEquals, and calling the method under test by its class and method name
+exactly as the existing assertions do. Reason only from the source code and the
+assertions shown above. Do not propose an assertion that duplicates one that is
+already present.
+
+Answer with JSON matching the required schema. If the current assertions are
+already sufficient on all three dimensions, answer with an empty assessment
+list.

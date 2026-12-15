@@ -1,0 +1,307 @@
+{
+  "subject": "commons-lang_3_8_1",
+  "focal_class": "org.apache.commons.lang3.StringUtils",
+  "focal_method": "stripStart(String str, String stripChars)",
+  "mutator_version": "v1",
+  "total_generated": 35,
+  "total_stillborn": 9,
+  "mutants": [
+    {
+      "id": "m002",
+      "operator": "ROR",
+      "line": 811,
+      "original": "str == null",
+      "mutated": "str != null",
+      "file": "mutant_m002.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str != null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m007",
+      "operator": "ROR",
+      "line": 811,
+      "original": "(strLen = str.length()) == 0",
+      "mutated": "(strLen = str.length()) != 0",
+      "file": "mutant_m007.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) != 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m008",
+      "operator": "ROR",
+      "line": 811,
+      "original": "(strLen = str.length()) == 0",
+      "mutated": "(strLen = str.length()) < 0",
+      "file": "mutant_m008.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) < 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m009",
+      "operator": "ROR",
+      "line": 811,
+      "original": "(strLen = str.length()) == 0",
+      "mutated": "(strLen = str.length()) <= 0",
+      "file": "mutant_m009.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) <= 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m010",
+      "operator": "ROR",
+      "line": 811,
+      "original": "(strLen = str.length()) == 0",
+      "mutated": "(strLen = str.length()) > 0",
+      "file": "mutant_m010.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) > 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m011",
+      "operator": "ROR",
+      "line": 811,
+      "original": "(strLen = str.length()) == 0",
+      "mutated": "(strLen = str.length()) >= 0",
+      "file": "mutant_m011.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) >= 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m012",
+      "operator": "ROR",
+      "line": 815,
+      "original": "stripChars == null",
+      "mutated": "stripChars != null",
+      "file": "mutant_m012.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars != null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m017",
+      "operator": "LCR",
+      "line": 816,
+      "original": "start != strLen && Character.isWhitespace(str.charAt(start))",
+      "mutated": "start != strLen || Character.isWhitespace(str.charAt(start))",
+      "file": "mutant_m017.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen || Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m018",
+      "operator": "ROR",
+      "line": 816,
+      "original": "start != strLen",
+      "mutated": "start == strLen",
+      "file": "mutant_m018.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start == strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m019",
+      "operator": "ROR",
+      "line": 816,
+      "original": "start != strLen",
+      "mutated": "start < strLen",
+      "file": "mutant_m019.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start < strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m020",
+      "operator": "ROR",
+      "line": 816,
+      "original": "start != strLen",
+      "mutated": "start <= strLen",
+      "file": "mutant_m020.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start <= strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m021",
+      "operator": "ROR",
+      "line": 816,
+      "original": "start != strLen",
+      "mutated": "start > strLen",
+      "file": "mutant_m021.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start > strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m022",
+      "operator": "ROR",
+      "line": 816,
+      "original": "start != strLen",
+      "mutated": "start >= strLen",
+      "file": "mutant_m022.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start >= strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m023",
+      "operator": "LCR",
+      "line": 822,
+      "original": "start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND",
+      "mutated": "start != strLen || stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND",
+      "file": "mutant_m023.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen || stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m024",
+      "operator": "ROR",
+      "line": 822,
+      "original": "start != strLen",
+      "mutated": "start == strLen",
+      "file": "mutant_m024.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start == strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m025",
+      "operator": "ROR",
+      "line": 822,
+      "original": "start != strLen",
+      "mutated": "start < strLen",
+      "file": "mutant_m025.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start < strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m026",
+      "operator": "ROR",
+      "line": 822,
+      "original": "start != strLen",
+      "mutated": "start <= strLen",
+      "file": "mutant_m026.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start <= strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m027",
+      "operator": "ROR",
+      "line": 822,
+      "original": "start != strLen",
+      "mutated": "start > strLen",
+      "file": "mutant_m027.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start > strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m028",
+      "operator": "ROR",
+      "line": 822,
+      "original": "start != strLen",
+      "mutated": "start >= strLen",
+      "file": "mutant_m028.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start >= strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m029",
+      "operator": "ROR",
+      "line": 822,
+      "original": "stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND",
+      "mutated": "stripChars.indexOf(str.charAt(start)) == INDEX_NOT_FOUND",
+      "file": "mutant_m029.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) == INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m030",
+      "operator": "ROR",
+      "line": 822,
+      "original": "stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND",
+      "mutated": "stripChars.indexOf(str.charAt(start)) < INDEX_NOT_FOUND",
+      "file": "mutant_m030.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) < INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m031",
+      "operator": "ROR",
+      "line": 822,
+      "original": "stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND",
+      "mutated": "stripChars.indexOf(str.charAt(start)) <= INDEX_NOT_FOUND",
+      "file": "mutant_m031.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) <= INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m032",
+      "operator": "ROR",
+      "line": 822,
+      "original": "stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND",
+      "mutated": "stripChars.indexOf(str.charAt(start)) > INDEX_NOT_FOUND",
+      "file": "mutant_m032.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) > INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m033",
+      "operator": "ROR",
+      "line": 822,
+      "original": "stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND",
+      "mutated": "stripChars.indexOf(str.charAt(start)) >= INDEX_NOT_FOUND",
+      "file": "mutant_m033.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) >= INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m034",
+      "operator": "INC",
+      "line": 817,
+      "original": "start++",
+      "mutated": "start--",
+      "file": "mutant_m034.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start--;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start++;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m035",
+      "operator": "INC",
+      "line": 823,
+      "original": "start++",
+      "mutated": "start--",
+      "file": "mutant_m035.java",
+      "mutated_method_src": "/**\n * <p>Strips any of a set of characters from the start of a String.</p>\n *\n * <p>A {@code null} input String returns {@code null}.\n * An empty string (\"\") input returns the empty string.</p>\n *\n * <p>If the stripChars String is {@code null}, whitespace is\n * stripped as defined by {@link Character#isWhitespace(char)}.</p>\n *\n * <pre>\n * StringUtils.stripStart(null, *)          = null\n * StringUtils.stripStart(\"\", *)            = \"\"\n * StringUtils.stripStart(\"abc\", \"\")        = \"abc\"\n * StringUtils.stripStart(\"abc\", null)      = \"abc\"\n * StringUtils.stripStart(\"  abc\", null)    = \"abc\"\n * StringUtils.stripStart(\"abc  \", null)    = \"abc  \"\n * StringUtils.stripStart(\" abc \", null)    = \"abc \"\n * StringUtils.stripStart(\"yxabc  \", \"xyz\") = \"abc  \"\n * </pre>\n *\n * @param str  the String to remove characters from, may be null\n * @param stripChars  the characters to remove, null treated as whitespace\n * @return the stripped String, {@code null} if null String input\n */\npublic static String stripStart(final String str, final String stripChars) {\n    int strLen;\n    if (str == null || (strLen = str.length()) == 0) {\n        return str;\n    }\n    int start = 0;\n    if (stripChars == null) {\n        while (start != strLen && Character.isWhitespace(str.charAt(start))) {\n            start++;\n        }\n    } else if (stripChars.isEmpty()) {\n        return str;\n    } else {\n        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {\n            start--;\n        }\n    }\n    return str.substring(start);\n}",
+      "compiles": true
+    }
+  ],
+  "partition": {
+    "seed": 20260728,
+    "eval_fraction": 0.5,
+    "signal_ids": [
+      "m034",
+      "m017",
+      "m002",
+      "m011",
+      "m009",
+      "m012",
+      "m021",
+      "m022",
+      "m032",
+      "m027",
+      "m025",
+      "m029",
+      "m033"
+    ],
+    "eval_ids": [
+      "m035",
+      "m023",
+      "m007",
+      "m010",
+      "m008",
+      "m018",
+      "m019",
+      "m020",
+      "m026",
+      "m028",
+      "m030",
+      "m031",
+      "m024"
+    ],
+    "n_signal": 13,
+    "n_eval": 13,
+    "partitionable": true
+  }
+}

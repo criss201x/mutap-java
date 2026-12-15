@@ -1,0 +1,372 @@
+sujeto,mutante,operador,linea,original,mutado,mitad,semilla
+LocaleUtils.toLocale,m001,ROR,91,str == null,str != null,M_eval,20260728
+LocaleUtils.toLocale,m006,ROR,101,len < 2,len == 2,M_senal,20260728
+LocaleUtils.toLocale,m007,ROR,101,len < 2,len != 2,M_eval,20260728
+LocaleUtils.toLocale,m008,ROR,101,len < 2,len <= 2,M_senal,20260728
+LocaleUtils.toLocale,m009,ROR,101,len < 2,len > 2,M_senal,20260728
+LocaleUtils.toLocale,m010,ROR,101,len < 2,len >= 2,M_eval,20260728
+LocaleUtils.toLocale,m011,ROR,105,ch0 == '_',ch0 != '_',M_eval,20260728
+LocaleUtils.toLocale,m012,ROR,105,ch0 == '_',ch0 < '_',M_eval,20260728
+LocaleUtils.toLocale,m013,ROR,105,ch0 == '_',ch0 <= '_',M_eval,20260728
+LocaleUtils.toLocale,m014,ROR,105,ch0 == '_',ch0 > '_',M_senal,20260728
+LocaleUtils.toLocale,m015,ROR,105,ch0 == '_',ch0 >= '_',M_senal,20260728
+LocaleUtils.toLocale,m016,ROR,106,len < 3,len == 3,M_senal,20260728
+LocaleUtils.toLocale,m017,ROR,106,len < 3,len != 3,M_eval,20260728
+LocaleUtils.toLocale,m018,ROR,106,len < 3,len <= 3,M_senal,20260728
+LocaleUtils.toLocale,m019,ROR,106,len < 3,len > 3,M_eval,20260728
+LocaleUtils.toLocale,m020,ROR,106,len < 3,len >= 3,M_senal,20260728
+LocaleUtils.toLocale,m021,LCR,111,!Character.isUpperCase(ch1) || !Character.isUpperCase(ch2),!Character.isUpperCase(ch1) && !Character.isUpperCase(ch2),M_senal,20260728
+LocaleUtils.toLocale,m022,ROR,114,len == 3,len != 3,M_senal,20260728
+LocaleUtils.toLocale,m023,ROR,114,len == 3,len < 3,M_senal,20260728
+LocaleUtils.toLocale,m024,ROR,114,len == 3,len <= 3,M_eval,20260728
+LocaleUtils.toLocale,m025,ROR,114,len == 3,len > 3,M_eval,20260728
+LocaleUtils.toLocale,m026,ROR,114,len == 3,len >= 3,M_eval,20260728
+LocaleUtils.toLocale,m027,ROR,117,len < 5,len == 5,M_senal,20260728
+LocaleUtils.toLocale,m028,ROR,117,len < 5,len != 5,M_eval,20260728
+LocaleUtils.toLocale,m029,ROR,117,len < 5,len <= 5,M_senal,20260728
+LocaleUtils.toLocale,m030,ROR,117,len < 5,len > 5,M_senal,20260728
+LocaleUtils.toLocale,m031,ROR,117,len < 5,len >= 5,M_eval,20260728
+LocaleUtils.toLocale,m032,ROR,120,str.charAt(3) != '_',str.charAt(3) == '_',M_senal,20260728
+LocaleUtils.toLocale,m033,ROR,120,str.charAt(3) != '_',str.charAt(3) < '_',M_eval,20260728
+LocaleUtils.toLocale,m034,ROR,120,str.charAt(3) != '_',str.charAt(3) <= '_',M_eval,20260728
+LocaleUtils.toLocale,m035,ROR,120,str.charAt(3) != '_',str.charAt(3) > '_',M_eval,20260728
+LocaleUtils.toLocale,m036,ROR,120,str.charAt(3) != '_',str.charAt(3) >= '_',M_senal,20260728
+LocaleUtils.toLocale,m037,COD,111,!Character.isUpperCase(ch1),Character.isUpperCase(ch1),M_eval,20260728
+LocaleUtils.toLocale,m038,COD,111,!Character.isUpperCase(ch2),Character.isUpperCase(ch2),M_senal,20260728
+ArrayUtils.insert,m001,ROR,8080,array == null,array != null,M_senal,20260728
+ArrayUtils.insert,m006,LCR,8083,values == null || values.length == 0,values == null && values.length == 0,M_senal,20260728
+ArrayUtils.insert,m007,ROR,8083,values == null,values != null,M_senal,20260728
+ArrayUtils.insert,m012,ROR,8083,values.length == 0,values.length != 0,M_eval,20260728
+ArrayUtils.insert,m013,ROR,8083,values.length == 0,values.length < 0,M_eval,20260728
+ArrayUtils.insert,m014,ROR,8083,values.length == 0,values.length <= 0,M_senal,20260728
+ArrayUtils.insert,m015,ROR,8083,values.length == 0,values.length > 0,M_eval,20260728
+ArrayUtils.insert,m016,ROR,8083,values.length == 0,values.length >= 0,M_senal,20260728
+ArrayUtils.insert,m017,LCR,8086,index < 0 || index > array.length,index < 0 && index > array.length,M_eval,20260728
+ArrayUtils.insert,m018,ROR,8086,index < 0,index == 0,M_eval,20260728
+ArrayUtils.insert,m019,ROR,8086,index < 0,index != 0,M_eval,20260728
+ArrayUtils.insert,m020,ROR,8086,index < 0,index <= 0,M_senal,20260728
+ArrayUtils.insert,m021,ROR,8086,index < 0,index > 0,M_eval,20260728
+ArrayUtils.insert,m022,ROR,8086,index < 0,index >= 0,M_senal,20260728
+ArrayUtils.insert,m023,ROR,8086,index > array.length,index == array.length,M_eval,20260728
+ArrayUtils.insert,m024,ROR,8086,index > array.length,index != array.length,M_eval,20260728
+ArrayUtils.insert,m025,ROR,8086,index > array.length,index < array.length,M_senal,20260728
+ArrayUtils.insert,m026,ROR,8086,index > array.length,index <= array.length,M_senal,20260728
+ArrayUtils.insert,m027,ROR,8086,index > array.length,index >= array.length,M_senal,20260728
+ArrayUtils.insert,m028,ROR,8093,index > 0,index == 0,M_eval,20260728
+ArrayUtils.insert,m029,ROR,8093,index > 0,index != 0,M_senal,20260728
+ArrayUtils.insert,m030,ROR,8093,index > 0,index < 0,M_senal,20260728
+ArrayUtils.insert,m031,ROR,8093,index > 0,index <= 0,M_eval,20260728
+ArrayUtils.insert,m032,ROR,8093,index > 0,index >= 0,M_eval,20260728
+ArrayUtils.insert,m033,ROR,8096,index < array.length,index == array.length,M_senal,20260728
+ArrayUtils.insert,m034,ROR,8096,index < array.length,index != array.length,M_senal,20260728
+ArrayUtils.insert,m035,ROR,8096,index < array.length,index <= array.length,M_eval,20260728
+ArrayUtils.insert,m036,ROR,8096,index < array.length,index > array.length,M_eval,20260728
+ArrayUtils.insert,m037,ROR,8096,index < array.length,index >= array.length,M_senal,20260728
+Fraction.getReducedFraction,m001,ROR,209,denominator == 0,denominator != 0,M_senal,20260728
+Fraction.getReducedFraction,m002,ROR,209,denominator == 0,denominator < 0,M_eval,20260728
+Fraction.getReducedFraction,m003,ROR,209,denominator == 0,denominator <= 0,M_eval,20260728
+Fraction.getReducedFraction,m004,ROR,209,denominator == 0,denominator > 0,M_senal,20260728
+Fraction.getReducedFraction,m005,ROR,209,denominator == 0,denominator >= 0,M_senal,20260728
+Fraction.getReducedFraction,m006,ROR,212,numerator == 0,numerator != 0,M_eval,20260728
+Fraction.getReducedFraction,m007,ROR,212,numerator == 0,numerator < 0,M_eval,20260728
+Fraction.getReducedFraction,m008,ROR,212,numerator == 0,numerator <= 0,M_eval,20260728
+Fraction.getReducedFraction,m009,ROR,212,numerator == 0,numerator > 0,M_senal,20260728
+Fraction.getReducedFraction,m010,ROR,212,numerator == 0,numerator >= 0,M_senal,20260728
+Fraction.getReducedFraction,m011,LCR,216,denominator == Integer.MIN_VALUE && (numerator & 1) == 0,denominator == Integer.MIN_VALUE || (numerator & 1) == 0,M_senal,20260728
+Fraction.getReducedFraction,m012,ROR,216,denominator == Integer.MIN_VALUE,denominator != Integer.MIN_VALUE,M_eval,20260728
+Fraction.getReducedFraction,m013,ROR,216,denominator == Integer.MIN_VALUE,denominator < Integer.MIN_VALUE,M_senal,20260728
+Fraction.getReducedFraction,m014,ROR,216,denominator == Integer.MIN_VALUE,denominator <= Integer.MIN_VALUE,M_eval,20260728
+Fraction.getReducedFraction,m015,ROR,216,denominator == Integer.MIN_VALUE,denominator > Integer.MIN_VALUE,M_senal,20260728
+Fraction.getReducedFraction,m016,ROR,216,denominator == Integer.MIN_VALUE,denominator >= Integer.MIN_VALUE,M_eval,20260728
+Fraction.getReducedFraction,m017,ROR,216,(numerator & 1) == 0,(numerator & 1) != 0,M_senal,20260728
+Fraction.getReducedFraction,m018,ROR,216,(numerator & 1) == 0,(numerator & 1) < 0,M_eval,20260728
+Fraction.getReducedFraction,m019,ROR,216,(numerator & 1) == 0,(numerator & 1) <= 0,M_eval,20260728
+Fraction.getReducedFraction,m020,ROR,216,(numerator & 1) == 0,(numerator & 1) > 0,M_senal,20260728
+Fraction.getReducedFraction,m021,ROR,216,(numerator & 1) == 0,(numerator & 1) >= 0,M_senal,20260728
+Fraction.getReducedFraction,m022,ROR,220,denominator < 0,denominator == 0,M_senal,20260728
+Fraction.getReducedFraction,m023,ROR,220,denominator < 0,denominator != 0,M_eval,20260728
+Fraction.getReducedFraction,m024,ROR,220,denominator < 0,denominator <= 0,M_senal,20260728
+Fraction.getReducedFraction,m025,ROR,220,denominator < 0,denominator > 0,M_senal,20260728
+Fraction.getReducedFraction,m026,ROR,220,denominator < 0,denominator >= 0,M_eval,20260728
+Fraction.getReducedFraction,m027,LCR,221,numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE,numerator == Integer.MIN_VALUE && denominator == Integer.MIN_VALUE,M_eval,20260728
+Fraction.getReducedFraction,m028,ROR,221,numerator == Integer.MIN_VALUE,numerator != Integer.MIN_VALUE,M_senal,20260728
+Fraction.getReducedFraction,m029,ROR,221,numerator == Integer.MIN_VALUE,numerator < Integer.MIN_VALUE,M_senal,20260728
+Fraction.getReducedFraction,m030,ROR,221,numerator == Integer.MIN_VALUE,numerator <= Integer.MIN_VALUE,M_senal,20260728
+Fraction.getReducedFraction,m031,ROR,221,numerator == Integer.MIN_VALUE,numerator > Integer.MIN_VALUE,M_eval,20260728
+Fraction.getReducedFraction,m032,ROR,221,numerator == Integer.MIN_VALUE,numerator >= Integer.MIN_VALUE,M_eval,20260728
+Fraction.getReducedFraction,m033,ROR,221,denominator == Integer.MIN_VALUE,denominator != Integer.MIN_VALUE,M_eval,20260728
+Fraction.getReducedFraction,m034,ROR,221,denominator == Integer.MIN_VALUE,denominator < Integer.MIN_VALUE,M_senal,20260728
+Fraction.getReducedFraction,m035,ROR,221,denominator == Integer.MIN_VALUE,denominator <= Integer.MIN_VALUE,M_eval,20260728
+Fraction.getReducedFraction,m036,ROR,221,denominator == Integer.MIN_VALUE,denominator > Integer.MIN_VALUE,M_senal,20260728
+Fraction.getReducedFraction,m037,ROR,221,denominator == Integer.MIN_VALUE,denominator >= Integer.MIN_VALUE,M_eval,20260728
+StringUtils.stripStart,m002,ROR,811,str == null,str != null,M_senal,20260728
+StringUtils.stripStart,m007,ROR,811,(strLen = str.length()) == 0,(strLen = str.length()) != 0,M_eval,20260728
+StringUtils.stripStart,m008,ROR,811,(strLen = str.length()) == 0,(strLen = str.length()) < 0,M_eval,20260728
+StringUtils.stripStart,m009,ROR,811,(strLen = str.length()) == 0,(strLen = str.length()) <= 0,M_senal,20260728
+StringUtils.stripStart,m010,ROR,811,(strLen = str.length()) == 0,(strLen = str.length()) > 0,M_eval,20260728
+StringUtils.stripStart,m011,ROR,811,(strLen = str.length()) == 0,(strLen = str.length()) >= 0,M_senal,20260728
+StringUtils.stripStart,m012,ROR,815,stripChars == null,stripChars != null,M_senal,20260728
+StringUtils.stripStart,m017,LCR,816,start != strLen && Character.isWhitespace(str.charAt(start)),start != strLen || Character.isWhitespace(str.charAt(start)),M_senal,20260728
+StringUtils.stripStart,m018,ROR,816,start != strLen,start == strLen,M_eval,20260728
+StringUtils.stripStart,m019,ROR,816,start != strLen,start < strLen,M_eval,20260728
+StringUtils.stripStart,m020,ROR,816,start != strLen,start <= strLen,M_eval,20260728
+StringUtils.stripStart,m021,ROR,816,start != strLen,start > strLen,M_senal,20260728
+StringUtils.stripStart,m022,ROR,816,start != strLen,start >= strLen,M_senal,20260728
+StringUtils.stripStart,m023,LCR,822,start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND,start != strLen || stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND,M_eval,20260728
+StringUtils.stripStart,m024,ROR,822,start != strLen,start == strLen,M_eval,20260728
+StringUtils.stripStart,m025,ROR,822,start != strLen,start < strLen,M_senal,20260728
+StringUtils.stripStart,m026,ROR,822,start != strLen,start <= strLen,M_eval,20260728
+StringUtils.stripStart,m027,ROR,822,start != strLen,start > strLen,M_senal,20260728
+StringUtils.stripStart,m028,ROR,822,start != strLen,start >= strLen,M_eval,20260728
+StringUtils.stripStart,m029,ROR,822,stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND,stripChars.indexOf(str.charAt(start)) == INDEX_NOT_FOUND,M_senal,20260728
+StringUtils.stripStart,m030,ROR,822,stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND,stripChars.indexOf(str.charAt(start)) < INDEX_NOT_FOUND,M_eval,20260728
+StringUtils.stripStart,m031,ROR,822,stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND,stripChars.indexOf(str.charAt(start)) <= INDEX_NOT_FOUND,M_eval,20260728
+StringUtils.stripStart,m032,ROR,822,stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND,stripChars.indexOf(str.charAt(start)) > INDEX_NOT_FOUND,M_senal,20260728
+StringUtils.stripStart,m033,ROR,822,stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND,stripChars.indexOf(str.charAt(start)) >= INDEX_NOT_FOUND,M_senal,20260728
+StringUtils.stripStart,m034,INC,817,start++,start--,M_senal,20260728
+StringUtils.stripStart,m035,INC,823,start++,start--,M_eval,20260728
+CharSetUtils.squeeze,m001,LCR,64,StringUtils.isEmpty(str) || deepEmpty(set),StringUtils.isEmpty(str) && deepEmpty(set),M_eval,20260728
+CharSetUtils.squeeze,m002,ROR,76,i < sz,i == sz,M_senal,20260728
+CharSetUtils.squeeze,m003,ROR,76,i < sz,i != sz,M_eval,20260728
+CharSetUtils.squeeze,m004,ROR,76,i < sz,i <= sz,M_eval,20260728
+CharSetUtils.squeeze,m005,ROR,76,i < sz,i > sz,M_senal,20260728
+CharSetUtils.squeeze,m006,ROR,76,i < sz,i >= sz,M_senal,20260728
+CharSetUtils.squeeze,m007,ROR,78,ch == lastChar,ch != lastChar,M_eval,20260728
+CharSetUtils.squeeze,m008,ROR,78,ch == lastChar,ch < lastChar,M_eval,20260728
+CharSetUtils.squeeze,m009,ROR,78,ch == lastChar,ch <= lastChar,M_eval,20260728
+CharSetUtils.squeeze,m010,ROR,78,ch == lastChar,ch > lastChar,M_senal,20260728
+CharSetUtils.squeeze,m011,ROR,78,ch == lastChar,ch >= lastChar,M_senal,20260728
+CharSetUtils.squeeze,m012,LCR,79,inChars != null && ch == inChars,inChars != null || ch == inChars,M_senal,20260728
+CharSetUtils.squeeze,m013,ROR,79,inChars != null,inChars == null,M_senal,20260728
+CharSetUtils.squeeze,m018,ROR,79,ch == inChars,ch != inChars,M_eval,20260728
+CharSetUtils.squeeze,m019,ROR,79,ch == inChars,ch < inChars,M_senal,20260728
+CharSetUtils.squeeze,m020,ROR,79,ch == inChars,ch <= inChars,M_eval,20260728
+CharSetUtils.squeeze,m021,ROR,79,ch == inChars,ch > inChars,M_senal,20260728
+CharSetUtils.squeeze,m022,ROR,79,ch == inChars,ch >= inChars,M_eval,20260728
+CharSetUtils.squeeze,m023,LCR,82,notInChars == null || ch != notInChars,notInChars == null && ch != notInChars,M_eval,20260728
+CharSetUtils.squeeze,m024,ROR,82,notInChars == null,notInChars != null,M_eval,20260728
+CharSetUtils.squeeze,m029,ROR,82,ch != notInChars,ch == notInChars,M_senal,20260728
+CharSetUtils.squeeze,m030,ROR,82,ch != notInChars,ch < notInChars,M_senal,20260728
+CharSetUtils.squeeze,m031,ROR,82,ch != notInChars,ch <= notInChars,M_eval,20260728
+CharSetUtils.squeeze,m032,ROR,82,ch != notInChars,ch > notInChars,M_eval,20260728
+CharSetUtils.squeeze,m033,ROR,82,ch != notInChars,ch >= notInChars,M_senal,20260728
+CharSetUtils.squeeze,m034,INC,76,i++,i--,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m001,ROR,352,bytes == null,bytes != null,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m006,ROR,356,i < bytes.length,i == bytes.length,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m007,ROR,356,i < bytes.length,i != bytes.length,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m008,ROR,356,i < bytes.length,i <= bytes.length,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m009,ROR,356,i < bytes.length,i > bytes.length,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m010,ROR,356,i < bytes.length,i >= bytes.length,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m011,ROR,358,b == ESCAPE_CHAR,b != ESCAPE_CHAR,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m012,ROR,358,b == ESCAPE_CHAR,b < ESCAPE_CHAR,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m013,ROR,358,b == ESCAPE_CHAR,b <= ESCAPE_CHAR,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m014,ROR,358,b == ESCAPE_CHAR,b > ESCAPE_CHAR,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m015,ROR,358,b == ESCAPE_CHAR,b >= ESCAPE_CHAR,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m016,ROR,361,bytes[++i] == CR,bytes[++i] != CR,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m017,ROR,361,bytes[++i] == CR,bytes[++i] < CR,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m018,ROR,361,bytes[++i] == CR,bytes[++i] <= CR,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m019,ROR,361,bytes[++i] == CR,bytes[++i] > CR,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m020,ROR,361,bytes[++i] == CR,bytes[++i] >= CR,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m021,LCR,370,b != CR && b != LF,b != CR || b != LF,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m022,ROR,370,b != CR,b == CR,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m023,ROR,370,b != CR,b < CR,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m024,ROR,370,b != CR,b <= CR,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m025,ROR,370,b != CR,b > CR,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m026,ROR,370,b != CR,b >= CR,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m027,ROR,370,b != LF,b == LF,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m028,ROR,370,b != LF,b < LF,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m029,ROR,370,b != LF,b <= LF,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m030,ROR,370,b != LF,b > LF,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m031,ROR,370,b != LF,b >= LF,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m032,INC,356,i++,i--,M_senal,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m033,INC,361,++i,--i,M_eval,20260728
+QuotedPrintableCodec.decodeQuotedPrintable,m034,INC,365,++i,--i,M_senal,20260728
+PatternOptionBuilder.parsePattern,m001,ROR,158,i < pattern.length(),i == pattern.length(),M_senal,20260728
+PatternOptionBuilder.parsePattern,m002,ROR,158,i < pattern.length(),i != pattern.length(),M_eval,20260728
+PatternOptionBuilder.parsePattern,m003,ROR,158,i < pattern.length(),i <= pattern.length(),M_eval,20260728
+PatternOptionBuilder.parsePattern,m004,ROR,158,i < pattern.length(),i > pattern.length(),M_senal,20260728
+PatternOptionBuilder.parsePattern,m005,ROR,158,i < pattern.length(),i >= pattern.length(),M_senal,20260728
+PatternOptionBuilder.parsePattern,m006,ROR,166,opt != ' ',opt == ' ',M_eval,20260728
+PatternOptionBuilder.parsePattern,m007,ROR,166,opt != ' ',opt < ' ',M_eval,20260728
+PatternOptionBuilder.parsePattern,m008,ROR,166,opt != ' ',opt <= ' ',M_eval,20260728
+PatternOptionBuilder.parsePattern,m009,ROR,166,opt != ' ',opt > ' ',M_senal,20260728
+PatternOptionBuilder.parsePattern,m010,ROR,166,opt != ' ',opt >= ' ',M_senal,20260728
+PatternOptionBuilder.parsePattern,m011,ROR,169,type != null,type == null,M_senal,20260728
+PatternOptionBuilder.parsePattern,m016,ROR,183,ch == '!',ch != '!',M_eval,20260728
+PatternOptionBuilder.parsePattern,m017,ROR,183,ch == '!',ch < '!',M_eval,20260728
+PatternOptionBuilder.parsePattern,m018,ROR,183,ch == '!',ch <= '!',M_senal,20260728
+PatternOptionBuilder.parsePattern,m019,ROR,183,ch == '!',ch > '!',M_eval,20260728
+PatternOptionBuilder.parsePattern,m020,ROR,183,ch == '!',ch >= '!',M_senal,20260728
+PatternOptionBuilder.parsePattern,m021,ROR,193,opt != ' ',opt == ' ',M_senal,20260728
+PatternOptionBuilder.parsePattern,m022,ROR,193,opt != ' ',opt < ' ',M_senal,20260728
+PatternOptionBuilder.parsePattern,m023,ROR,193,opt != ' ',opt <= ' ',M_eval,20260728
+PatternOptionBuilder.parsePattern,m024,ROR,193,opt != ' ',opt > ' ',M_senal,20260728
+PatternOptionBuilder.parsePattern,m025,ROR,193,opt != ' ',opt >= ' ',M_eval,20260728
+PatternOptionBuilder.parsePattern,m026,ROR,196,type != null,type == null,M_eval,20260728
+PatternOptionBuilder.parsePattern,m031,INC,158,i++,i--,M_eval,20260728
+PatternOptionBuilder.parsePattern,m032,COD,164,!isValueCode(ch),isValueCode(ch),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m001,ROR,186,tmp.length() != duration.length(),tmp.length() == duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m002,ROR,186,tmp.length() != duration.length(),tmp.length() < duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m003,ROR,186,tmp.length() != duration.length(),tmp.length() <= duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m004,ROR,186,tmp.length() != duration.length(),tmp.length() > duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m005,ROR,186,tmp.length() != duration.length(),tmp.length() >= duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m006,ROR,189,tmp.length() != duration.length(),tmp.length() == duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m007,ROR,189,tmp.length() != duration.length(),tmp.length() < duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m008,ROR,189,tmp.length() != duration.length(),tmp.length() <= duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m009,ROR,189,tmp.length() != duration.length(),tmp.length() > duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m010,ROR,189,tmp.length() != duration.length(),tmp.length() >= duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m011,ROR,193,tmp.length() != duration.length(),tmp.length() == duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m012,ROR,193,tmp.length() != duration.length(),tmp.length() < duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m013,ROR,193,tmp.length() != duration.length(),tmp.length() <= duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m014,ROR,193,tmp.length() != duration.length(),tmp.length() > duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m015,ROR,193,tmp.length() != duration.length(),tmp.length() >= duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m016,ROR,205,tmp.length() != duration.length(),tmp.length() == duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m017,ROR,205,tmp.length() != duration.length(),tmp.length() < duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m018,ROR,205,tmp.length() != duration.length(),tmp.length() <= duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m019,ROR,205,tmp.length() != duration.length(),tmp.length() > duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m020,ROR,205,tmp.length() != duration.length(),tmp.length() >= duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m021,ROR,208,tmp.length() != duration.length(),tmp.length() == duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m022,ROR,208,tmp.length() != duration.length(),tmp.length() < duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m023,ROR,208,tmp.length() != duration.length(),tmp.length() <= duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m024,ROR,208,tmp.length() != duration.length(),tmp.length() > duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m025,ROR,208,tmp.length() != duration.length(),tmp.length() >= duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m026,ROR,211,tmp.length() != duration.length(),tmp.length() == duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m027,ROR,211,tmp.length() != duration.length(),tmp.length() < duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m028,ROR,211,tmp.length() != duration.length(),tmp.length() <= duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m029,ROR,211,tmp.length() != duration.length(),tmp.length() > duration.length(),M_eval,20260728
+DurationFormatUtils.formatDurationWords,m030,ROR,211,tmp.length() != duration.length(),tmp.length() >= duration.length(),M_senal,20260728
+DurationFormatUtils.formatDurationWords,m031,COD,198,!duration.isEmpty(),duration.isEmpty(),M_senal,20260728
+Conversion.intArrayToLong,m001,LCR,577,src.length == 0 && srcPos == 0 || 0 == nInts,src.length == 0 && srcPos == 0 && 0 == nInts,M_eval,20260728
+Conversion.intArrayToLong,m002,LCR,577,src.length == 0 && srcPos == 0,src.length == 0 || srcPos == 0,M_senal,20260728
+Conversion.intArrayToLong,m003,ROR,577,src.length == 0,src.length != 0,M_eval,20260728
+Conversion.intArrayToLong,m004,ROR,577,src.length == 0,src.length < 0,M_senal,20260728
+Conversion.intArrayToLong,m005,ROR,577,src.length == 0,src.length <= 0,M_senal,20260728
+Conversion.intArrayToLong,m006,ROR,577,src.length == 0,src.length > 0,M_eval,20260728
+Conversion.intArrayToLong,m007,ROR,577,src.length == 0,src.length >= 0,M_eval,20260728
+Conversion.intArrayToLong,m008,ROR,577,srcPos == 0,srcPos != 0,M_eval,20260728
+Conversion.intArrayToLong,m009,ROR,577,srcPos == 0,srcPos < 0,M_eval,20260728
+Conversion.intArrayToLong,m010,ROR,577,srcPos == 0,srcPos <= 0,M_senal,20260728
+Conversion.intArrayToLong,m011,ROR,577,srcPos == 0,srcPos > 0,M_eval,20260728
+Conversion.intArrayToLong,m012,ROR,577,srcPos == 0,srcPos >= 0,M_senal,20260728
+Conversion.intArrayToLong,m013,ROR,577,0 == nInts,0 != nInts,M_senal,20260728
+Conversion.intArrayToLong,m014,ROR,577,0 == nInts,0 < nInts,M_eval,20260728
+Conversion.intArrayToLong,m015,ROR,577,0 == nInts,0 <= nInts,M_senal,20260728
+Conversion.intArrayToLong,m016,ROR,577,0 == nInts,0 > nInts,M_eval,20260728
+Conversion.intArrayToLong,m017,ROR,577,0 == nInts,0 >= nInts,M_senal,20260728
+Conversion.intArrayToLong,m018,ROR,580,(nInts - 1) * 32 + dstPos >= 64,(nInts - 1) * 32 + dstPos == 64,M_senal,20260728
+Conversion.intArrayToLong,m019,ROR,580,(nInts - 1) * 32 + dstPos >= 64,(nInts - 1) * 32 + dstPos != 64,M_senal,20260728
+Conversion.intArrayToLong,m020,ROR,580,(nInts - 1) * 32 + dstPos >= 64,(nInts - 1) * 32 + dstPos < 64,M_senal,20260728
+Conversion.intArrayToLong,m021,ROR,580,(nInts - 1) * 32 + dstPos >= 64,(nInts - 1) * 32 + dstPos <= 64,M_eval,20260728
+Conversion.intArrayToLong,m022,ROR,580,(nInts - 1) * 32 + dstPos >= 64,(nInts - 1) * 32 + dstPos > 64,M_eval,20260728
+Conversion.intArrayToLong,m023,ROR,584,i < nInts,i == nInts,M_senal,20260728
+Conversion.intArrayToLong,m024,ROR,584,i < nInts,i != nInts,M_senal,20260728
+Conversion.intArrayToLong,m025,ROR,584,i < nInts,i <= nInts,M_eval,20260728
+Conversion.intArrayToLong,m026,ROR,584,i < nInts,i > nInts,M_eval,20260728
+Conversion.intArrayToLong,m027,ROR,584,i < nInts,i >= nInts,M_eval,20260728
+Conversion.intArrayToLong,m028,INC,584,i++,i--,M_senal,20260728
+BinaryCodec.fromAscii,m001,LCR,172,ascii == null || ascii.length == 0,ascii == null && ascii.length == 0,M_senal,20260728
+BinaryCodec.fromAscii,m002,ROR,172,ascii == null,ascii != null,M_senal,20260728
+BinaryCodec.fromAscii,m007,ROR,172,ascii.length == 0,ascii.length != 0,M_eval,20260728
+BinaryCodec.fromAscii,m008,ROR,172,ascii.length == 0,ascii.length < 0,M_eval,20260728
+BinaryCodec.fromAscii,m009,ROR,172,ascii.length == 0,ascii.length <= 0,M_senal,20260728
+BinaryCodec.fromAscii,m010,ROR,172,ascii.length == 0,ascii.length > 0,M_eval,20260728
+BinaryCodec.fromAscii,m011,ROR,172,ascii.length == 0,ascii.length >= 0,M_senal,20260728
+BinaryCodec.fromAscii,m012,ROR,181,ii < l_raw.length,ii == l_raw.length,M_eval,20260728
+BinaryCodec.fromAscii,m013,ROR,181,ii < l_raw.length,ii != l_raw.length,M_eval,20260728
+BinaryCodec.fromAscii,m014,ROR,181,ii < l_raw.length,ii <= l_raw.length,M_eval,20260728
+BinaryCodec.fromAscii,m015,ROR,181,ii < l_raw.length,ii > l_raw.length,M_senal,20260728
+BinaryCodec.fromAscii,m016,ROR,181,ii < l_raw.length,ii >= l_raw.length,M_senal,20260728
+BinaryCodec.fromAscii,m017,ROR,182,bits < BITS.length,bits == BITS.length,M_senal,20260728
+BinaryCodec.fromAscii,m018,ROR,182,bits < BITS.length,bits != BITS.length,M_eval,20260728
+BinaryCodec.fromAscii,m019,ROR,182,bits < BITS.length,bits <= BITS.length,M_senal,20260728
+BinaryCodec.fromAscii,m020,ROR,182,bits < BITS.length,bits > BITS.length,M_eval,20260728
+BinaryCodec.fromAscii,m021,ROR,182,bits < BITS.length,bits >= BITS.length,M_senal,20260728
+BinaryCodec.fromAscii,m022,ROR,183,ascii[jj - bits] == '1',ascii[jj - bits] != '1',M_senal,20260728
+BinaryCodec.fromAscii,m023,ROR,183,ascii[jj - bits] == '1',ascii[jj - bits] < '1',M_senal,20260728
+BinaryCodec.fromAscii,m024,ROR,183,ascii[jj - bits] == '1',ascii[jj - bits] <= '1',M_eval,20260728
+BinaryCodec.fromAscii,m025,ROR,183,ascii[jj - bits] == '1',ascii[jj - bits] > '1',M_eval,20260728
+BinaryCodec.fromAscii,m026,ROR,183,ascii[jj - bits] == '1',ascii[jj - bits] >= '1',M_eval,20260728
+BinaryCodec.fromAscii,m027,INC,181,ii++,ii--,M_senal,20260728
+BinaryCodec.fromAscii,m028,INC,182,++bits,--bits,M_eval,20260728
+Base64.isBase64,m001,LCR,511,octet == PAD_DEFAULT || (octet >= 0 && octet < DECODE_TABLE.length && DECODE_TABLE[octet] != -1),octet == PAD_DEFAULT && (octet >= 0 && octet < DECODE_TABLE.length && DECODE_TABLE[octet] != -1),M_eval,20260728
+Base64.isBase64,m002,ROR,511,octet == PAD_DEFAULT,octet != PAD_DEFAULT,M_senal,20260728
+Base64.isBase64,m003,ROR,511,octet == PAD_DEFAULT,octet < PAD_DEFAULT,M_senal,20260728
+Base64.isBase64,m004,ROR,511,octet == PAD_DEFAULT,octet <= PAD_DEFAULT,M_eval,20260728
+Base64.isBase64,m005,ROR,511,octet == PAD_DEFAULT,octet > PAD_DEFAULT,M_senal,20260728
+Base64.isBase64,m006,ROR,511,octet == PAD_DEFAULT,octet >= PAD_DEFAULT,M_senal,20260728
+Base64.isBase64,m007,LCR,511,octet >= 0 && octet < DECODE_TABLE.length && DECODE_TABLE[octet] != -1,octet >= 0 && octet < DECODE_TABLE.length || DECODE_TABLE[octet] != -1,M_senal,20260728
+Base64.isBase64,m008,LCR,511,octet >= 0 && octet < DECODE_TABLE.length,octet >= 0 || octet < DECODE_TABLE.length,M_senal,20260728
+Base64.isBase64,m009,ROR,511,octet >= 0,octet == 0,M_eval,20260728
+Base64.isBase64,m010,ROR,511,octet >= 0,octet != 0,M_senal,20260728
+Base64.isBase64,m011,ROR,511,octet >= 0,octet < 0,M_eval,20260728
+Base64.isBase64,m012,ROR,511,octet >= 0,octet <= 0,M_eval,20260728
+Base64.isBase64,m013,ROR,511,octet >= 0,octet > 0,M_eval,20260728
+Base64.isBase64,m014,ROR,511,octet < DECODE_TABLE.length,octet == DECODE_TABLE.length,M_senal,20260728
+Base64.isBase64,m015,ROR,511,octet < DECODE_TABLE.length,octet != DECODE_TABLE.length,M_senal,20260728
+Base64.isBase64,m016,ROR,511,octet < DECODE_TABLE.length,octet <= DECODE_TABLE.length,M_senal,20260728
+Base64.isBase64,m017,ROR,511,octet < DECODE_TABLE.length,octet > DECODE_TABLE.length,M_eval,20260728
+Base64.isBase64,m018,ROR,511,octet < DECODE_TABLE.length,octet >= DECODE_TABLE.length,M_senal,20260728
+Base64.isBase64,m019,ROR,511,DECODE_TABLE[octet] != -1,DECODE_TABLE[octet] == -1,M_senal,20260728
+Base64.isBase64,m020,ROR,511,DECODE_TABLE[octet] != -1,DECODE_TABLE[octet] < -1,M_eval,20260728
+Base64.isBase64,m021,ROR,511,DECODE_TABLE[octet] != -1,DECODE_TABLE[octet] <= -1,M_eval,20260728
+Base64.isBase64,m022,ROR,511,DECODE_TABLE[octet] != -1,DECODE_TABLE[octet] > -1,M_eval,20260728
+Base64.isBase64,m023,ROR,511,DECODE_TABLE[octet] != -1,DECODE_TABLE[octet] >= -1,M_eval,20260728
+URLCodec.decodeUrl,m001,ROR,167,bytes == null,bytes != null,M_eval,20260728
+URLCodec.decodeUrl,m006,ROR,171,i < bytes.length,i == bytes.length,M_senal,20260728
+URLCodec.decodeUrl,m007,ROR,171,i < bytes.length,i != bytes.length,M_eval,20260728
+URLCodec.decodeUrl,m008,ROR,171,i < bytes.length,i <= bytes.length,M_eval,20260728
+URLCodec.decodeUrl,m009,ROR,171,i < bytes.length,i > bytes.length,M_senal,20260728
+URLCodec.decodeUrl,m010,ROR,171,i < bytes.length,i >= bytes.length,M_senal,20260728
+URLCodec.decodeUrl,m011,ROR,173,b == '+',b != '+',M_eval,20260728
+URLCodec.decodeUrl,m012,ROR,173,b == '+',b < '+',M_eval,20260728
+URLCodec.decodeUrl,m013,ROR,173,b == '+',b <= '+',M_eval,20260728
+URLCodec.decodeUrl,m014,ROR,173,b == '+',b > '+',M_senal,20260728
+URLCodec.decodeUrl,m015,ROR,173,b == '+',b >= '+',M_senal,20260728
+URLCodec.decodeUrl,m016,ROR,175,b == ESCAPE_CHAR,b != ESCAPE_CHAR,M_senal,20260728
+URLCodec.decodeUrl,m017,ROR,175,b == ESCAPE_CHAR,b < ESCAPE_CHAR,M_eval,20260728
+URLCodec.decodeUrl,m018,ROR,175,b == ESCAPE_CHAR,b <= ESCAPE_CHAR,M_senal,20260728
+URLCodec.decodeUrl,m019,ROR,175,b == ESCAPE_CHAR,b > ESCAPE_CHAR,M_eval,20260728
+URLCodec.decodeUrl,m020,ROR,175,b == ESCAPE_CHAR,b >= ESCAPE_CHAR,M_senal,20260728
+URLCodec.decodeUrl,m021,INC,171,i++,i--,M_senal,20260728
+URLCodec.decodeUrl,m022,INC,177,++i,--i,M_eval,20260728
+URLCodec.decodeUrl,m023,INC,178,++i,--i,M_senal,20260728
+ExceptionUtils.removeCommonFrames,m001,LCR,544,causeFrames == null || wrapperFrames == null,causeFrames == null && wrapperFrames == null,M_senal,20260728
+ExceptionUtils.removeCommonFrames,m002,ROR,544,causeFrames == null,causeFrames != null,M_eval,20260728
+ExceptionUtils.removeCommonFrames,m007,ROR,544,wrapperFrames == null,wrapperFrames != null,M_senal,20260728
+ExceptionUtils.removeCommonFrames,m012,LCR,549,causeFrameIndex >= 0 && wrapperFrameIndex >= 0,causeFrameIndex >= 0 || wrapperFrameIndex >= 0,M_eval,20260728
+ExceptionUtils.removeCommonFrames,m013,ROR,549,causeFrameIndex >= 0,causeFrameIndex == 0,M_eval,20260728
+ExceptionUtils.removeCommonFrames,m014,ROR,549,causeFrameIndex >= 0,causeFrameIndex != 0,M_senal,20260728
+ExceptionUtils.removeCommonFrames,m015,ROR,549,causeFrameIndex >= 0,causeFrameIndex < 0,M_senal,20260728
+ExceptionUtils.removeCommonFrames,m016,ROR,549,causeFrameIndex >= 0,causeFrameIndex <= 0,M_eval,20260728
+ExceptionUtils.removeCommonFrames,m017,ROR,549,causeFrameIndex >= 0,causeFrameIndex > 0,M_senal,20260728
+ExceptionUtils.removeCommonFrames,m018,ROR,549,wrapperFrameIndex >= 0,wrapperFrameIndex == 0,M_senal,20260728
+ExceptionUtils.removeCommonFrames,m019,ROR,549,wrapperFrameIndex >= 0,wrapperFrameIndex != 0,M_eval,20260728
+ExceptionUtils.removeCommonFrames,m020,ROR,549,wrapperFrameIndex >= 0,wrapperFrameIndex < 0,M_senal,20260728
+ExceptionUtils.removeCommonFrames,m021,ROR,549,wrapperFrameIndex >= 0,wrapperFrameIndex <= 0,M_eval,20260728
+ExceptionUtils.removeCommonFrames,m022,ROR,549,wrapperFrameIndex >= 0,wrapperFrameIndex > 0,M_eval,20260728
+ClassUtils.toClass,m001,ROR,1155,array == null,array != null,M_eval,20260728
+ClassUtils.toClass,m006,ROR,1157,array.length == 0,array.length != 0,M_senal,20260728
+ClassUtils.toClass,m007,ROR,1157,array.length == 0,array.length < 0,M_eval,20260728
+ClassUtils.toClass,m008,ROR,1157,array.length == 0,array.length <= 0,M_eval,20260728
+ClassUtils.toClass,m009,ROR,1157,array.length == 0,array.length > 0,M_senal,20260728
+ClassUtils.toClass,m010,ROR,1157,array.length == 0,array.length >= 0,M_senal,20260728
+ClassUtils.toClass,m011,ROR,1161,i < array.length,i == array.length,M_eval,20260728
+ClassUtils.toClass,m012,ROR,1161,i < array.length,i != array.length,M_eval,20260728
+ClassUtils.toClass,m013,ROR,1161,i < array.length,i <= array.length,M_eval,20260728
+ClassUtils.toClass,m014,ROR,1161,i < array.length,i > array.length,M_senal,20260728
+ClassUtils.toClass,m015,ROR,1161,i < array.length,i >= array.length,M_senal,20260728
+ClassUtils.toClass,m016,ROR,1162,array[i] == null,array[i] != null,M_senal,20260728
+ClassUtils.toClass,m021,INC,1161,i++,i--,M_senal,20260728
+InheritanceUtils.distance,m001,LCR,50,child == null || parent == null,child == null && parent == null,M_senal,20260728
+InheritanceUtils.distance,m002,ROR,50,child == null,child != null,M_eval,20260728
+InheritanceUtils.distance,m007,ROR,50,parent == null,parent != null,M_senal,20260728
+InheritanceUtils.distance,m012,ROR,61,d == 1,d != 1,M_senal,20260728
+InheritanceUtils.distance,m013,ROR,61,d == 1,d < 1,M_eval,20260728
+InheritanceUtils.distance,m014,ROR,61,d == 1,d <= 1,M_eval,20260728
+InheritanceUtils.distance,m015,ROR,61,d == 1,d > 1,M_senal,20260728
+InheritanceUtils.distance,m016,ROR,61,d == 1,d >= 1,M_eval,20260728
+InheritanceUtils.distance,m017,ROR,65,d > 0,d == 0,M_eval,20260728
+InheritanceUtils.distance,m018,ROR,65,d > 0,d != 0,M_eval,20260728
+InheritanceUtils.distance,m019,ROR,65,d > 0,d < 0,M_senal,20260728
+InheritanceUtils.distance,m020,ROR,65,d > 0,d <= 0,M_senal,20260728
+InheritanceUtils.distance,m021,ROR,65,d > 0,d >= 0,M_senal,20260728

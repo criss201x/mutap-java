@@ -1,0 +1,88 @@
+# Method under test
+distance(Class<?> child, Class<?> parent)
+
+/**
+ * <p>Returns the number of inheritance hops between two classes.</p>
+ *
+ * @param child the child class, may be {@code null}
+ * @param parent the parent class, may be {@code null}
+ * @return the number of generations between the child and parent; 0 if the same class;
+ * -1 if the classes are not related as child and parent (includes where either class is null)
+ * @since 3.2
+ */
+public static int distance(final Class<?> child, final Class<?> parent) {
+    if (child == null || parent == null) {
+        return -1;
+    }
+    if (child.equals(parent)) {
+        return 0;
+    }
+    final Class<?> cParent = child.getSuperclass();
+    int d = BooleanUtils.toInteger(parent.equals(cParent));
+    if (d == 1) {
+        return d;
+    }
+    d += distance(cParent, parent);
+    return d > 0 ? d + 1 : -1;
+}
+
+# Current test assertions
+@Test
+public void test_round_0() {
+    assertEquals(0, InheritanceUtils.distance(String.class, String.class));
+    assertEquals(-1, InheritanceUtils.distance(null, String.class));
+    assertEquals(-1, InheritanceUtils.distance(String.class, null));
+    assertEquals(-1, InheritanceUtils.distance(String.class, Integer.class));
+    assertEquals(1, InheritanceUtils.distance(Integer.class, Number.class));
+    assertEquals(2, InheritanceUtils.distance(Integer.class, Object.class));
+}
+
+
+@Test
+public void test_critic_round_1() {
+    assertEquals(-1, InheritanceUtils.distance(String.class, Runnable.class));
+    assertEquals(0, InheritanceUtils.distance(int.class, int.class));
+    assertEquals(3, InheritanceUtils.distance(ArrayList.class, Object.class));
+}
+
+
+@Test
+public void test_critic_round_2() {
+    assertEquals(-1, InheritanceUtils.distance(Integer.class, Integer.TYPE));
+}
+
+
+@Test
+public void test_critic_round_3() {
+    assertEquals(-1, InheritanceUtils.distance(Integer.TYPE, Integer.class));
+    assertEquals(-1, InheritanceUtils.distance(null, null));
+}
+
+# Instruction
+You are reviewing the test assertions above for SUFFICIENCY, by reasoning about
+what the method under test is supposed to do. Judge the assertions on exactly
+three dimensions:
+
+1. postcondition -- What observable effects does this method promise, judging
+   from its signature, its name, its documentation if any, and its code? Which
+   of those promised effects is no current assertion checking at all?
+
+2. edge_case -- Given the types and domain of the inputs, which boundaries are
+   not exercised by any current assertion? Consider null, empty, minimum and
+   maximum values, and the branch transitions visible in the method body.
+
+3. discriminative_strength -- Is any current assertion too weak to tell correct
+   behaviour apart from incorrect behaviour? An assertion that only checks that
+   a result is non-null, when the method promises a specific value, is an
+   example of a weak assertion.
+
+For every gap you find, propose ONE new JUnit 4 assertion that closes it. Write
+each assertion as a single Java statement, using only assertTrue, assertFalse or
+assertEquals, and calling the method under test by its class and method name
+exactly as the existing assertions do. Reason only from the source code and the
+assertions shown above. Do not propose an assertion that duplicates one that is
+already present.
+
+Answer with JSON matching the required schema. If the current assertions are
+already sufficient on all three dimensions, answer with an empty assessment
+list.

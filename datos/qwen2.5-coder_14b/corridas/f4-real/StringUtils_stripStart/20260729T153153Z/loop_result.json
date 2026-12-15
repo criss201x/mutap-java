@@ -1,0 +1,28 @@
+{
+  "stop_reason": "NO_UNUSED_SURVIVORS",
+  "loop_ms": 0.7272727272727273,
+  "final_ms": 0.7272727272727273,
+  "final_partition": {
+    "killed": [
+      "m002",
+      "m011",
+      "m012",
+      "m021",
+      "m022",
+      "m027",
+      "m029",
+      "m033"
+    ],
+    "survived": [
+      "m009",
+      "m025",
+      "m032"
+    ],
+    "problematic": [
+      "m017",
+      "m034"
+    ]
+  },
+  "eval_ms": 0.7,
+  "partition_seed": 20260728
+}

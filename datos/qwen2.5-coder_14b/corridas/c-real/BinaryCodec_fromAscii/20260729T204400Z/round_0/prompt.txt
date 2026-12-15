@@ -1,0 +1,41 @@
+# Class under test
+package org.apache.commons.codec.binary;
+public class BinaryCodec {
+    // ... other members omitted ...
+}
+
+# Focal method
+// ------------------------------------------------------------------------
+// 
+// static codec operations
+// 
+// ------------------------------------------------------------------------
+/**
+ * Decodes a char array where each char represents an ASCII '0' or '1'.
+ *
+ * @param ascii
+ *                  each char represents an ASCII '0' or '1'
+ * @return the raw encoded binary where each bit corresponds to a char in the char array argument
+ */
+public static byte[] fromAscii(final char[] ascii) {
+    if (ascii == null || ascii.length == 0) {
+        return EMPTY_BYTE_ARRAY;
+    }
+    // get length/8 times bytes with 3 bit shifts to the right of the length
+    final byte[] l_raw = new byte[ascii.length >> 3];
+    /*
+         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the
+         * loop.
+         */
+    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {
+        for (int bits = 0; bits < BITS.length; ++bits) {
+            if (ascii[jj - bits] == '1') {
+                l_raw[ii] |= BITS[bits];
+            }
+        }
+    }
+    return l_raw;
+}
+
+# Instruction
+Write a JUnit 4 test method for `fromAscii(char[] ascii)`. Use only JUnit 4 assertions (assertTrue/assertFalse/assertEquals). Return only the test method body (a single @Test method), enclosed in ``` ```.

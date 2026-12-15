@@ -1,0 +1,135 @@
+# Method under test
+formatDurationWords(long durationMillis, boolean suppressLeadingZeroElements, boolean suppressTrailingZeroElements)
+
+/**
+ * <p>Formats an elapsed time into a pluralization correct string.</p>
+ *
+ * <p>This method formats durations using the days and lower fields of the
+ * format pattern. Months and larger are not used.</p>
+ *
+ * @param durationMillis  the elapsed time to report in milliseconds
+ * @param suppressLeadingZeroElements  suppresses leading 0 elements
+ * @param suppressTrailingZeroElements  suppresses trailing 0 elements
+ * @return the formatted text in days/hours/minutes/seconds, not null
+ * @throws java.lang.IllegalArgumentException if durationMillis is negative
+ */
+public static String formatDurationWords(final long durationMillis, final boolean suppressLeadingZeroElements, final boolean suppressTrailingZeroElements) {
+    // This method is generally replaceable by the format method, but
+    // there are a series of tweaks and special cases that require
+    // trickery to replicate.
+    String duration = formatDuration(durationMillis, "d' days 'H' hours 'm' minutes 's' seconds'");
+    if (suppressLeadingZeroElements) {
+        // this is a temporary marker on the front. Like ^ in regexp.
+        duration = " " + duration;
+        String tmp = StringUtils.replaceOnce(duration, " 0 days", StringUtils.EMPTY);
+        if (tmp.length() != duration.length()) {
+            duration = tmp;
+            tmp = StringUtils.replaceOnce(duration, " 0 hours", StringUtils.EMPTY);
+            if (tmp.length() != duration.length()) {
+                duration = tmp;
+                tmp = StringUtils.replaceOnce(duration, " 0 minutes", StringUtils.EMPTY);
+                duration = tmp;
+                if (tmp.length() != duration.length()) {
+                    duration = StringUtils.replaceOnce(tmp, " 0 seconds", StringUtils.EMPTY);
+                }
+            }
+        }
+        if (!duration.isEmpty()) {
+            // strip the space off again
+            duration = duration.substring(1);
+        }
+    }
+    if (suppressTrailingZeroElements) {
+        String tmp = StringUtils.replaceOnce(duration, " 0 seconds", StringUtils.EMPTY);
+        if (tmp.length() != duration.length()) {
+            duration = tmp;
+            tmp = StringUtils.replaceOnce(duration, " 0 minutes", StringUtils.EMPTY);
+            if (tmp.length() != duration.length()) {
+                duration = tmp;
+                tmp = StringUtils.replaceOnce(duration, " 0 hours", StringUtils.EMPTY);
+                if (tmp.length() != duration.length()) {
+                    duration = StringUtils.replaceOnce(tmp, " 0 days", StringUtils.EMPTY);
+                }
+            }
+        }
+    }
+    // handle plurals
+    duration = " " + duration;
+    duration = StringUtils.replaceOnce(duration, " 1 seconds", " 1 second");
+    duration = StringUtils.replaceOnce(duration, " 1 minutes", " 1 minute");
+    duration = StringUtils.replaceOnce(duration, " 1 hours", " 1 hour");
+    duration = StringUtils.replaceOnce(duration, " 1 days", " 1 day");
+    return duration.trim();
+}
+
+# Current test assertions
+@Test
+public void test_round_0() {
+    // Test with no suppression and zero values
+    assertEquals("0 days 0 hours 0 minutes 0 seconds", DurationFormatUtils.formatDurationWords(0, false, false));
+
+    // Test with leading zeros suppressed
+
+    // Test with trailing zeros suppressed
+
+    // Test with both leading and trailing zeros suppressed
+    assertEquals("1 day", DurationFormatUtils.formatDurationWords(86400000, true, true));
+
+    // Test with negative durationMillis (should throw IllegalArgumentException)
+    try {
+        DurationFormatUtils.formatDurationWords(-1, false, false);
+        fail("Expected IllegalArgumentException for negative durationMillis");
+    } catch (IllegalArgumentException e) {
+        assertEquals("durationMillis must be positive", e.getMessage());
+    }
+
+    // Test with pluralization
+}
+
+
+@Test
+public void test_critic_round_1() {
+    assertEquals("0 days 1 hour 0 minutes 0 seconds", DurationFormatUtils.formatDurationWords(3600000, false, false));
+    try { DurationFormatUtils.formatDurationWords(-1, false, false); fail("Expected IllegalArgumentException for negative durationMillis"); } catch (IllegalArgumentException e) { assertEquals("durationMillis must be positive", e.getMessage()); };
+}
+
+
+@Test
+public void test_critic_round_2() {
+    assertEquals("0 days 0 hours 0 minutes 1 second", DurationFormatUtils.formatDurationWords(1000, false, false));
+}
+
+
+@Test
+public void test_critic_round_3() {
+    assertEquals("0 days 0 hours 1 minute 0 seconds", DurationFormatUtils.formatDurationWords(60000, false, false));
+}
+
+# Instruction
+You are reviewing the test assertions above for SUFFICIENCY, by reasoning about
+what the method under test is supposed to do. Judge the assertions on exactly
+three dimensions:
+
+1. postcondition -- What observable effects does this method promise, judging
+   from its signature, its name, its documentation if any, and its code? Which
+   of those promised effects is no current assertion checking at all?
+
+2. edge_case -- Given the types and domain of the inputs, which boundaries are
+   not exercised by any current assertion? Consider null, empty, minimum and
+   maximum values, and the branch transitions visible in the method body.
+
+3. discriminative_strength -- Is any current assertion too weak to tell correct
+   behaviour apart from incorrect behaviour? An assertion that only checks that
+   a result is non-null, when the method promises a specific value, is an
+   example of a weak assertion.
+
+For every gap you find, propose ONE new JUnit 4 assertion that closes it. Write
+each assertion as a single Java statement, using only assertTrue, assertFalse or
+assertEquals, and calling the method under test by its class and method name
+exactly as the existing assertions do. Reason only from the source code and the
+assertions shown above. Do not propose an assertion that duplicates one that is
+already present.
+
+Answer with JSON matching the required schema. If the current assertions are
+already sufficient on all three dimensions, answer with an empty assessment
+list.

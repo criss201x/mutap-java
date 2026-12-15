@@ -1,0 +1,171 @@
+# Method under test
+insert(int index, boolean[] array, boolean values)
+
+/**
+ * <p>Inserts elements into an array at the given index (starting from zero).</p>
+ *
+ * <p>When an array is returned, it is always a new array.</p>
+ *
+ * <pre>
+ * ArrayUtils.insert(index, null, null)      = null
+ * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'
+ * ArrayUtils.insert(index, null, values)    = null
+ * </pre>
+ *
+ * @param index the position within {@code array} to insert the new values
+ * @param array the array to insert the values into, may be {@code null}
+ * @param values the new values to insert, may be {@code null}
+ * @return The new array.
+ * @throws IndexOutOfBoundsException if {@code array} is provided
+ * and either {@code index < 0} or {@code index > array.length}
+ * @since 3.6
+ */
+public static boolean[] insert(final int index, final boolean[] array, final boolean... values) {
+    if (array == null) {
+        return null;
+    }
+    if (values == null || values.length == 0) {
+        return clone(array);
+    }
+    if (index < 0 || index > array.length) {
+        throw new IndexOutOfBoundsException("Index: " + index + ", Length: " + array.length);
+    }
+    final boolean[] result = new boolean[array.length + values.length];
+    System.arraycopy(values, 0, result, index, values.length);
+    if (index > 0) {
+        System.arraycopy(array, 0, result, 0, index);
+    }
+    if (index < array.length) {
+        System.arraycopy(array, index, result, index + values.length, array.length - index);
+    }
+    return result;
+}
+
+# Current test assertions
+@Test
+public void test_round_0() {
+    // Test inserting into a non-null array at various positions
+    boolean[] originalArray = {true, false, true};
+    boolean[] valuesToInsert = {false, true};
+
+    // Insert at the beginning
+    boolean[] result1 = ArrayUtils.insert(0, originalArray, valuesToInsert);
+    assertEquals("Result should have 5 elements", 5, result1.length);
+    assertTrue("First element should be false", !result1[0]);
+    assertTrue("Second element should be true", result1[1]);
+
+    // Insert in the middle
+    boolean[] result2 = ArrayUtils.insert(2, originalArray, valuesToInsert);
+    assertEquals("Result should have 5 elements", 5, result2.length);
+    assertTrue("Third element should be false", !result2[2]);
+    assertTrue("Fourth element should be true", result2[3]);
+
+    // Insert at the end
+    boolean[] result3 = ArrayUtils.insert(3, originalArray, valuesToInsert);
+    assertEquals("Result should have 5 elements", 5, result3.length);
+    assertTrue("Fourth element should be false", !result3[3]);
+    assertTrue("Fifth element should be true", result3[4]);
+
+    // Test inserting into a null array
+    boolean[] result4 = ArrayUtils.insert(0, null, valuesToInsert);
+    assertNull("Result should be null when original array is null", result4);
+
+    // Test inserting null values into a non-null array
+    boolean[] result5 = ArrayUtils.insert(1, originalArray, (boolean[]) null);
+    assertArrayEquals("Result should be a clone of the original array", originalArray, result5);
+
+    // Test inserting into an empty array
+    boolean[] emptyArray = {};
+    boolean[] result6 = ArrayUtils.insert(0, emptyArray, valuesToInsert);
+    assertEquals("Result should have 2 elements", 2, result6.length);
+    assertTrue("First element should be false", !result6[0]);
+    assertTrue("Second element should be true", result6[1]);
+
+    // Test inserting into a non-null array with no new values
+    boolean[] result7 = ArrayUtils.insert(1, originalArray, new boolean[]{});
+    assertArrayEquals("Result should be a clone of the original array", originalArray, result7);
+
+    // Test boundary conditions for index
+    try {
+        ArrayUtils.insert(-1, originalArray, valuesToInsert);
+        fail("Expected IndexOutOfBoundsException for negative index");
+    } catch (IndexOutOfBoundsException e) {
+        assertEquals("Exception message should match expected", "Index: -1, Length: 3", e.getMessage());
+    }
+
+    try {
+        ArrayUtils.insert(4, originalArray, valuesToInsert);
+        fail("Expected IndexOutOfBoundsException for index greater than array length");
+    } catch (IndexOutOfBoundsException e) {
+        assertEquals("Exception message should match expected", "Index: 4, Length: 3", e.getMessage());
+    }
+}
+
+
+@Test
+public void test_critic_round_1() {
+    boolean[] originalArray = {false, true, true, false, true};
+    boolean[] result1 = ArrayUtils.insert(3, originalArray, new boolean[]{false});
+    assertNotSame("Result should be a new array", originalArray, result1);
+    boolean[] result8 = ArrayUtils.insert(3, originalArray, new boolean[]{false}); 
+    assertEquals("6", 4, result8.length); 
+    assertTrue("Fourth element should be false", !result8[3]);
+}
+
+
+@Test
+public void test_critic_round_2() {
+    boolean[] originalArray = {false, true, true};
+    boolean[] valuesToInsert = {false, true};
+
+    assertNotSame("Result should be a new array", originalArray, ArrayUtils.insert(0, originalArray, valuesToInsert));
+    boolean[] result9 = ArrayUtils.insert(0, new boolean[]{}, valuesToInsert);
+    assertEquals("Result should have 2 elements", 2, result9.length);
+    assertTrue("First element should be false", !result9[0]);
+    assertTrue("Second element should be true", result9[1]);
+
+    boolean[] result1 = ArrayUtils.insert(0, originalArray, valuesToInsert);
+    assertArrayEquals("Result should match expected", new boolean[]{false, true, false, true, true}, result1);
+}
+
+
+@Test
+public void test_critic_round_3() {
+    boolean[] originalArray = {true, false, true};
+    boolean[] valuesToInsert = {false, true};
+
+    assertNotSame("Result should be a new array", originalArray, ArrayUtils.insert(1, originalArray, valuesToInsert));
+    boolean[] result10 = ArrayUtils.insert(originalArray.length, originalArray, valuesToInsert);
+    assertEquals("5", 6, result10.length);
+
+    boolean[] result11 = ArrayUtils.insert(0, originalArray, valuesToInsert);
+}
+
+# Instruction
+You are reviewing the test assertions above for SUFFICIENCY, by reasoning about
+what the method under test is supposed to do. Judge the assertions on exactly
+three dimensions:
+
+1. postcondition -- What observable effects does this method promise, judging
+   from its signature, its name, its documentation if any, and its code? Which
+   of those promised effects is no current assertion checking at all?
+
+2. edge_case -- Given the types and domain of the inputs, which boundaries are
+   not exercised by any current assertion? Consider null, empty, minimum and
+   maximum values, and the branch transitions visible in the method body.
+
+3. discriminative_strength -- Is any current assertion too weak to tell correct
+   behaviour apart from incorrect behaviour? An assertion that only checks that
+   a result is non-null, when the method promises a specific value, is an
+   example of a weak assertion.
+
+For every gap you find, propose ONE new JUnit 4 assertion that closes it. Write
+each assertion as a single Java statement, using only assertTrue, assertFalse or
+assertEquals, and calling the method under test by its class and method name
+exactly as the existing assertions do. Reason only from the source code and the
+assertions shown above. Do not propose an assertion that duplicates one that is
+already present.
+
+Answer with JSON matching the required schema. If the current assertions are
+already sufficient on all three dimensions, answer with an empty assessment
+list.

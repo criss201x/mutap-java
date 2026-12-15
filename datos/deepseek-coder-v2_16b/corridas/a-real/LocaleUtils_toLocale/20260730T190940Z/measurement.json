@@ -1,0 +1,14 @@
+{
+  "ms": null,
+  "ms_unfiltered": null,
+  "per_mutant": {},
+  "validity": {
+    "compiled": true,
+    "valid_methods": [],
+    "invalid_methods": [
+      "test_condition_a"
+    ],
+    "violation_rate": 1.0,
+    "infra_error": null
+  }
+}

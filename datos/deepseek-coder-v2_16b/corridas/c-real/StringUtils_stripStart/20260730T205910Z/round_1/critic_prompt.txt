@@ -1,0 +1,87 @@
+# Method under test
+stripStart(String str, String stripChars)
+
+/**
+ * <p>Strips any of a set of characters from the start of a String.</p>
+ *
+ * <p>A {@code null} input String returns {@code null}.
+ * An empty string ("") input returns the empty string.</p>
+ *
+ * <p>If the stripChars String is {@code null}, whitespace is
+ * stripped as defined by {@link Character#isWhitespace(char)}.</p>
+ *
+ * <pre>
+ * StringUtils.stripStart(null, *)          = null
+ * StringUtils.stripStart("", *)            = ""
+ * StringUtils.stripStart("abc", "")        = "abc"
+ * StringUtils.stripStart("abc", null)      = "abc"
+ * StringUtils.stripStart("  abc", null)    = "abc"
+ * StringUtils.stripStart("abc  ", null)    = "abc  "
+ * StringUtils.stripStart(" abc ", null)    = "abc "
+ * StringUtils.stripStart("yxabc  ", "xyz") = "abc  "
+ * </pre>
+ *
+ * @param str  the String to remove characters from, may be null
+ * @param stripChars  the characters to remove, null treated as whitespace
+ * @return the stripped String, {@code null} if null String input
+ */
+public static String stripStart(final String str, final String stripChars) {
+    int strLen;
+    if (str == null || (strLen = str.length()) == 0) {
+        return str;
+    }
+    int start = 0;
+    if (stripChars == null) {
+        while (start != strLen && Character.isWhitespace(str.charAt(start))) {
+            start++;
+        }
+    } else if (stripChars.isEmpty()) {
+        return str;
+    } else {
+        while (start != strLen && stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND) {
+            start++;
+        }
+    }
+    return str.substring(start);
+}
+
+# Current test assertions
+@Test
+public void test_round_0() {
+Assert.assertNull(StringUtils.stripStart(null, null));
+Assert.assertEquals("", StringUtils.stripStart("", ""));
+Assert.assertEquals("abc", StringUtils.stripStart("abc", null));
+        Assert.assertEquals("abc", StringUtils.stripStart("abc", ""));
+Assert.assertEquals("abc", StringUtils.stripStart("  abc", null));
+Assert.assertEquals("abc  ", StringUtils.stripStart("  abc  ", null));
+Assert.assertEquals("abc", StringUtils.stripStart("yxabc", "xyz"));
+}
+
+# Instruction
+You are reviewing the test assertions above for SUFFICIENCY, by reasoning about
+what the method under test is supposed to do. Judge the assertions on exactly
+three dimensions:
+
+1. postcondition -- What observable effects does this method promise, judging
+   from its signature, its name, its documentation if any, and its code? Which
+   of those promised effects is no current assertion checking at all?
+
+2. edge_case -- Given the types and domain of the inputs, which boundaries are
+   not exercised by any current assertion? Consider null, empty, minimum and
+   maximum values, and the branch transitions visible in the method body.
+
+3. discriminative_strength -- Is any current assertion too weak to tell correct
+   behaviour apart from incorrect behaviour? An assertion that only checks that
+   a result is non-null, when the method promises a specific value, is an
+   example of a weak assertion.
+
+For every gap you find, propose ONE new JUnit 4 assertion that closes it. Write
+each assertion as a single Java statement, using only assertTrue, assertFalse or
+assertEquals, and calling the method under test by its class and method name
+exactly as the existing assertions do. Reason only from the source code and the
+assertions shown above. Do not propose an assertion that duplicates one that is
+already present.
+
+Answer with JSON matching the required schema. If the current assertions are
+already sufficient on all three dimensions, answer with an empty assessment
+list.

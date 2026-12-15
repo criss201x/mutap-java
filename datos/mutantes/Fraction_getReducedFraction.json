@@ -1,0 +1,428 @@
+{
+  "subject": "commons-lang_3_8_1",
+  "focal_class": "org.apache.commons.lang3.math.Fraction",
+  "focal_method": "getReducedFraction(int numerator, int denominator)",
+  "mutator_version": "v1",
+  "total_generated": 37,
+  "total_stillborn": 0,
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "ROR",
+      "line": 209,
+      "original": "denominator == 0",
+      "mutated": "denominator != 0",
+      "file": "mutant_m001.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator != 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m002",
+      "operator": "ROR",
+      "line": 209,
+      "original": "denominator == 0",
+      "mutated": "denominator < 0",
+      "file": "mutant_m002.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator < 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m003",
+      "operator": "ROR",
+      "line": 209,
+      "original": "denominator == 0",
+      "mutated": "denominator <= 0",
+      "file": "mutant_m003.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator <= 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m004",
+      "operator": "ROR",
+      "line": 209,
+      "original": "denominator == 0",
+      "mutated": "denominator > 0",
+      "file": "mutant_m004.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator > 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m005",
+      "operator": "ROR",
+      "line": 209,
+      "original": "denominator == 0",
+      "mutated": "denominator >= 0",
+      "file": "mutant_m005.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator >= 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m006",
+      "operator": "ROR",
+      "line": 212,
+      "original": "numerator == 0",
+      "mutated": "numerator != 0",
+      "file": "mutant_m006.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator != 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m007",
+      "operator": "ROR",
+      "line": 212,
+      "original": "numerator == 0",
+      "mutated": "numerator < 0",
+      "file": "mutant_m007.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator < 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m008",
+      "operator": "ROR",
+      "line": 212,
+      "original": "numerator == 0",
+      "mutated": "numerator <= 0",
+      "file": "mutant_m008.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator <= 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m009",
+      "operator": "ROR",
+      "line": 212,
+      "original": "numerator == 0",
+      "mutated": "numerator > 0",
+      "file": "mutant_m009.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator > 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m010",
+      "operator": "ROR",
+      "line": 212,
+      "original": "numerator == 0",
+      "mutated": "numerator >= 0",
+      "file": "mutant_m010.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator >= 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m011",
+      "operator": "LCR",
+      "line": 216,
+      "original": "denominator == Integer.MIN_VALUE && (numerator & 1) == 0",
+      "mutated": "denominator == Integer.MIN_VALUE || (numerator & 1) == 0",
+      "file": "mutant_m011.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE || (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m012",
+      "operator": "ROR",
+      "line": 216,
+      "original": "denominator == Integer.MIN_VALUE",
+      "mutated": "denominator != Integer.MIN_VALUE",
+      "file": "mutant_m012.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator != Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m013",
+      "operator": "ROR",
+      "line": 216,
+      "original": "denominator == Integer.MIN_VALUE",
+      "mutated": "denominator < Integer.MIN_VALUE",
+      "file": "mutant_m013.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator < Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m014",
+      "operator": "ROR",
+      "line": 216,
+      "original": "denominator == Integer.MIN_VALUE",
+      "mutated": "denominator <= Integer.MIN_VALUE",
+      "file": "mutant_m014.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator <= Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m015",
+      "operator": "ROR",
+      "line": 216,
+      "original": "denominator == Integer.MIN_VALUE",
+      "mutated": "denominator > Integer.MIN_VALUE",
+      "file": "mutant_m015.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator > Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m016",
+      "operator": "ROR",
+      "line": 216,
+      "original": "denominator == Integer.MIN_VALUE",
+      "mutated": "denominator >= Integer.MIN_VALUE",
+      "file": "mutant_m016.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator >= Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m017",
+      "operator": "ROR",
+      "line": 216,
+      "original": "(numerator & 1) == 0",
+      "mutated": "(numerator & 1) != 0",
+      "file": "mutant_m017.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) != 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m018",
+      "operator": "ROR",
+      "line": 216,
+      "original": "(numerator & 1) == 0",
+      "mutated": "(numerator & 1) < 0",
+      "file": "mutant_m018.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) < 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m019",
+      "operator": "ROR",
+      "line": 216,
+      "original": "(numerator & 1) == 0",
+      "mutated": "(numerator & 1) <= 0",
+      "file": "mutant_m019.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) <= 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m020",
+      "operator": "ROR",
+      "line": 216,
+      "original": "(numerator & 1) == 0",
+      "mutated": "(numerator & 1) > 0",
+      "file": "mutant_m020.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) > 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m021",
+      "operator": "ROR",
+      "line": 216,
+      "original": "(numerator & 1) == 0",
+      "mutated": "(numerator & 1) >= 0",
+      "file": "mutant_m021.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) >= 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m022",
+      "operator": "ROR",
+      "line": 220,
+      "original": "denominator < 0",
+      "mutated": "denominator == 0",
+      "file": "mutant_m022.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator == 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m023",
+      "operator": "ROR",
+      "line": 220,
+      "original": "denominator < 0",
+      "mutated": "denominator != 0",
+      "file": "mutant_m023.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator != 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m024",
+      "operator": "ROR",
+      "line": 220,
+      "original": "denominator < 0",
+      "mutated": "denominator <= 0",
+      "file": "mutant_m024.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator <= 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m025",
+      "operator": "ROR",
+      "line": 220,
+      "original": "denominator < 0",
+      "mutated": "denominator > 0",
+      "file": "mutant_m025.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator > 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m026",
+      "operator": "ROR",
+      "line": 220,
+      "original": "denominator < 0",
+      "mutated": "denominator >= 0",
+      "file": "mutant_m026.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator >= 0) {\n        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m027",
+      "operator": "LCR",
+      "line": 221,
+      "original": "numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE",
+      "mutated": "numerator == Integer.MIN_VALUE && denominator == Integer.MIN_VALUE",
+      "file": "mutant_m027.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE && denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m028",
+      "operator": "ROR",
+      "line": 221,
+      "original": "numerator == Integer.MIN_VALUE",
+      "mutated": "numerator != Integer.MIN_VALUE",
+      "file": "mutant_m028.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator != Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m029",
+      "operator": "ROR",
+      "line": 221,
+      "original": "numerator == Integer.MIN_VALUE",
+      "mutated": "numerator < Integer.MIN_VALUE",
+      "file": "mutant_m029.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator < Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m030",
+      "operator": "ROR",
+      "line": 221,
+      "original": "numerator == Integer.MIN_VALUE",
+      "mutated": "numerator <= Integer.MIN_VALUE",
+      "file": "mutant_m030.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator <= Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m031",
+      "operator": "ROR",
+      "line": 221,
+      "original": "numerator == Integer.MIN_VALUE",
+      "mutated": "numerator > Integer.MIN_VALUE",
+      "file": "mutant_m031.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator > Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m032",
+      "operator": "ROR",
+      "line": 221,
+      "original": "numerator == Integer.MIN_VALUE",
+      "mutated": "numerator >= Integer.MIN_VALUE",
+      "file": "mutant_m032.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator >= Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m033",
+      "operator": "ROR",
+      "line": 221,
+      "original": "denominator == Integer.MIN_VALUE",
+      "mutated": "denominator != Integer.MIN_VALUE",
+      "file": "mutant_m033.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator != Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m034",
+      "operator": "ROR",
+      "line": 221,
+      "original": "denominator == Integer.MIN_VALUE",
+      "mutated": "denominator < Integer.MIN_VALUE",
+      "file": "mutant_m034.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator < Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m035",
+      "operator": "ROR",
+      "line": 221,
+      "original": "denominator == Integer.MIN_VALUE",
+      "mutated": "denominator <= Integer.MIN_VALUE",
+      "file": "mutant_m035.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator <= Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m036",
+      "operator": "ROR",
+      "line": 221,
+      "original": "denominator == Integer.MIN_VALUE",
+      "mutated": "denominator > Integer.MIN_VALUE",
+      "file": "mutant_m036.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator > Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    },
+    {
+      "id": "m037",
+      "operator": "ROR",
+      "line": 221,
+      "original": "denominator == Integer.MIN_VALUE",
+      "mutated": "denominator >= Integer.MIN_VALUE",
+      "file": "mutant_m037.java",
+      "mutated_method_src": "/**\n * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts\n * of a fraction Y/Z.</p>\n *\n * <p>For example, if the input parameters represent 2/4, then the created\n * fraction will be 1/2.</p>\n *\n * <p>Any negative signs are resolved to be on the numerator.</p>\n *\n * @param numerator  the numerator, for example the three in 'three sevenths'\n * @param denominator  the denominator, for example the seven in 'three sevenths'\n * @return a new fraction instance, with the numerator and denominator reduced\n * @throws ArithmeticException if the denominator is <code>zero</code>\n */\npublic static Fraction getReducedFraction(int numerator, int denominator) {\n    if (denominator == 0) {\n        throw new ArithmeticException(\"The denominator must not be zero\");\n    }\n    if (numerator == 0) {\n        // normalize zero.\n        return ZERO;\n    }\n    // allow 2^k/-2^31 as a valid fraction (where k>0)\n    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {\n        numerator /= 2;\n        denominator /= 2;\n    }\n    if (denominator < 0) {\n        if (numerator == Integer.MIN_VALUE || denominator >= Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: can't negate\");\n        }\n        numerator = -numerator;\n        denominator = -denominator;\n    }\n    // simplify fraction.\n    final int gcd = greatestCommonDivisor(numerator, denominator);\n    numerator /= gcd;\n    denominator /= gcd;\n    return new Fraction(numerator, denominator);\n}",
+      "compiles": true
+    }
+  ],
+  "partition": {
+    "seed": 20260728,
+    "eval_fraction": 0.5,
+    "signal_ids": [
+      "m011",
+      "m001",
+      "m005",
+      "m004",
+      "m009",
+      "m010",
+      "m020",
+      "m015",
+      "m013",
+      "m017",
+      "m021",
+      "m025",
+      "m022",
+      "m024",
+      "m034",
+      "m030",
+      "m029",
+      "m036",
+      "m028"
+    ],
+    "eval_ids": [
+      "m027",
+      "m002",
+      "m003",
+      "m006",
+      "m007",
+      "m008",
+      "m014",
+      "m016",
+      "m018",
+      "m019",
+      "m012",
+      "m023",
+      "m026",
+      "m031",
+      "m032",
+      "m037",
+      "m035",
+      "m033"
+    ],
+    "n_signal": 19,
+    "n_eval": 18,
+    "partitionable": true
+  }
+}

@@ -1,0 +1,203 @@
+# Class under test
+package org.apache.commons.lang3;
+public class ArrayUtils {
+    // ... other members omitted ...
+}
+
+# Focal method
+/**
+ * <p>Inserts elements into an array at the given index (starting from zero).</p>
+ *
+ * <p>When an array is returned, it is always a new array.</p>
+ *
+ * <pre>
+ * ArrayUtils.insert(index, null, null)      = null
+ * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'
+ * ArrayUtils.insert(index, null, values)    = null
+ * </pre>
+ *
+ * @param index the position within {@code array} to insert the new values
+ * @param array the array to insert the values into, may be {@code null}
+ * @param values the new values to insert, may be {@code null}
+ * @return The new array.
+ * @throws IndexOutOfBoundsException if {@code array} is provided
+ * and either {@code index < 0} or {@code index > array.length}
+ * @since 3.6
+ */
+public static boolean[] insert(final int index, final boolean[] array, final boolean... values) {
+    if (array == null) {
+        return null;
+    }
+    if (values == null || values.length == 0) {
+        return clone(array);
+    }
+    if (index < 0 || index > array.length) {
+        throw new IndexOutOfBoundsException("Index: " + index + ", Length: " + array.length);
+    }
+    final boolean[] result = new boolean[array.length + values.length];
+    System.arraycopy(values, 0, result, index, values.length);
+    if (index > 0) {
+        System.arraycopy(array, 0, result, 0, index);
+    }
+    if (index < array.length) {
+        System.arraycopy(array, index, result, index + values.length, array.length - index);
+    }
+    return result;
+}
+
+# Current test method
+@Test
+public void test_round_0() {
+    // Test inserting into a non-null array at various positions
+    boolean[] originalArray = {true, false, true};
+    boolean[] valuesToInsert = {false, true};
+
+    // Insert at the beginning
+    boolean[] result1 = ArrayUtils.insert(0, originalArray, valuesToInsert);
+    assertEquals("Result should have 5 elements", 5, result1.length);
+    assertTrue("First element should be false", !result1[0]);
+    assertTrue("Second element should be true", result1[1]);
+
+    // Insert in the middle
+    boolean[] result2 = ArrayUtils.insert(2, originalArray, valuesToInsert);
+    assertEquals("Result should have 5 elements", 5, result2.length);
+    assertTrue("Third element should be false", !result2[2]);
+    assertTrue("Fourth element should be true", result2[3]);
+
+    // Insert at the end
+    boolean[] result3 = ArrayUtils.insert(3, originalArray, valuesToInsert);
+    assertEquals("Result should have 5 elements", 5, result3.length);
+    assertTrue("Fourth element should be false", !result3[3]);
+    assertTrue("Fifth element should be true", result3[4]);
+
+    // Test inserting into a null array
+    boolean[] result4 = ArrayUtils.insert(0, null, valuesToInsert);
+    assertNull("Result should be null when original array is null", result4);
+
+    // Test inserting null values into a non-null array
+    boolean[] result5 = ArrayUtils.insert(1, originalArray, (boolean[]) null);
+    assertArrayEquals("Result should be a clone of the original array", originalArray, result5);
+
+    // Test inserting into an empty array
+    boolean[] emptyArray = {};
+    boolean[] result6 = ArrayUtils.insert(0, emptyArray, valuesToInsert);
+    assertEquals("Result should have 2 elements", 2, result6.length);
+    assertTrue("First element should be false", !result6[0]);
+    assertTrue("Second element should be true", result6[1]);
+
+    // Test inserting into a non-null array with no new values
+    boolean[] result7 = ArrayUtils.insert(1, originalArray, new boolean[]{});
+    assertArrayEquals("Result should be a clone of the original array", originalArray, result7);
+
+    // Test boundary conditions for index
+    try {
+        ArrayUtils.insert(-1, originalArray, valuesToInsert);
+        fail("Expected IndexOutOfBoundsException for negative index");
+    } catch (IndexOutOfBoundsException e) {
+        assertEquals("Exception message should match expected", "Index: -1, Length: 3", e.getMessage());
+    }
+
+    try {
+        ArrayUtils.insert(4, originalArray, valuesToInsert);
+        fail("Expected IndexOutOfBoundsException for index greater than array length");
+    } catch (IndexOutOfBoundsException e) {
+        assertEquals("Exception message should match expected", "Index: 4, Length: 3", e.getMessage());
+    }
+}
+
+
+@Test
+public void test_round_1() {
+    boolean[] originalArray = {true, false, true};
+    boolean[] emptyValues = {};
+
+    // Insert with an empty values array at various positions
+    boolean[] result1 = ArrayUtils.insert(0, originalArray, emptyValues);
+    assertArrayEquals("Result should be a clone of the original array", originalArray, result1);
+
+    boolean[] result2 = ArrayUtils.insert(1, originalArray, emptyValues);
+    assertArrayEquals("Result should be a clone of the original array", originalArray, result2);
+
+    boolean[] result3 = ArrayUtils.insert(2, originalArray, emptyValues);
+    assertArrayEquals("Result should be a clone of the original array", originalArray, result3);
+
+    boolean[] result4 = ArrayUtils.insert(3, originalArray, emptyValues);
+    assertArrayEquals("Result should be a clone of the original array", originalArray, result4);
+}
+
+
+@Test
+public void test_round_2() {
+    boolean[] originalArray = {true, false, true};
+    boolean[] valuesToInsert = {false, true};
+
+    // Insert at the beginning with non-empty values
+    boolean[] result1 = ArrayUtils.insert(0, originalArray, valuesToInsert);
+    assertEquals("Result should have 5 elements", 5, result1.length);
+    assertTrue("First element should be false", !result1[0]);
+    assertTrue("Second element should be true", result1[1]);
+
+    // Verify that the rest of the array is correctly shifted
+    assertTrue("Third element should be true", result1[2]);
+    assertTrue("Fourth element should be false", !result1[3]);
+    assertTrue("Fifth element should be true", result1[4]);
+}
+
+
+@Test
+public void test_round_3() {
+    boolean[] originalArray = {true, false, true};
+    boolean[] valuesToInsert = {false, true};
+
+    try {
+        ArrayUtils.insert(-1, originalArray, valuesToInsert);
+        fail("Expected IndexOutOfBoundsException for negative index");
+    } catch (IndexOutOfBoundsException e) {
+        assertEquals("Exception message should match expected", "Index: -1, Length: 3", e.getMessage());
+    }
+}
+
+# Instruction
+The previous test method cannot detect the change in the following code snippet (a mutated version of the focal method):
+```java
+/**
+ * <p>Inserts elements into an array at the given index (starting from zero).</p>
+ *
+ * <p>When an array is returned, it is always a new array.</p>
+ *
+ * <pre>
+ * ArrayUtils.insert(index, null, null)      = null
+ * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'
+ * ArrayUtils.insert(index, null, values)    = null
+ * </pre>
+ *
+ * @param index the position within {@code array} to insert the new values
+ * @param array the array to insert the values into, may be {@code null}
+ * @param values the new values to insert, may be {@code null}
+ * @return The new array.
+ * @throws IndexOutOfBoundsException if {@code array} is provided
+ * and either {@code index < 0} or {@code index > array.length}
+ * @since 3.6
+ */
+public static boolean[] insert(final int index, final boolean[] array, final boolean... values) {
+    if (array == null) {
+        return null;
+    }
+    if (values == null || values.length == 0) {
+        return clone(array);
+    }
+    if (index < 0 || index > array.length) {
+        throw new IndexOutOfBoundsException("Index: " + index + ", Length: " + array.length);
+    }
+    final boolean[] result = new boolean[array.length + values.length];
+    System.arraycopy(values, 0, result, index, values.length);
+    if (index > 0) {
+        System.arraycopy(array, 0, result, 0, index);
+    }
+    if (index != array.length) {
+        System.arraycopy(array, index, result, index + values.length, array.length - index);
+    }
+    return result;
+}
+```
+Generate a NEW JUnit 4 test method that detects the fault: it must fail on the mutated version and pass on the original focal method. Use only JUnit 4 assertions (assertTrue/assertFalse/assertEquals). Return only the test method body (a single @Test method), enclosed in ``` ```.

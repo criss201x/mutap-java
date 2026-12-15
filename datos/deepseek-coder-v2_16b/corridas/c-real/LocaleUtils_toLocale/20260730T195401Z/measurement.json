@@ -1,0 +1,34 @@
+{
+  "ms": 1.0,
+  "ms_unfiltered": null,
+  "per_mutant": {
+    "m001": "PROBLEMATIC",
+    "m007": "KILLED",
+    "m010": "PROBLEMATIC",
+    "m011": "PROBLEMATIC",
+    "m012": "KILLED",
+    "m013": "KILLED",
+    "m017": "KILLED",
+    "m019": "KILLED",
+    "m024": "KILLED",
+    "m025": "KILLED",
+    "m026": "KILLED",
+    "m028": "KILLED",
+    "m031": "KILLED",
+    "m033": "KILLED",
+    "m034": "KILLED",
+    "m035": "KILLED",
+    "m037": "KILLED"
+  },
+  "validity": {
+    "compiled": true,
+    "valid_methods": [
+      "test_critic_round_1"
+    ],
+    "invalid_methods": [
+      "test_round_0"
+    ],
+    "violation_rate": 0.5,
+    "infra_error": null
+  }
+}

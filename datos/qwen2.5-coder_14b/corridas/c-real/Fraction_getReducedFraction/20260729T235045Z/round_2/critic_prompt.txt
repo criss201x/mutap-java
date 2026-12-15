@@ -1,0 +1,110 @@
+# Method under test
+getReducedFraction(int numerator, int denominator)
+
+/**
+ * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts
+ * of a fraction Y/Z.</p>
+ *
+ * <p>For example, if the input parameters represent 2/4, then the created
+ * fraction will be 1/2.</p>
+ *
+ * <p>Any negative signs are resolved to be on the numerator.</p>
+ *
+ * @param numerator  the numerator, for example the three in 'three sevenths'
+ * @param denominator  the denominator, for example the seven in 'three sevenths'
+ * @return a new fraction instance, with the numerator and denominator reduced
+ * @throws ArithmeticException if the denominator is <code>zero</code>
+ */
+public static Fraction getReducedFraction(int numerator, int denominator) {
+    if (denominator == 0) {
+        throw new ArithmeticException("The denominator must not be zero");
+    }
+    if (numerator == 0) {
+        // normalize zero.
+        return ZERO;
+    }
+    // allow 2^k/-2^31 as a valid fraction (where k>0)
+    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {
+        numerator /= 2;
+        denominator /= 2;
+    }
+    if (denominator < 0) {
+        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {
+            throw new ArithmeticException("overflow: can't negate");
+        }
+        numerator = -numerator;
+        denominator = -denominator;
+    }
+    // simplify fraction.
+    final int gcd = greatestCommonDivisor(numerator, denominator);
+    numerator /= gcd;
+    denominator /= gcd;
+    return new Fraction(numerator, denominator);
+}
+
+# Current test assertions
+@Test
+public void test_round_0() {
+    // Test with positive numbers
+    assertEquals(Fraction.getReducedFraction(1, 2), Fraction.getReducedFraction(2, 4));
+    
+    // Test with negative numerator and denominator
+    assertEquals(Fraction.getReducedFraction(-1, 2), Fraction.getReducedFraction(-2, 4));
+    assertEquals(Fraction.getReducedFraction(1, -2), Fraction.getReducedFraction(2, -4));
+    assertEquals(Fraction.getReducedFraction(-1, -2), Fraction.getReducedFraction(-2, -4));
+    
+    // Test with zero numerator
+    assertEquals(Fraction.ZERO, Fraction.getReducedFraction(0, 5));
+    
+    // Test with negative denominator and special case of Integer.MIN_VALUE
+    try {
+        Fraction.getReducedFraction(Integer.MIN_VALUE, -1);
+        fail("Expected ArithmeticException for overflow");
+    } catch (ArithmeticException e) {
+        assertEquals("overflow: can't negate", e.getMessage());
+    }
+    
+    // Test with zero denominator
+    try {
+        Fraction.getReducedFraction(5, 0);
+        fail("Expected ArithmeticException for zero denominator");
+    } catch (ArithmeticException e) {
+        assertEquals("The denominator must not be zero", e.getMessage());
+    }
+}
+
+
+@Test
+public void test_critic_round_1() {
+    assertEquals(Fraction.getReducedFraction(1, 2), Fraction.getReducedFraction(-2, -4));
+    try { Fraction.getReducedFraction(0, 0); fail("Expected ArithmeticException for zero denominator"); } catch (ArithmeticException e) { assertEquals("The denominator must not be zero", e.getMessage()); };
+}
+
+# Instruction
+You are reviewing the test assertions above for SUFFICIENCY, by reasoning about
+what the method under test is supposed to do. Judge the assertions on exactly
+three dimensions:
+
+1. postcondition -- What observable effects does this method promise, judging
+   from its signature, its name, its documentation if any, and its code? Which
+   of those promised effects is no current assertion checking at all?
+
+2. edge_case -- Given the types and domain of the inputs, which boundaries are
+   not exercised by any current assertion? Consider null, empty, minimum and
+   maximum values, and the branch transitions visible in the method body.
+
+3. discriminative_strength -- Is any current assertion too weak to tell correct
+   behaviour apart from incorrect behaviour? An assertion that only checks that
+   a result is non-null, when the method promises a specific value, is an
+   example of a weak assertion.
+
+For every gap you find, propose ONE new JUnit 4 assertion that closes it. Write
+each assertion as a single Java statement, using only assertTrue, assertFalse or
+assertEquals, and calling the method under test by its class and method name
+exactly as the existing assertions do. Reason only from the source code and the
+assertions shown above. Do not propose an assertion that duplicates one that is
+already present.
+
+Answer with JSON matching the required schema. If the current assertions are
+already sufficient on all three dimensions, answer with an empty assessment
+list.

@@ -1,0 +1,1 @@
+{"round": 0, "mutant_used": null, "mutant_mutation": null, "aut_valid": true, "compile_error": null, "repairs": {"KEEP": 2, "DISCARD": 3}, "newly_killed": [], "killed": [], "survived": [], "problematic": ["m006", "m008", "m009", "m014", "m015", "m016", "m018", "m020", "m021", "m022", "m023", "m027", "m029", "m030", "m032", "m036", "m038"], "ms": null}

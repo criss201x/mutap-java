@@ -1,0 +1,340 @@
+{
+  "subject": "commons-lang_3_8_1",
+  "focal_class": "org.apache.commons.lang3.ArrayUtils",
+  "focal_method": "insert(int index, boolean[] array, boolean values)",
+  "mutator_version": "v1",
+  "total_generated": 37,
+  "total_stillborn": 8,
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "ROR",
+      "line": 8080,
+      "original": "array == null",
+      "mutated": "array != null",
+      "file": "mutant_m001.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array != null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m006",
+      "operator": "LCR",
+      "line": 8083,
+      "original": "values == null || values.length == 0",
+      "mutated": "values == null && values.length == 0",
+      "file": "mutant_m006.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null && values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m007",
+      "operator": "ROR",
+      "line": 8083,
+      "original": "values == null",
+      "mutated": "values != null",
+      "file": "mutant_m007.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values != null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m012",
+      "operator": "ROR",
+      "line": 8083,
+      "original": "values.length == 0",
+      "mutated": "values.length != 0",
+      "file": "mutant_m012.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length != 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m013",
+      "operator": "ROR",
+      "line": 8083,
+      "original": "values.length == 0",
+      "mutated": "values.length < 0",
+      "file": "mutant_m013.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length < 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m014",
+      "operator": "ROR",
+      "line": 8083,
+      "original": "values.length == 0",
+      "mutated": "values.length <= 0",
+      "file": "mutant_m014.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length <= 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m015",
+      "operator": "ROR",
+      "line": 8083,
+      "original": "values.length == 0",
+      "mutated": "values.length > 0",
+      "file": "mutant_m015.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length > 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m016",
+      "operator": "ROR",
+      "line": 8083,
+      "original": "values.length == 0",
+      "mutated": "values.length >= 0",
+      "file": "mutant_m016.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length >= 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m017",
+      "operator": "LCR",
+      "line": 8086,
+      "original": "index < 0 || index > array.length",
+      "mutated": "index < 0 && index > array.length",
+      "file": "mutant_m017.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 && index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m018",
+      "operator": "ROR",
+      "line": 8086,
+      "original": "index < 0",
+      "mutated": "index == 0",
+      "file": "mutant_m018.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index == 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m019",
+      "operator": "ROR",
+      "line": 8086,
+      "original": "index < 0",
+      "mutated": "index != 0",
+      "file": "mutant_m019.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index != 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m020",
+      "operator": "ROR",
+      "line": 8086,
+      "original": "index < 0",
+      "mutated": "index <= 0",
+      "file": "mutant_m020.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index <= 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m021",
+      "operator": "ROR",
+      "line": 8086,
+      "original": "index < 0",
+      "mutated": "index > 0",
+      "file": "mutant_m021.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index > 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m022",
+      "operator": "ROR",
+      "line": 8086,
+      "original": "index < 0",
+      "mutated": "index >= 0",
+      "file": "mutant_m022.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index >= 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m023",
+      "operator": "ROR",
+      "line": 8086,
+      "original": "index > array.length",
+      "mutated": "index == array.length",
+      "file": "mutant_m023.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index == array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m024",
+      "operator": "ROR",
+      "line": 8086,
+      "original": "index > array.length",
+      "mutated": "index != array.length",
+      "file": "mutant_m024.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index != array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m025",
+      "operator": "ROR",
+      "line": 8086,
+      "original": "index > array.length",
+      "mutated": "index < array.length",
+      "file": "mutant_m025.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index < array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m026",
+      "operator": "ROR",
+      "line": 8086,
+      "original": "index > array.length",
+      "mutated": "index <= array.length",
+      "file": "mutant_m026.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index <= array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m027",
+      "operator": "ROR",
+      "line": 8086,
+      "original": "index > array.length",
+      "mutated": "index >= array.length",
+      "file": "mutant_m027.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index >= array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m028",
+      "operator": "ROR",
+      "line": 8093,
+      "original": "index > 0",
+      "mutated": "index == 0",
+      "file": "mutant_m028.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index == 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m029",
+      "operator": "ROR",
+      "line": 8093,
+      "original": "index > 0",
+      "mutated": "index != 0",
+      "file": "mutant_m029.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index != 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m030",
+      "operator": "ROR",
+      "line": 8093,
+      "original": "index > 0",
+      "mutated": "index < 0",
+      "file": "mutant_m030.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index < 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m031",
+      "operator": "ROR",
+      "line": 8093,
+      "original": "index > 0",
+      "mutated": "index <= 0",
+      "file": "mutant_m031.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index <= 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m032",
+      "operator": "ROR",
+      "line": 8093,
+      "original": "index > 0",
+      "mutated": "index >= 0",
+      "file": "mutant_m032.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index >= 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index < array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m033",
+      "operator": "ROR",
+      "line": 8096,
+      "original": "index < array.length",
+      "mutated": "index == array.length",
+      "file": "mutant_m033.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index == array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m034",
+      "operator": "ROR",
+      "line": 8096,
+      "original": "index < array.length",
+      "mutated": "index != array.length",
+      "file": "mutant_m034.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index != array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m035",
+      "operator": "ROR",
+      "line": 8096,
+      "original": "index < array.length",
+      "mutated": "index <= array.length",
+      "file": "mutant_m035.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index <= array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m036",
+      "operator": "ROR",
+      "line": 8096,
+      "original": "index < array.length",
+      "mutated": "index > array.length",
+      "file": "mutant_m036.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index > array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m037",
+      "operator": "ROR",
+      "line": 8096,
+      "original": "index < array.length",
+      "mutated": "index >= array.length",
+      "file": "mutant_m037.java",
+      "mutated_method_src": "/**\n * <p>Inserts elements into an array at the given index (starting from zero).</p>\n *\n * <p>When an array is returned, it is always a new array.</p>\n *\n * <pre>\n * ArrayUtils.insert(index, null, null)      = null\n * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'\n * ArrayUtils.insert(index, null, values)    = null\n * </pre>\n *\n * @param index the position within {@code array} to insert the new values\n * @param array the array to insert the values into, may be {@code null}\n * @param values the new values to insert, may be {@code null}\n * @return The new array.\n * @throws IndexOutOfBoundsException if {@code array} is provided\n * and either {@code index < 0} or {@code index > array.length}\n * @since 3.6\n */\npublic static boolean[] insert(final int index, final boolean[] array, final boolean... values) {\n    if (array == null) {\n        return null;\n    }\n    if (values == null || values.length == 0) {\n        return clone(array);\n    }\n    if (index < 0 || index > array.length) {\n        throw new IndexOutOfBoundsException(\"Index: \" + index + \", Length: \" + array.length);\n    }\n    final boolean[] result = new boolean[array.length + values.length];\n    System.arraycopy(values, 0, result, index, values.length);\n    if (index > 0) {\n        System.arraycopy(array, 0, result, 0, index);\n    }\n    if (index >= array.length) {\n        System.arraycopy(array, index, result, index + values.length, array.length - index);\n    }\n    return result;\n}",
+      "compiles": true
+    }
+  ],
+  "partition": {
+    "seed": 20260728,
+    "eval_fraction": 0.5,
+    "signal_ids": [
+      "m006",
+      "m001",
+      "m007",
+      "m016",
+      "m014",
+      "m020",
+      "m022",
+      "m026",
+      "m025",
+      "m027",
+      "m030",
+      "m029",
+      "m037",
+      "m034",
+      "m033"
+    ],
+    "eval_ids": [
+      "m017",
+      "m012",
+      "m015",
+      "m013",
+      "m019",
+      "m024",
+      "m023",
+      "m021",
+      "m018",
+      "m031",
+      "m032",
+      "m028",
+      "m036",
+      "m035"
+    ],
+    "n_signal": 15,
+    "n_eval": 14,
+    "partitionable": true
+  }
+}

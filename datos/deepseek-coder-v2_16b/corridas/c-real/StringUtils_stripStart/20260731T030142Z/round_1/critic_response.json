@@ -1,0 +1,19 @@
+{
+  "assessment": [
+    {
+      "dimension": "postcondition",
+      "issue": "The method does not check if stripChars is a non-empty string and returns the original string in that case.",
+      "new_or_revised_assertion": "assertEquals(\"abc\", StringUtils.stripStart(\"  abc\", \" \"));"
+    },
+    {
+      "dimension": "edge_case",
+      "issue": "The current assertions do not test the method with a non-null, non-empty stripChars that is not just whitespace.",
+      "new_or_revised_assertion": "assertEquals(\"abc\", StringUtils.stripStart(\"yxabc  \", \"xyz\"));"
+    },
+    {
+      "dimension": "discriminative_strength",
+      "issue": "The assertion that checks if the result is non-null does not provide discriminative strength as it only ensures a non-null result, which is expected.",
+      "new_or_revised_assertion": "assertEquals(\"abc\", StringUtils.stripStart(\"yxabc  \", \"xyz\"));"
+    }
+  ]
+}

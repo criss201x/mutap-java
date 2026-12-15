@@ -1,0 +1,19 @@
+{
+  "assessment": [
+    {
+      "dimension": "postcondition",
+      "issue": "The method does not explicitly promise that it will return a string with leading whitespace removed if the stripChars is null or an empty string.",
+      "new_or_revised_assertion": "assertEquals(\"abc\", StringUtils.stripStart(\"  abc\", \" \"));"
+    },
+    {
+      "dimension": "edge_case",
+      "issue": "The current assertions do not test the case where stripChars is null or an empty string.",
+      "new_or_revised_assertion": "assertEquals(\"abc\", StringUtils.stripStart(null, null));"
+    },
+    {
+      "dimension": "discriminative_strength",
+      "issue": "The assertion for checking the behavior when stripChars is null or an empty string (test_critic_round_1) does not provide enough discriminative strength to distinguish between correct and incorrect behavior.",
+      "new_or_revised_assertion": "assertEquals(\"abc\", StringUtils.stripStart(null, null));"
+    }
+  ]
+}

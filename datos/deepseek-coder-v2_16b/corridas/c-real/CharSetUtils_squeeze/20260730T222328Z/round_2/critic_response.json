@@ -1,0 +1,19 @@
+{
+  "assessment": [
+    {
+      "dimension": "postcondition",
+      "issue": "The method promises to return null if the input string is null and a modified version of the string based on the character set if not, but does not check for non-empty strings with characters in the set resulting in no observable effect.",
+      "new_or_revised_assertion": "assertEquals(\"\", CharSetUtils.squeeze(\"\", \"k-p\"));"
+    },
+    {
+      "dimension": "edge_case",
+      "issue": "The current assertions do not cover the case where both the input string and the character set are null, which is an edge case.",
+      "new_or_revised_assertion": "assertNull(CharSetUtils.squeeze(null, \"k-p\"));"
+    },
+    {
+      "dimension": "discriminative_strength",
+      "issue": "The assertion that checks for non-null results when the method promises a specific value (like checking against an empty string) does not provide enough discriminative strength to distinguish between correct and incorrect behavior.",
+      "new_or_revised_assertion": "assertEquals(\"hello\", CharSetUtils.squeeze(\"hello\", \"a-e\"));"
+    }
+  ]
+}

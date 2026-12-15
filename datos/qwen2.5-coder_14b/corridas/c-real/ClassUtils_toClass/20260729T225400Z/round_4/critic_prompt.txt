@@ -1,0 +1,95 @@
+# Method under test
+toClass(Object array)
+
+/**
+ * <p>Converts an array of {@code Object} in to an array of {@code Class} objects.
+ * If any of these objects is null, a null element will be inserted into the array.</p>
+ *
+ * <p>This method returns {@code null} for a {@code null} input array.</p>
+ *
+ * @param array an {@code Object} array
+ * @return a {@code Class} array, {@code null} if null array input
+ * @since 2.4
+ */
+public static Class<?>[] toClass(final Object... array) {
+    if (array == null) {
+        return null;
+    } else if (array.length == 0) {
+        return ArrayUtils.EMPTY_CLASS_ARRAY;
+    }
+    final Class<?>[] classes = new Class[array.length];
+    for (int i = 0; i < array.length; i++) {
+        classes[i] = array[i] == null ? null : array[i].getClass();
+    }
+    return classes;
+}
+
+# Current test assertions
+@Test
+public void test_round_0() {
+    // Test with null input
+    assertNull(ClassUtils.toClass((Object[]) null));
+
+    // Test with empty array
+    assertArrayEquals(ArrayUtils.EMPTY_CLASS_ARRAY, ClassUtils.toClass());
+
+    // Test with non-null elements
+    Object[] objects = { "string", 123, new ArrayList<>() };
+    Class<?>[] expectedClasses = { String.class, Integer.class, ArrayList.class };
+    assertArrayEquals(expectedClasses, ClassUtils.toClass(objects));
+
+    // Test with null elements
+    objects = new Object[] { null, "string", null };
+    expectedClasses = new Class<?>[] { null, String.class, null };
+    assertArrayEquals(expectedClasses, ClassUtils.toClass(objects));
+}
+
+
+@Test
+public void test_critic_round_1() {
+    assertEquals(3, ClassUtils.toClass(new Object[] { "string", 123, new ArrayList<>() }).length);
+    assertArrayEquals(new Class<?>[] { null, null }, ClassUtils.toClass(new Object[] { null, null }));
+    assertEquals(String.class, ClassUtils.toClass(new Object[] { "string" })[0]);
+}
+
+
+@Test
+public void test_critic_round_2() {
+    assertArrayEquals(new Class<?>[] { null }, ClassUtils.toClass(new Object[] { null }));
+    assertArrayEquals(ArrayUtils.EMPTY_CLASS_ARRAY, ClassUtils.toClass());
+}
+
+
+@Test
+public void test_critic_round_3() {
+    assertEquals(1, ClassUtils.toClass(new Object[] { "string" }).length);
+}
+
+# Instruction
+You are reviewing the test assertions above for SUFFICIENCY, by reasoning about
+what the method under test is supposed to do. Judge the assertions on exactly
+three dimensions:
+
+1. postcondition -- What observable effects does this method promise, judging
+   from its signature, its name, its documentation if any, and its code? Which
+   of those promised effects is no current assertion checking at all?
+
+2. edge_case -- Given the types and domain of the inputs, which boundaries are
+   not exercised by any current assertion? Consider null, empty, minimum and
+   maximum values, and the branch transitions visible in the method body.
+
+3. discriminative_strength -- Is any current assertion too weak to tell correct
+   behaviour apart from incorrect behaviour? An assertion that only checks that
+   a result is non-null, when the method promises a specific value, is an
+   example of a weak assertion.
+
+For every gap you find, propose ONE new JUnit 4 assertion that closes it. Write
+each assertion as a single Java statement, using only assertTrue, assertFalse or
+assertEquals, and calling the method under test by its class and method name
+exactly as the existing assertions do. Reason only from the source code and the
+assertions shown above. Do not propose an assertion that duplicates one that is
+already present.
+
+Answer with JSON matching the required schema. If the current assertions are
+already sufficient on all three dimensions, answer with an empty assessment
+list.

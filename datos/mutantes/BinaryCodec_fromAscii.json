@@ -1,0 +1,285 @@
+{
+  "subject": "commons-codec_1_11",
+  "focal_class": "org.apache.commons.codec.binary.BinaryCodec",
+  "focal_method": "fromAscii(char[] ascii)",
+  "mutator_version": "v1",
+  "total_generated": 28,
+  "total_stillborn": 4,
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "LCR",
+      "line": 172,
+      "original": "ascii == null || ascii.length == 0",
+      "mutated": "ascii == null && ascii.length == 0",
+      "file": "mutant_m001.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null && ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m002",
+      "operator": "ROR",
+      "line": 172,
+      "original": "ascii == null",
+      "mutated": "ascii != null",
+      "file": "mutant_m002.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii != null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m007",
+      "operator": "ROR",
+      "line": 172,
+      "original": "ascii.length == 0",
+      "mutated": "ascii.length != 0",
+      "file": "mutant_m007.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length != 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m008",
+      "operator": "ROR",
+      "line": 172,
+      "original": "ascii.length == 0",
+      "mutated": "ascii.length < 0",
+      "file": "mutant_m008.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length < 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m009",
+      "operator": "ROR",
+      "line": 172,
+      "original": "ascii.length == 0",
+      "mutated": "ascii.length <= 0",
+      "file": "mutant_m009.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length <= 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m010",
+      "operator": "ROR",
+      "line": 172,
+      "original": "ascii.length == 0",
+      "mutated": "ascii.length > 0",
+      "file": "mutant_m010.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length > 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m011",
+      "operator": "ROR",
+      "line": 172,
+      "original": "ascii.length == 0",
+      "mutated": "ascii.length >= 0",
+      "file": "mutant_m011.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length >= 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m012",
+      "operator": "ROR",
+      "line": 181,
+      "original": "ii < l_raw.length",
+      "mutated": "ii == l_raw.length",
+      "file": "mutant_m012.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii == l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m013",
+      "operator": "ROR",
+      "line": 181,
+      "original": "ii < l_raw.length",
+      "mutated": "ii != l_raw.length",
+      "file": "mutant_m013.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii != l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m014",
+      "operator": "ROR",
+      "line": 181,
+      "original": "ii < l_raw.length",
+      "mutated": "ii <= l_raw.length",
+      "file": "mutant_m014.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii <= l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m015",
+      "operator": "ROR",
+      "line": 181,
+      "original": "ii < l_raw.length",
+      "mutated": "ii > l_raw.length",
+      "file": "mutant_m015.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii > l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m016",
+      "operator": "ROR",
+      "line": 181,
+      "original": "ii < l_raw.length",
+      "mutated": "ii >= l_raw.length",
+      "file": "mutant_m016.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii >= l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m017",
+      "operator": "ROR",
+      "line": 182,
+      "original": "bits < BITS.length",
+      "mutated": "bits == BITS.length",
+      "file": "mutant_m017.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits == BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m018",
+      "operator": "ROR",
+      "line": 182,
+      "original": "bits < BITS.length",
+      "mutated": "bits != BITS.length",
+      "file": "mutant_m018.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits != BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m019",
+      "operator": "ROR",
+      "line": 182,
+      "original": "bits < BITS.length",
+      "mutated": "bits <= BITS.length",
+      "file": "mutant_m019.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits <= BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m020",
+      "operator": "ROR",
+      "line": 182,
+      "original": "bits < BITS.length",
+      "mutated": "bits > BITS.length",
+      "file": "mutant_m020.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits > BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m021",
+      "operator": "ROR",
+      "line": 182,
+      "original": "bits < BITS.length",
+      "mutated": "bits >= BITS.length",
+      "file": "mutant_m021.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits >= BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m022",
+      "operator": "ROR",
+      "line": 183,
+      "original": "ascii[jj - bits] == '1'",
+      "mutated": "ascii[jj - bits] != '1'",
+      "file": "mutant_m022.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] != '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m023",
+      "operator": "ROR",
+      "line": 183,
+      "original": "ascii[jj - bits] == '1'",
+      "mutated": "ascii[jj - bits] < '1'",
+      "file": "mutant_m023.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] < '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m024",
+      "operator": "ROR",
+      "line": 183,
+      "original": "ascii[jj - bits] == '1'",
+      "mutated": "ascii[jj - bits] <= '1'",
+      "file": "mutant_m024.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] <= '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m025",
+      "operator": "ROR",
+      "line": 183,
+      "original": "ascii[jj - bits] == '1'",
+      "mutated": "ascii[jj - bits] > '1'",
+      "file": "mutant_m025.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] > '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m026",
+      "operator": "ROR",
+      "line": 183,
+      "original": "ascii[jj - bits] == '1'",
+      "mutated": "ascii[jj - bits] >= '1'",
+      "file": "mutant_m026.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] >= '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m027",
+      "operator": "INC",
+      "line": 181,
+      "original": "ii++",
+      "mutated": "ii--",
+      "file": "mutant_m027.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii--, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; ++bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m028",
+      "operator": "INC",
+      "line": 182,
+      "original": "++bits",
+      "mutated": "--bits",
+      "file": "mutant_m028.java",
+      "mutated_method_src": "// ------------------------------------------------------------------------\n// \n// static codec operations\n// \n// ------------------------------------------------------------------------\n/**\n * Decodes a char array where each char represents an ASCII '0' or '1'.\n *\n * @param ascii\n *                  each char represents an ASCII '0' or '1'\n * @return the raw encoded binary where each bit corresponds to a char in the char array argument\n */\npublic static byte[] fromAscii(final char[] ascii) {\n    if (ascii == null || ascii.length == 0) {\n        return EMPTY_BYTE_ARRAY;\n    }\n    // get length/8 times bytes with 3 bit shifts to the right of the length\n    final byte[] l_raw = new byte[ascii.length >> 3];\n    /*\n         * We decr index jj by 8 as we go along to not recompute indices using multiplication every time inside the\n         * loop.\n         */\n    for (int ii = 0, jj = ascii.length - 1; ii < l_raw.length; ii++, jj -= 8) {\n        for (int bits = 0; bits < BITS.length; --bits) {\n            if (ascii[jj - bits] == '1') {\n                l_raw[ii] |= BITS[bits];\n            }\n        }\n    }\n    return l_raw;\n}",
+      "compiles": true
+    }
+  ],
+  "partition": {
+    "seed": 20260728,
+    "eval_fraction": 0.5,
+    "signal_ids": [
+      "m027",
+      "m001",
+      "m002",
+      "m011",
+      "m009",
+      "m015",
+      "m016",
+      "m017",
+      "m019",
+      "m021",
+      "m023",
+      "m022"
+    ],
+    "eval_ids": [
+      "m028",
+      "m007",
+      "m010",
+      "m008",
+      "m012",
+      "m013",
+      "m014",
+      "m020",
+      "m018",
+      "m024",
+      "m026",
+      "m025"
+    ],
+    "n_signal": 12,
+    "n_eval": 12,
+    "partitionable": true
+  }
+}

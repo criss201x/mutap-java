@@ -1,0 +1,62 @@
+# Class under test
+package org.apache.commons.lang3;
+public class CharSetUtils {
+    // ... other members omitted ...
+}
+
+# Focal method
+// Squeeze
+// -----------------------------------------------------------------------
+/**
+ * <p>Squeezes any repetitions of a character that is mentioned in the
+ * supplied set.</p>
+ *
+ * <pre>
+ * CharSetUtils.squeeze(null, *)        = null
+ * CharSetUtils.squeeze("", *)          = ""
+ * CharSetUtils.squeeze(*, null)        = *
+ * CharSetUtils.squeeze(*, "")          = *
+ * CharSetUtils.squeeze("hello", "k-p") = "helo"
+ * CharSetUtils.squeeze("hello", "a-e") = "hello"
+ * </pre>
+ *
+ * @see CharSet#getInstance(java.lang.String...) for set-syntax.
+ * @param str  the string to squeeze, may be null
+ * @param set  the character set to use for manipulation, may be null
+ * @return the modified String, {@code null} if null string input
+ */
+public static String squeeze(final String str, final String... set) {
+    if (StringUtils.isEmpty(str) || deepEmpty(set)) {
+        return str;
+    }
+    final CharSet chars = CharSet.getInstance(set);
+    final StringBuilder buffer = new StringBuilder(str.length());
+    final char[] chrs = str.toCharArray();
+    final int sz = chrs.length;
+    char lastChar = chrs[0];
+    char ch = ' ';
+    Character inChars = null;
+    Character notInChars = null;
+    buffer.append(lastChar);
+    for (int i = 1; i < sz; i++) {
+        ch = chrs[i];
+        if (ch == lastChar) {
+            if (inChars != null && ch == inChars) {
+                continue;
+            }
+            if (notInChars == null || ch != notInChars) {
+                if (chars.contains(ch)) {
+                    inChars = ch;
+                    continue;
+                }
+                notInChars = ch;
+            }
+        }
+        buffer.append(ch);
+        lastChar = ch;
+    }
+    return buffer.toString();
+}
+
+# Instruction
+Write a JUnit 4 test method for `squeeze(String str, String set)`. Use only JUnit 4 assertions (assertTrue/assertFalse/assertEquals). Return only the test method body (a single @Test method), enclosed in ``` ```.

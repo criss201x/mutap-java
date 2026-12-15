@@ -1,0 +1,12 @@
+{
+  "ms": null,
+  "ms_unfiltered": null,
+  "per_mutant": {},
+  "validity": {
+    "compiled": false,
+    "valid_methods": [],
+    "invalid_methods": [],
+    "violation_rate": null,
+    "infra_error": "suite did not compile"
+  }
+}

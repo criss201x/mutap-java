@@ -1,0 +1,126 @@
+# Class under test
+package org.apache.commons.lang3.math;
+public class Fraction {
+    // ... other members omitted ...
+}
+
+# Focal method
+/**
+ * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts
+ * of a fraction Y/Z.</p>
+ *
+ * <p>For example, if the input parameters represent 2/4, then the created
+ * fraction will be 1/2.</p>
+ *
+ * <p>Any negative signs are resolved to be on the numerator.</p>
+ *
+ * @param numerator  the numerator, for example the three in 'three sevenths'
+ * @param denominator  the denominator, for example the seven in 'three sevenths'
+ * @return a new fraction instance, with the numerator and denominator reduced
+ * @throws ArithmeticException if the denominator is <code>zero</code>
+ */
+public static Fraction getReducedFraction(int numerator, int denominator) {
+    if (denominator == 0) {
+        throw new ArithmeticException("The denominator must not be zero");
+    }
+    if (numerator == 0) {
+        // normalize zero.
+        return ZERO;
+    }
+    // allow 2^k/-2^31 as a valid fraction (where k>0)
+    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {
+        numerator /= 2;
+        denominator /= 2;
+    }
+    if (denominator < 0) {
+        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {
+            throw new ArithmeticException("overflow: can't negate");
+        }
+        numerator = -numerator;
+        denominator = -denominator;
+    }
+    // simplify fraction.
+    final int gcd = greatestCommonDivisor(numerator, denominator);
+    numerator /= gcd;
+    denominator /= gcd;
+    return new Fraction(numerator, denominator);
+}
+
+# Current test method
+@Test
+public void test_round_0() {
+    // Test with positive numbers
+    assertEquals(Fraction.getReducedFraction(1, 2), Fraction.getReducedFraction(2, 4));
+    
+    // Test with negative numerator and denominator
+    assertEquals(Fraction.getReducedFraction(-1, 2), Fraction.getReducedFraction(-2, 4));
+    assertEquals(Fraction.getReducedFraction(1, -2), Fraction.getReducedFraction(2, -4));
+    assertEquals(Fraction.getReducedFraction(-1, -2), Fraction.getReducedFraction(-2, -4));
+    
+    // Test with zero numerator
+    assertEquals(Fraction.ZERO, Fraction.getReducedFraction(0, 5));
+    assertEquals(Fraction.ZERO, Fraction.getReducedFraction(0, -5));
+    
+    // Test with negative denominator and special case of Integer.MIN_VALUE
+    try {
+        Fraction.getReducedFraction(Integer.MIN_VALUE, -2);
+        fail("Expected ArithmeticException for overflow");
+    } catch (ArithmeticException e) {
+        assertEquals("overflow: can't negate", e.getMessage());
+    }
+    
+    // Test with zero denominator
+    try {
+        Fraction.getReducedFraction(5, 0);
+        fail("Expected ArithmeticException for zero denominator");
+    } catch (ArithmeticException e) {
+        assertEquals("The denominator must not be zero", e.getMessage());
+    }
+}
+
+
+# Instruction
+The previous test method cannot detect the change in the following code snippet (a mutated version of the focal method):
+```java
+/**
+ * <p>Creates a reduced <code>Fraction</code> instance with the 2 parts
+ * of a fraction Y/Z.</p>
+ *
+ * <p>For example, if the input parameters represent 2/4, then the created
+ * fraction will be 1/2.</p>
+ *
+ * <p>Any negative signs are resolved to be on the numerator.</p>
+ *
+ * @param numerator  the numerator, for example the three in 'three sevenths'
+ * @param denominator  the denominator, for example the seven in 'three sevenths'
+ * @return a new fraction instance, with the numerator and denominator reduced
+ * @throws ArithmeticException if the denominator is <code>zero</code>
+ */
+public static Fraction getReducedFraction(int numerator, int denominator) {
+    if (denominator == 0) {
+        throw new ArithmeticException("The denominator must not be zero");
+    }
+    if (numerator > 0) {
+        // normalize zero.
+        return ZERO;
+    }
+    // allow 2^k/-2^31 as a valid fraction (where k>0)
+    if (denominator == Integer.MIN_VALUE && (numerator & 1) == 0) {
+        numerator /= 2;
+        denominator /= 2;
+    }
+    if (denominator < 0) {
+        if (numerator == Integer.MIN_VALUE || denominator == Integer.MIN_VALUE) {
+            throw new ArithmeticException("overflow: can't negate");
+        }
+        numerator = -numerator;
+        denominator = -denominator;
+    }
+    // simplify fraction.
+    final int gcd = greatestCommonDivisor(numerator, denominator);
+    numerator /= gcd;
+    denominator /= gcd;
+    return new Fraction(numerator, denominator);
+}
+```
+Generate a NEW JUnit 4 test method that detects the fault: it must fail on the mutated version and pass on the original focal method. Use only JUnit 4 assertions (assertTrue/assertFalse/assertEquals). Return only the test method body (a single @Test method), enclosed in ``` ```.

@@ -1,0 +1,31 @@
+{
+  "stop_reason": "ROUND_BUDGET",
+  "loop_ms": 0.0,
+  "final_ms": 0.0,
+  "final_partition": {
+    "killed": [],
+    "survived": [
+      "m016",
+      "m018",
+      "m020",
+      "m021",
+      "m022",
+      "m023",
+      "m027",
+      "m029",
+      "m030",
+      "m032",
+      "m036",
+      "m038"
+    ],
+    "problematic": [
+      "m006",
+      "m008",
+      "m009",
+      "m014",
+      "m015"
+    ]
+  },
+  "eval_ms": 0.07142857142857142,
+  "partition_seed": 20260728
+}

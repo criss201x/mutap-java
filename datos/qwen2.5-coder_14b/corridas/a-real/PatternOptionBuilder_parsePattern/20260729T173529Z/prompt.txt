@@ -1,0 +1,48 @@
+# Class under test
+package org.apache.commons.cli;
+public class PatternOptionBuilder {
+    // ... other members omitted ...
+}
+
+# Focal method
+/**
+ * Returns the {@link Options} instance represented by <code>pattern</code>.
+ *
+ * @param pattern the pattern string
+ * @return The {@link Options} instance
+ */
+public static Options parsePattern(String pattern) {
+    char opt = ' ';
+    boolean required = false;
+    Class<?> type = null;
+    Options options = new Options();
+    for (int i = 0; i < pattern.length(); i++) {
+        char ch = pattern.charAt(i);
+        // a value code comes after an option and specifies
+        // details about it
+        if (!isValueCode(ch)) {
+            if (opt != ' ') {
+                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();
+                // we have a previous one to deal with
+                options.addOption(option);
+                required = false;
+                type = null;
+                opt = ' ';
+            }
+            opt = ch;
+        } else if (ch == '!') {
+            required = true;
+        } else {
+            type = (Class<?>) getValueClass(ch);
+        }
+    }
+    if (opt != ' ') {
+        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();
+        // we have a final one to deal with
+        options.addOption(option);
+    }
+    return options;
+}
+
+# Instruction
+Write a JUnit 4 test method for `parsePattern(String pattern)`. Use only JUnit 4 assertions (assertTrue/assertFalse/assertEquals). Return only the test method body (a single @Test method), enclosed in ``` ```.

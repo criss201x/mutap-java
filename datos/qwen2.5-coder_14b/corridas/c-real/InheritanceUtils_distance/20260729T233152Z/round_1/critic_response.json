@@ -1,0 +1,19 @@
+{
+  "assessment": [
+    {
+      "dimension": "postcondition",
+      "issue": "The method promises to return -1 if either class is null or if the classes are not related as child and parent. The current assertions cover cases where one of the classes is null, but they do not explicitly check for unrelated classes.",
+      "new_or_revised_assertion": "assertEquals(-1, InheritanceUtils.distance(String.class, Runnable.class));"
+    },
+    {
+      "dimension": "edge_case",
+      "issue": "The method does not handle primitive types. The current assertions only involve wrapper classes and do not test the behavior with primitive types.",
+      "new_or_revised_assertion": "assertEquals(-1, InheritanceUtils.distance(int.class, Integer.class));"
+    },
+    {
+      "dimension": "discriminative_strength",
+      "issue": "The assertion for unrelated classes (String.class, Integer.class) is too weak because it only checks that the result is -1. It does not specify which class is the child and which is the parent.",
+      "new_or_revised_assertion": "assertEquals(-1, InheritanceUtils.distance(Integer.class, String.class));"
+    }
+  ]
+}

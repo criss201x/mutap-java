@@ -1,0 +1,9 @@
+{
+  "stop_reason": "CRITIC_FIXPOINT",
+  "n_rounds": 3,
+  "n_proposed_total": 6,
+  "n_accepted_total": 1,
+  "n_duplicate_total": 0,
+  "intervention_rate": 0.16666666666666666,
+  "ms": 0.625
+}

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" name="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0.036" tests="15" errors="0" skipped="0" failures="10">
+  <properties>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="sun.boot.library.path" value="/opt/java/openjdk/jre/lib/amd64"/>
+    <property name="java.vm.version" value="25.492-b09"/>
+    <property name="java.vm.vendor" value="Temurin"/>
+    <property name="maven.multiModuleProjectDirectory" value="/work/Repos/commons-cli_1_4"/>
+    <property name="maven.javadoc.skip" value="true"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="path.separator" value=":"/>
+    <property name="guice.disable.misplaced.annotation.check" value="true"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="file.encoding.pkg" value="sun.io"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.os.patch.level" value="unknown"/>
+    <property name="test" value="PatternOptionBuilderProbeTest"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="user.dir" value="/work/Repos/commons-cli_1_4"/>
+    <property name="checkstyle.skip" value="true"/>
+    <property name="java.runtime.version" value="1.8.0_492-b09"/>
+    <property name="java.awt.graphicsenv" value="sun.awt.X11GraphicsEnvironment"/>
+    <property name="java.endorsed.dirs" value="/opt/java/openjdk/jre/lib/endorsed"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="gpg.skip" value="true"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="os.name" value="Linux"/>
+    <property name="classworlds.conf" value="/opt/apache-maven-3.9.9/bin/m2.conf"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib/amd64:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="maven.conf" value="/opt/apache-maven-3.9.9/conf"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.class.version" value="52.0"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="os.version" value="7.0.0-28-generic"/>
+    <property name="library.jansi.path" value="/opt/apache-maven-3.9.9/lib/jansi-native"/>
+    <property name="user.home" value="/root"/>
+    <property name="user.timezone" value="Etc/UTC"/>
+    <property name="java.awt.printerjob" value="sun.print.PSPrinterJob"/>
+    <property name="java.specification.version" value="1.8"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="user.name" value="root"/>
+    <property name="java.class.path" value="/opt/apache-maven-3.9.9/boot/plexus-classworlds-2.8.0.jar"/>
+    <property name="java.vm.specification.version" value="1.8"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.home" value="/opt/java/openjdk/jre"/>
+    <property name="sun.java.command" value="org.codehaus.plexus.classworlds.launcher.Launcher test -Dtest=PatternOptionBuilderProbeTest -Dcheckstyle.skip=true -Denforcer.skip=true -Dgpg.skip=true -Dmaven.javadoc.skip=true"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="user.language" value="en"/>
+    <property name="awt.toolkit" value="sun.awt.X11.XToolkit"/>
+    <property name="java.vm.info" value="mixed mode"/>
+    <property name="java.version" value="1.8.0_492"/>
+    <property name="java.ext.dirs" value="/opt/java/openjdk/jre/lib/ext:/usr/java/packages/lib/ext"/>
+    <property name="securerandom.source" value="file:/dev/./urandom"/>
+    <property name="sun.boot.class.path" value="/opt/java/openjdk/jre/lib/resources.jar:/opt/java/openjdk/jre/lib/rt.jar:/opt/java/openjdk/jre/lib/sunrsasign.jar:/opt/java/openjdk/jre/lib/jsse.jar:/opt/java/openjdk/jre/lib/jce.jar:/opt/java/openjdk/jre/lib/charsets.jar:/opt/java/openjdk/jre/lib/jfr.jar:/opt/java/openjdk/jre/classes"/>
+    <property name="java.vendor" value="Temurin"/>
+    <property name="enforcer.skip" value="true"/>
+    <property name="java.specification.maintenance.version" value="6"/>
+    <property name="maven.home" value="/opt/apache-maven-3.9.9"/>
+    <property name="file.separator" value="/"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="sun.cpu.isalist" value=""/>
+  </properties>
+  <testcase name="test_round_0_probe_0" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0.004"/>
+  <testcase name="test_round_0_probe_1" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0.003">
+    <failure message="Option should have a single argument" type="java.lang.AssertionError">java.lang.AssertionError: Option should have a single argument
+	at org.apache.commons.cli.PatternOptionBuilderProbeTest.test_round_0_probe_1(PatternOptionBuilderProbeTest.java:38)
+</failure>
+  </testcase>
+  <testcase name="test_round_0_probe_2" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0"/>
+  <testcase name="test_round_0_probe_3" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0">
+    <failure message="Option should have a single argument" type="java.lang.AssertionError">java.lang.AssertionError: Option should have a single argument
+	at org.apache.commons.cli.PatternOptionBuilderProbeTest.test_round_0_probe_3(PatternOptionBuilderProbeTest.java:60)
+</failure>
+  </testcase>
+  <testcase name="test_round_0_probe_4" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0.001"/>
+  <testcase name="test_round_0_probe_5" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0">
+    <failure message="Expected one option expected:&lt;1&gt; but was:&lt;2&gt;" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: Expected one option expected:<1> but was:<2>
+	at org.apache.commons.cli.PatternOptionBuilderProbeTest.test_round_0_probe_5(PatternOptionBuilderProbeTest.java:85)
+]]></failure>
+  </testcase>
+  <testcase name="test_round_0_probe_6" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0">
+    <failure message="Option should have a single argument" type="java.lang.AssertionError">java.lang.AssertionError: Option should have a single argument
+	at org.apache.commons.cli.PatternOptionBuilderProbeTest.test_round_0_probe_6(PatternOptionBuilderProbeTest.java:99)
+</failure>
+  </testcase>
+  <testcase name="test_round_0_probe_7" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0">
+    <failure message="Option type should be java.lang.String expected:&lt;class java.lang.String&gt; but was:&lt;null&gt;" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: Option type should be java.lang.String expected:<class java.lang.String> but was:<null>
+	at org.apache.commons.cli.PatternOptionBuilderProbeTest.test_round_0_probe_7(PatternOptionBuilderProbeTest.java:113)
+]]></failure>
+  </testcase>
+  <testcase name="test_round_0_probe_8" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0"/>
+  <testcase name="test_round_0_probe_9" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0">
+    <failure message="First option should have a single argument" type="java.lang.AssertionError">java.lang.AssertionError: First option should have a single argument
+	at org.apache.commons.cli.PatternOptionBuilderProbeTest.test_round_0_probe_9(PatternOptionBuilderProbeTest.java:147)
+</failure>
+  </testcase>
+  <testcase name="test_round_0_probe_10" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0"/>
+  <testcase name="test_round_0_probe_11" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0">
+    <failure message="Expected one option expected:&lt;1&gt; but was:&lt;2&gt;" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: Expected one option expected:<1> but was:<2>
+	at org.apache.commons.cli.PatternOptionBuilderProbeTest.test_round_0_probe_11(PatternOptionBuilderProbeTest.java:184)
+]]></failure>
+  </testcase>
+  <testcase name="test_round_0_probe_12" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0">
+    <failure message="Option should have a single argument" type="java.lang.AssertionError">java.lang.AssertionError: Option should have a single argument
+	at org.apache.commons.cli.PatternOptionBuilderProbeTest.test_round_0_probe_12(PatternOptionBuilderProbeTest.java:204)
+</failure>
+  </testcase>
+  <testcase name="test_round_0_probe_13" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0.001">
+    <failure message="Option should be required" type="java.lang.AssertionError">java.lang.AssertionError: Option should be required
+	at org.apache.commons.cli.PatternOptionBuilderProbeTest.test_round_0_probe_13(PatternOptionBuilderProbeTest.java:224)
+</failure>
+  </testcase>
+  <testcase name="test_round_0_probe_14" classname="org.apache.commons.cli.PatternOptionBuilderProbeTest" time="0">
+    <failure message="Option type should be java.lang.String expected:&lt;class java.lang.String&gt; but was:&lt;null&gt;" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: Option type should be java.lang.String expected:<class java.lang.String> but was:<null>
+	at org.apache.commons.cli.PatternOptionBuilderProbeTest.test_round_0_probe_14(PatternOptionBuilderProbeTest.java:244)
+]]></failure>
+  </testcase>
+</testsuite>

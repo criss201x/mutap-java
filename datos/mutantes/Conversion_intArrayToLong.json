@@ -1,0 +1,329 @@
+{
+  "subject": "commons-lang_3_8_1",
+  "focal_class": "org.apache.commons.lang3.Conversion",
+  "focal_method": "intArrayToLong(int[] src, int srcPos, long dstInit, int dstPos, int nInts)",
+  "mutator_version": "v1",
+  "total_generated": 28,
+  "total_stillborn": 0,
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "LCR",
+      "line": 577,
+      "original": "src.length == 0 && srcPos == 0 || 0 == nInts",
+      "mutated": "src.length == 0 && srcPos == 0 && 0 == nInts",
+      "file": "mutant_m001.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 && 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m002",
+      "operator": "LCR",
+      "line": 577,
+      "original": "src.length == 0 && srcPos == 0",
+      "mutated": "src.length == 0 || srcPos == 0",
+      "file": "mutant_m002.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 || srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m003",
+      "operator": "ROR",
+      "line": 577,
+      "original": "src.length == 0",
+      "mutated": "src.length != 0",
+      "file": "mutant_m003.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length != 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m004",
+      "operator": "ROR",
+      "line": 577,
+      "original": "src.length == 0",
+      "mutated": "src.length < 0",
+      "file": "mutant_m004.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length < 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m005",
+      "operator": "ROR",
+      "line": 577,
+      "original": "src.length == 0",
+      "mutated": "src.length <= 0",
+      "file": "mutant_m005.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length <= 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m006",
+      "operator": "ROR",
+      "line": 577,
+      "original": "src.length == 0",
+      "mutated": "src.length > 0",
+      "file": "mutant_m006.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length > 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m007",
+      "operator": "ROR",
+      "line": 577,
+      "original": "src.length == 0",
+      "mutated": "src.length >= 0",
+      "file": "mutant_m007.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length >= 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m008",
+      "operator": "ROR",
+      "line": 577,
+      "original": "srcPos == 0",
+      "mutated": "srcPos != 0",
+      "file": "mutant_m008.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos != 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m009",
+      "operator": "ROR",
+      "line": 577,
+      "original": "srcPos == 0",
+      "mutated": "srcPos < 0",
+      "file": "mutant_m009.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos < 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m010",
+      "operator": "ROR",
+      "line": 577,
+      "original": "srcPos == 0",
+      "mutated": "srcPos <= 0",
+      "file": "mutant_m010.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos <= 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m011",
+      "operator": "ROR",
+      "line": 577,
+      "original": "srcPos == 0",
+      "mutated": "srcPos > 0",
+      "file": "mutant_m011.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos > 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m012",
+      "operator": "ROR",
+      "line": 577,
+      "original": "srcPos == 0",
+      "mutated": "srcPos >= 0",
+      "file": "mutant_m012.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos >= 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m013",
+      "operator": "ROR",
+      "line": 577,
+      "original": "0 == nInts",
+      "mutated": "0 != nInts",
+      "file": "mutant_m013.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 != nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m014",
+      "operator": "ROR",
+      "line": 577,
+      "original": "0 == nInts",
+      "mutated": "0 < nInts",
+      "file": "mutant_m014.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 < nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m015",
+      "operator": "ROR",
+      "line": 577,
+      "original": "0 == nInts",
+      "mutated": "0 <= nInts",
+      "file": "mutant_m015.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 <= nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m016",
+      "operator": "ROR",
+      "line": 577,
+      "original": "0 == nInts",
+      "mutated": "0 > nInts",
+      "file": "mutant_m016.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 > nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m017",
+      "operator": "ROR",
+      "line": 577,
+      "original": "0 == nInts",
+      "mutated": "0 >= nInts",
+      "file": "mutant_m017.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 >= nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m018",
+      "operator": "ROR",
+      "line": 580,
+      "original": "(nInts - 1) * 32 + dstPos >= 64",
+      "mutated": "(nInts - 1) * 32 + dstPos == 64",
+      "file": "mutant_m018.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos == 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m019",
+      "operator": "ROR",
+      "line": 580,
+      "original": "(nInts - 1) * 32 + dstPos >= 64",
+      "mutated": "(nInts - 1) * 32 + dstPos != 64",
+      "file": "mutant_m019.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos != 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m020",
+      "operator": "ROR",
+      "line": 580,
+      "original": "(nInts - 1) * 32 + dstPos >= 64",
+      "mutated": "(nInts - 1) * 32 + dstPos < 64",
+      "file": "mutant_m020.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos < 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m021",
+      "operator": "ROR",
+      "line": 580,
+      "original": "(nInts - 1) * 32 + dstPos >= 64",
+      "mutated": "(nInts - 1) * 32 + dstPos <= 64",
+      "file": "mutant_m021.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos <= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m022",
+      "operator": "ROR",
+      "line": 580,
+      "original": "(nInts - 1) * 32 + dstPos >= 64",
+      "mutated": "(nInts - 1) * 32 + dstPos > 64",
+      "file": "mutant_m022.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos > 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m023",
+      "operator": "ROR",
+      "line": 584,
+      "original": "i < nInts",
+      "mutated": "i == nInts",
+      "file": "mutant_m023.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i == nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m024",
+      "operator": "ROR",
+      "line": 584,
+      "original": "i < nInts",
+      "mutated": "i != nInts",
+      "file": "mutant_m024.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i != nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m025",
+      "operator": "ROR",
+      "line": 584,
+      "original": "i < nInts",
+      "mutated": "i <= nInts",
+      "file": "mutant_m025.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i <= nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m026",
+      "operator": "ROR",
+      "line": 584,
+      "original": "i < nInts",
+      "mutated": "i > nInts",
+      "file": "mutant_m026.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i > nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m027",
+      "operator": "ROR",
+      "line": 584,
+      "original": "i < nInts",
+      "mutated": "i >= nInts",
+      "file": "mutant_m027.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i >= nInts; i++) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m028",
+      "operator": "INC",
+      "line": 584,
+      "original": "i++",
+      "mutated": "i--",
+      "file": "mutant_m028.java",
+      "mutated_method_src": "/**\n * <p>\n * Converts an array of int into a long using the default (little endian, Lsb0) byte and bit\n * ordering.\n * </p>\n *\n * @param src the int array to convert\n * @param srcPos the position in {@code src}, in int unit, from where to start the\n *            conversion\n * @param dstInit initial value of the destination long\n * @param dstPos the position of the lsb, in bits, in the result long\n * @param nInts the number of ints to convert\n * @return a long containing the selected bits\n * @throws IllegalArgumentException if {@code (nInts-1)*32+dstPos >= 64}\n * @throws NullPointerException if {@code src} is {@code null}\n * @throws ArrayIndexOutOfBoundsException if {@code srcPos + nInts > src.length}\n */\npublic static long intArrayToLong(final int[] src, final int srcPos, final long dstInit, final int dstPos, final int nInts) {\n    if (src.length == 0 && srcPos == 0 || 0 == nInts) {\n        return dstInit;\n    }\n    if ((nInts - 1) * 32 + dstPos >= 64) {\n        throw new IllegalArgumentException(\"(nInts-1)*32+dstPos is greater or equal to than 64\");\n    }\n    long out = dstInit;\n    for (int i = 0; i < nInts; i--) {\n        final int shift = i * 32 + dstPos;\n        final long bits = (0xffffffffL & src[i + srcPos]) << shift;\n        final long mask = 0xffffffffL << shift;\n        out = (out & ~mask) | bits;\n    }\n    return out;\n}",
+      "compiles": true
+    }
+  ],
+  "partition": {
+    "seed": 20260728,
+    "eval_fraction": 0.5,
+    "signal_ids": [
+      "m028",
+      "m002",
+      "m015",
+      "m017",
+      "m012",
+      "m005",
+      "m013",
+      "m004",
+      "m010",
+      "m018",
+      "m020",
+      "m019",
+      "m023",
+      "m024"
+    ],
+    "eval_ids": [
+      "m001",
+      "m014",
+      "m016",
+      "m007",
+      "m011",
+      "m006",
+      "m003",
+      "m009",
+      "m008",
+      "m022",
+      "m021",
+      "m027",
+      "m026",
+      "m025"
+    ],
+    "n_signal": 14,
+    "n_eval": 14,
+    "partitionable": true
+  }
+}

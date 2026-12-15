@@ -1,0 +1,73 @@
+# Class under test
+package org.apache.commons.lang3.reflect;
+public class InheritanceUtils {
+    // ... other members omitted ...
+}
+
+# Focal method
+/**
+ * <p>Returns the number of inheritance hops between two classes.</p>
+ *
+ * @param child the child class, may be {@code null}
+ * @param parent the parent class, may be {@code null}
+ * @return the number of generations between the child and parent; 0 if the same class;
+ * -1 if the classes are not related as child and parent (includes where either class is null)
+ * @since 3.2
+ */
+public static int distance(final Class<?> child, final Class<?> parent) {
+    if (child == null || parent == null) {
+        return -1;
+    }
+    if (child.equals(parent)) {
+        return 0;
+    }
+    final Class<?> cParent = child.getSuperclass();
+    int d = BooleanUtils.toInteger(parent.equals(cParent));
+    if (d == 1) {
+        return d;
+    }
+    d += distance(cParent, parent);
+    return d > 0 ? d + 1 : -1;
+}
+
+# Current test method
+@Test
+public void test_round_0() {
+    assertEquals(0, InheritanceUtils.distance(String.class, String.class));
+    assertEquals(-1, InheritanceUtils.distance(null, String.class));
+    assertEquals(-1, InheritanceUtils.distance(String.class, null));
+    assertEquals(-1, InheritanceUtils.distance(String.class, Integer.class));
+    assertEquals(1, InheritanceUtils.distance(Integer.class, Number.class));
+    assertEquals(2, InheritanceUtils.distance(Integer.class, Object.class));
+}
+
+
+# Instruction
+The previous test method cannot detect the change in the following code snippet (a mutated version of the focal method):
+```java
+/**
+ * <p>Returns the number of inheritance hops between two classes.</p>
+ *
+ * @param child the child class, may be {@code null}
+ * @param parent the parent class, may be {@code null}
+ * @return the number of generations between the child and parent; 0 if the same class;
+ * -1 if the classes are not related as child and parent (includes where either class is null)
+ * @since 3.2
+ */
+public static int distance(final Class<?> child, final Class<?> parent) {
+    if (child == null || parent == null) {
+        return -1;
+    }
+    if (child.equals(parent)) {
+        return 0;
+    }
+    final Class<?> cParent = child.getSuperclass();
+    int d = BooleanUtils.toInteger(parent.equals(cParent));
+    if (d == 1) {
+        return d;
+    }
+    d += distance(cParent, parent);
+    return d >= 0 ? d + 1 : -1;
+}
+```
+Generate a NEW JUnit 4 test method that detects the fault: it must fail on the mutated version and pass on the original focal method. Use only JUnit 4 assertions (assertTrue/assertFalse/assertEquals). Return only the test method body (a single @Test method), enclosed in ``` ```.

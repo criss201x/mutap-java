@@ -1,0 +1,285 @@
+{
+  "subject": "commons-cli_1_4",
+  "focal_class": "org.apache.commons.cli.PatternOptionBuilder",
+  "focal_method": "parsePattern(String pattern)",
+  "mutator_version": "v1",
+  "total_generated": 32,
+  "total_stillborn": 8,
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "ROR",
+      "line": 158,
+      "original": "i < pattern.length()",
+      "mutated": "i == pattern.length()",
+      "file": "mutant_m001.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i == pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m002",
+      "operator": "ROR",
+      "line": 158,
+      "original": "i < pattern.length()",
+      "mutated": "i != pattern.length()",
+      "file": "mutant_m002.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i != pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m003",
+      "operator": "ROR",
+      "line": 158,
+      "original": "i < pattern.length()",
+      "mutated": "i <= pattern.length()",
+      "file": "mutant_m003.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i <= pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m004",
+      "operator": "ROR",
+      "line": 158,
+      "original": "i < pattern.length()",
+      "mutated": "i > pattern.length()",
+      "file": "mutant_m004.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i > pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m005",
+      "operator": "ROR",
+      "line": 158,
+      "original": "i < pattern.length()",
+      "mutated": "i >= pattern.length()",
+      "file": "mutant_m005.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i >= pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m006",
+      "operator": "ROR",
+      "line": 166,
+      "original": "opt != ' '",
+      "mutated": "opt == ' '",
+      "file": "mutant_m006.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt == ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m007",
+      "operator": "ROR",
+      "line": 166,
+      "original": "opt != ' '",
+      "mutated": "opt < ' '",
+      "file": "mutant_m007.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt < ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m008",
+      "operator": "ROR",
+      "line": 166,
+      "original": "opt != ' '",
+      "mutated": "opt <= ' '",
+      "file": "mutant_m008.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt <= ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m009",
+      "operator": "ROR",
+      "line": 166,
+      "original": "opt != ' '",
+      "mutated": "opt > ' '",
+      "file": "mutant_m009.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt > ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m010",
+      "operator": "ROR",
+      "line": 166,
+      "original": "opt != ' '",
+      "mutated": "opt >= ' '",
+      "file": "mutant_m010.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt >= ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m011",
+      "operator": "ROR",
+      "line": 169,
+      "original": "type != null",
+      "mutated": "type == null",
+      "file": "mutant_m011.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type == null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m016",
+      "operator": "ROR",
+      "line": 183,
+      "original": "ch == '!'",
+      "mutated": "ch != '!'",
+      "file": "mutant_m016.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch != '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m017",
+      "operator": "ROR",
+      "line": 183,
+      "original": "ch == '!'",
+      "mutated": "ch < '!'",
+      "file": "mutant_m017.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch < '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m018",
+      "operator": "ROR",
+      "line": 183,
+      "original": "ch == '!'",
+      "mutated": "ch <= '!'",
+      "file": "mutant_m018.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch <= '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m019",
+      "operator": "ROR",
+      "line": 183,
+      "original": "ch == '!'",
+      "mutated": "ch > '!'",
+      "file": "mutant_m019.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch > '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m020",
+      "operator": "ROR",
+      "line": 183,
+      "original": "ch == '!'",
+      "mutated": "ch >= '!'",
+      "file": "mutant_m020.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch >= '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m021",
+      "operator": "ROR",
+      "line": 193,
+      "original": "opt != ' '",
+      "mutated": "opt == ' '",
+      "file": "mutant_m021.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt == ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m022",
+      "operator": "ROR",
+      "line": 193,
+      "original": "opt != ' '",
+      "mutated": "opt < ' '",
+      "file": "mutant_m022.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt < ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m023",
+      "operator": "ROR",
+      "line": 193,
+      "original": "opt != ' '",
+      "mutated": "opt <= ' '",
+      "file": "mutant_m023.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt <= ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m024",
+      "operator": "ROR",
+      "line": 193,
+      "original": "opt != ' '",
+      "mutated": "opt > ' '",
+      "file": "mutant_m024.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt > ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m025",
+      "operator": "ROR",
+      "line": 193,
+      "original": "opt != ' '",
+      "mutated": "opt >= ' '",
+      "file": "mutant_m025.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt >= ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m026",
+      "operator": "ROR",
+      "line": 196,
+      "original": "type != null",
+      "mutated": "type == null",
+      "file": "mutant_m026.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type == null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m031",
+      "operator": "INC",
+      "line": 158,
+      "original": "i++",
+      "mutated": "i--",
+      "file": "mutant_m031.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i--) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (!isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m032",
+      "operator": "COD",
+      "line": 164,
+      "original": "!isValueCode(ch)",
+      "mutated": "isValueCode(ch)",
+      "file": "mutant_m032.java",
+      "mutated_method_src": "/**\n * Returns the {@link Options} instance represented by <code>pattern</code>.\n *\n * @param pattern the pattern string\n * @return The {@link Options} instance\n */\npublic static Options parsePattern(String pattern) {\n    char opt = ' ';\n    boolean required = false;\n    Class<?> type = null;\n    Options options = new Options();\n    for (int i = 0; i < pattern.length(); i++) {\n        char ch = pattern.charAt(i);\n        // a value code comes after an option and specifies\n        // details about it\n        if (isValueCode(ch)) {\n            if (opt != ' ') {\n                final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n                // we have a previous one to deal with\n                options.addOption(option);\n                required = false;\n                type = null;\n                opt = ' ';\n            }\n            opt = ch;\n        } else if (ch == '!') {\n            required = true;\n        } else {\n            type = (Class<?>) getValueClass(ch);\n        }\n    }\n    if (opt != ' ') {\n        final Option option = Option.builder(String.valueOf(opt)).hasArg(type != null).required(required).type(type).build();\n        // we have a final one to deal with\n        options.addOption(option);\n    }\n    return options;\n}",
+      "compiles": true
+    }
+  ],
+  "partition": {
+    "seed": 20260728,
+    "eval_fraction": 0.5,
+    "signal_ids": [
+      "m032",
+      "m001",
+      "m005",
+      "m004",
+      "m009",
+      "m010",
+      "m011",
+      "m018",
+      "m020",
+      "m024",
+      "m022",
+      "m021"
+    ],
+    "eval_ids": [
+      "m031",
+      "m002",
+      "m003",
+      "m006",
+      "m007",
+      "m008",
+      "m019",
+      "m017",
+      "m016",
+      "m023",
+      "m025",
+      "m026"
+    ],
+    "n_signal": 12,
+    "n_eval": 12,
+    "partitionable": true
+  }
+}

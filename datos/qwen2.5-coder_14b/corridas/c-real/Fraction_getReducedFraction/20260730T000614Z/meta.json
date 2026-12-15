@@ -1,0 +1,13 @@
+{
+  "condition": "C",
+  "subject": "commons-lang_3_8_1",
+  "class": "Fraction",
+  "method": "getReducedFraction",
+  "llm_provider": "local",
+  "llm_model": "qwen2.5-coder:14b",
+  "critic_prompt_version": "v1",
+  "critic_prompt_sha256": "7065e2041680a0e9e9227ecd0e5e55955c7c16d33a0dbe0c1b7c8d4ca22849bf",
+  "partition_seed": 20260728,
+  "timestamp": "2026-07-30T00:13:46.055584+00:00",
+  "hostname": "cristian"
+}

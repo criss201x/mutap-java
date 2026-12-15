@@ -1,0 +1,12 @@
+{
+  "condition": "A",
+  "subject": "commons-lang_3_8_1",
+  "class": "StringUtils",
+  "method": "stripStart",
+  "llm_provider": "local",
+  "llm_model": "deepseek-coder-v2:16b",
+  "compile_attempts": 1,
+  "partition_seed": 20260728,
+  "timestamp": "2026-07-31T01:56:25.540527+00:00",
+  "hostname": "cristian"
+}

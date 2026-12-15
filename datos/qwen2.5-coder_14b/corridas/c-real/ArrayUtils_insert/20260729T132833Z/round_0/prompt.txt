@@ -1,0 +1,49 @@
+# Class under test
+package org.apache.commons.lang3;
+public class ArrayUtils {
+    // ... other members omitted ...
+}
+
+# Focal method
+/**
+ * <p>Inserts elements into an array at the given index (starting from zero).</p>
+ *
+ * <p>When an array is returned, it is always a new array.</p>
+ *
+ * <pre>
+ * ArrayUtils.insert(index, null, null)      = null
+ * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'
+ * ArrayUtils.insert(index, null, values)    = null
+ * </pre>
+ *
+ * @param index the position within {@code array} to insert the new values
+ * @param array the array to insert the values into, may be {@code null}
+ * @param values the new values to insert, may be {@code null}
+ * @return The new array.
+ * @throws IndexOutOfBoundsException if {@code array} is provided
+ * and either {@code index < 0} or {@code index > array.length}
+ * @since 3.6
+ */
+public static boolean[] insert(final int index, final boolean[] array, final boolean... values) {
+    if (array == null) {
+        return null;
+    }
+    if (values == null || values.length == 0) {
+        return clone(array);
+    }
+    if (index < 0 || index > array.length) {
+        throw new IndexOutOfBoundsException("Index: " + index + ", Length: " + array.length);
+    }
+    final boolean[] result = new boolean[array.length + values.length];
+    System.arraycopy(values, 0, result, index, values.length);
+    if (index > 0) {
+        System.arraycopy(array, 0, result, 0, index);
+    }
+    if (index < array.length) {
+        System.arraycopy(array, index, result, index + values.length, array.length - index);
+    }
+    return result;
+}
+
+# Instruction
+Write a JUnit 4 test method for `insert(int index, boolean[] array, boolean values)`. Use only JUnit 4 assertions (assertTrue/assertFalse/assertEquals). Return only the test method body (a single @Test method), enclosed in ``` ```.

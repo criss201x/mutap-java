@@ -1,0 +1,164 @@
+{
+  "subject": "commons-lang_3_8_1",
+  "focal_class": "org.apache.commons.lang3.reflect.InheritanceUtils",
+  "focal_method": "distance(Class<?> child, Class<?> parent)",
+  "mutator_version": "v1",
+  "total_generated": 21,
+  "total_stillborn": 8,
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "LCR",
+      "line": 50,
+      "original": "child == null || parent == null",
+      "mutated": "child == null && parent == null",
+      "file": "mutant_m001.java",
+      "mutated_method_src": "/**\n * <p>Returns the number of inheritance hops between two classes.</p>\n *\n * @param child the child class, may be {@code null}\n * @param parent the parent class, may be {@code null}\n * @return the number of generations between the child and parent; 0 if the same class;\n * -1 if the classes are not related as child and parent (includes where either class is null)\n * @since 3.2\n */\npublic static int distance(final Class<?> child, final Class<?> parent) {\n    if (child == null && parent == null) {\n        return -1;\n    }\n    if (child.equals(parent)) {\n        return 0;\n    }\n    final Class<?> cParent = child.getSuperclass();\n    int d = BooleanUtils.toInteger(parent.equals(cParent));\n    if (d == 1) {\n        return d;\n    }\n    d += distance(cParent, parent);\n    return d > 0 ? d + 1 : -1;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m002",
+      "operator": "ROR",
+      "line": 50,
+      "original": "child == null",
+      "mutated": "child != null",
+      "file": "mutant_m002.java",
+      "mutated_method_src": "/**\n * <p>Returns the number of inheritance hops between two classes.</p>\n *\n * @param child the child class, may be {@code null}\n * @param parent the parent class, may be {@code null}\n * @return the number of generations between the child and parent; 0 if the same class;\n * -1 if the classes are not related as child and parent (includes where either class is null)\n * @since 3.2\n */\npublic static int distance(final Class<?> child, final Class<?> parent) {\n    if (child != null || parent == null) {\n        return -1;\n    }\n    if (child.equals(parent)) {\n        return 0;\n    }\n    final Class<?> cParent = child.getSuperclass();\n    int d = BooleanUtils.toInteger(parent.equals(cParent));\n    if (d == 1) {\n        return d;\n    }\n    d += distance(cParent, parent);\n    return d > 0 ? d + 1 : -1;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m007",
+      "operator": "ROR",
+      "line": 50,
+      "original": "parent == null",
+      "mutated": "parent != null",
+      "file": "mutant_m007.java",
+      "mutated_method_src": "/**\n * <p>Returns the number of inheritance hops between two classes.</p>\n *\n * @param child the child class, may be {@code null}\n * @param parent the parent class, may be {@code null}\n * @return the number of generations between the child and parent; 0 if the same class;\n * -1 if the classes are not related as child and parent (includes where either class is null)\n * @since 3.2\n */\npublic static int distance(final Class<?> child, final Class<?> parent) {\n    if (child == null || parent != null) {\n        return -1;\n    }\n    if (child.equals(parent)) {\n        return 0;\n    }\n    final Class<?> cParent = child.getSuperclass();\n    int d = BooleanUtils.toInteger(parent.equals(cParent));\n    if (d == 1) {\n        return d;\n    }\n    d += distance(cParent, parent);\n    return d > 0 ? d + 1 : -1;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m012",
+      "operator": "ROR",
+      "line": 61,
+      "original": "d == 1",
+      "mutated": "d != 1",
+      "file": "mutant_m012.java",
+      "mutated_method_src": "/**\n * <p>Returns the number of inheritance hops between two classes.</p>\n *\n * @param child the child class, may be {@code null}\n * @param parent the parent class, may be {@code null}\n * @return the number of generations between the child and parent; 0 if the same class;\n * -1 if the classes are not related as child and parent (includes where either class is null)\n * @since 3.2\n */\npublic static int distance(final Class<?> child, final Class<?> parent) {\n    if (child == null || parent == null) {\n        return -1;\n    }\n    if (child.equals(parent)) {\n        return 0;\n    }\n    final Class<?> cParent = child.getSuperclass();\n    int d = BooleanUtils.toInteger(parent.equals(cParent));\n    if (d != 1) {\n        return d;\n    }\n    d += distance(cParent, parent);\n    return d > 0 ? d + 1 : -1;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m013",
+      "operator": "ROR",
+      "line": 61,
+      "original": "d == 1",
+      "mutated": "d < 1",
+      "file": "mutant_m013.java",
+      "mutated_method_src": "/**\n * <p>Returns the number of inheritance hops between two classes.</p>\n *\n * @param child the child class, may be {@code null}\n * @param parent the parent class, may be {@code null}\n * @return the number of generations between the child and parent; 0 if the same class;\n * -1 if the classes are not related as child and parent (includes where either class is null)\n * @since 3.2\n */\npublic static int distance(final Class<?> child, final Class<?> parent) {\n    if (child == null || parent == null) {\n        return -1;\n    }\n    if (child.equals(parent)) {\n        return 0;\n    }\n    final Class<?> cParent = child.getSuperclass();\n    int d = BooleanUtils.toInteger(parent.equals(cParent));\n    if (d < 1) {\n        return d;\n    }\n    d += distance(cParent, parent);\n    return d > 0 ? d + 1 : -1;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m014",
+      "operator": "ROR",
+      "line": 61,
+      "original": "d == 1",
+      "mutated": "d <= 1",
+      "file": "mutant_m014.java",
+      "mutated_method_src": "/**\n * <p>Returns the number of inheritance hops between two classes.</p>\n *\n * @param child the child class, may be {@code null}\n * @param parent the parent class, may be {@code null}\n * @return the number of generations between the child and parent; 0 if the same class;\n * -1 if the classes are not related as child and parent (includes where either class is null)\n * @since 3.2\n */\npublic static int distance(final Class<?> child, final Class<?> parent) {\n    if (child == null || parent == null) {\n        return -1;\n    }\n    if (child.equals(parent)) {\n        return 0;\n    }\n    final Class<?> cParent = child.getSuperclass();\n    int d = BooleanUtils.toInteger(parent.equals(cParent));\n    if (d <= 1) {\n        return d;\n    }\n    d += distance(cParent, parent);\n    return d > 0 ? d + 1 : -1;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m015",
+      "operator": "ROR",
+      "line": 61,
+      "original": "d == 1",
+      "mutated": "d > 1",
+      "file": "mutant_m015.java",
+      "mutated_method_src": "/**\n * <p>Returns the number of inheritance hops between two classes.</p>\n *\n * @param child the child class, may be {@code null}\n * @param parent the parent class, may be {@code null}\n * @return the number of generations between the child and parent; 0 if the same class;\n * -1 if the classes are not related as child and parent (includes where either class is null)\n * @since 3.2\n */\npublic static int distance(final Class<?> child, final Class<?> parent) {\n    if (child == null || parent == null) {\n        return -1;\n    }\n    if (child.equals(parent)) {\n        return 0;\n    }\n    final Class<?> cParent = child.getSuperclass();\n    int d = BooleanUtils.toInteger(parent.equals(cParent));\n    if (d > 1) {\n        return d;\n    }\n    d += distance(cParent, parent);\n    return d > 0 ? d + 1 : -1;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m016",
+      "operator": "ROR",
+      "line": 61,
+      "original": "d == 1",
+      "mutated": "d >= 1",
+      "file": "mutant_m016.java",
+      "mutated_method_src": "/**\n * <p>Returns the number of inheritance hops between two classes.</p>\n *\n * @param child the child class, may be {@code null}\n * @param parent the parent class, may be {@code null}\n * @return the number of generations between the child and parent; 0 if the same class;\n * -1 if the classes are not related as child and parent (includes where either class is null)\n * @since 3.2\n */\npublic static int distance(final Class<?> child, final Class<?> parent) {\n    if (child == null || parent == null) {\n        return -1;\n    }\n    if (child.equals(parent)) {\n        return 0;\n    }\n    final Class<?> cParent = child.getSuperclass();\n    int d = BooleanUtils.toInteger(parent.equals(cParent));\n    if (d >= 1) {\n        return d;\n    }\n    d += distance(cParent, parent);\n    return d > 0 ? d + 1 : -1;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m017",
+      "operator": "ROR",
+      "line": 65,
+      "original": "d > 0",
+      "mutated": "d == 0",
+      "file": "mutant_m017.java",
+      "mutated_method_src": "/**\n * <p>Returns the number of inheritance hops between two classes.</p>\n *\n * @param child the child class, may be {@code null}\n * @param parent the parent class, may be {@code null}\n * @return the number of generations between the child and parent; 0 if the same class;\n * -1 if the classes are not related as child and parent (includes where either class is null)\n * @since 3.2\n */\npublic static int distance(final Class<?> child, final Class<?> parent) {\n    if (child == null || parent == null) {\n        return -1;\n    }\n    if (child.equals(parent)) {\n        return 0;\n    }\n    final Class<?> cParent = child.getSuperclass();\n    int d = BooleanUtils.toInteger(parent.equals(cParent));\n    if (d == 1) {\n        return d;\n    }\n    d += distance(cParent, parent);\n    return d == 0 ? d + 1 : -1;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m018",
+      "operator": "ROR",
+      "line": 65,
+      "original": "d > 0",
+      "mutated": "d != 0",
+      "file": "mutant_m018.java",
+      "mutated_method_src": "/**\n * <p>Returns the number of inheritance hops between two classes.</p>\n *\n * @param child the child class, may be {@code null}\n * @param parent the parent class, may be {@code null}\n * @return the number of generations between the child and parent; 0 if the same class;\n * -1 if the classes are not related as child and parent (includes where either class is null)\n * @since 3.2\n */\npublic static int distance(final Class<?> child, final Class<?> parent) {\n    if (child == null || parent == null) {\n        return -1;\n    }\n    if (child.equals(parent)) {\n        return 0;\n    }\n    final Class<?> cParent = child.getSuperclass();\n    int d = BooleanUtils.toInteger(parent.equals(cParent));\n    if (d == 1) {\n        return d;\n    }\n    d += distance(cParent, parent);\n    return d != 0 ? d + 1 : -1;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m019",
+      "operator": "ROR",
+      "line": 65,
+      "original": "d > 0",
+      "mutated": "d < 0",
+      "file": "mutant_m019.java",
+      "mutated_method_src": "/**\n * <p>Returns the number of inheritance hops between two classes.</p>\n *\n * @param child the child class, may be {@code null}\n * @param parent the parent class, may be {@code null}\n * @return the number of generations between the child and parent; 0 if the same class;\n * -1 if the classes are not related as child and parent (includes where either class is null)\n * @since 3.2\n */\npublic static int distance(final Class<?> child, final Class<?> parent) {\n    if (child == null || parent == null) {\n        return -1;\n    }\n    if (child.equals(parent)) {\n        return 0;\n    }\n    final Class<?> cParent = child.getSuperclass();\n    int d = BooleanUtils.toInteger(parent.equals(cParent));\n    if (d == 1) {\n        return d;\n    }\n    d += distance(cParent, parent);\n    return d < 0 ? d + 1 : -1;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m020",
+      "operator": "ROR",
+      "line": 65,
+      "original": "d > 0",
+      "mutated": "d <= 0",
+      "file": "mutant_m020.java",
+      "mutated_method_src": "/**\n * <p>Returns the number of inheritance hops between two classes.</p>\n *\n * @param child the child class, may be {@code null}\n * @param parent the parent class, may be {@code null}\n * @return the number of generations between the child and parent; 0 if the same class;\n * -1 if the classes are not related as child and parent (includes where either class is null)\n * @since 3.2\n */\npublic static int distance(final Class<?> child, final Class<?> parent) {\n    if (child == null || parent == null) {\n        return -1;\n    }\n    if (child.equals(parent)) {\n        return 0;\n    }\n    final Class<?> cParent = child.getSuperclass();\n    int d = BooleanUtils.toInteger(parent.equals(cParent));\n    if (d == 1) {\n        return d;\n    }\n    d += distance(cParent, parent);\n    return d <= 0 ? d + 1 : -1;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m021",
+      "operator": "ROR",
+      "line": 65,
+      "original": "d > 0",
+      "mutated": "d >= 0",
+      "file": "mutant_m021.java",
+      "mutated_method_src": "/**\n * <p>Returns the number of inheritance hops between two classes.</p>\n *\n * @param child the child class, may be {@code null}\n * @param parent the parent class, may be {@code null}\n * @return the number of generations between the child and parent; 0 if the same class;\n * -1 if the classes are not related as child and parent (includes where either class is null)\n * @since 3.2\n */\npublic static int distance(final Class<?> child, final Class<?> parent) {\n    if (child == null || parent == null) {\n        return -1;\n    }\n    if (child.equals(parent)) {\n        return 0;\n    }\n    final Class<?> cParent = child.getSuperclass();\n    int d = BooleanUtils.toInteger(parent.equals(cParent));\n    if (d == 1) {\n        return d;\n    }\n    d += distance(cParent, parent);\n    return d >= 0 ? d + 1 : -1;\n}",
+      "compiles": true
+    }
+  ],
+  "partition": {
+    "seed": 20260728,
+    "eval_fraction": 0.5,
+    "signal_ids": [
+      "m001",
+      "m007",
+      "m012",
+      "m015",
+      "m019",
+      "m020",
+      "m021"
+    ],
+    "eval_ids": [
+      "m002",
+      "m013",
+      "m016",
+      "m014",
+      "m017",
+      "m018"
+    ],
+    "n_signal": 7,
+    "n_eval": 6,
+    "partitionable": true
+  }
+}

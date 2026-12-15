@@ -1,0 +1,30 @@
+{
+  "stop_reason": "MS_100",
+  "loop_ms": null,
+  "final_ms": null,
+  "final_partition": {
+    "killed": [],
+    "survived": [],
+    "problematic": [
+      "m006",
+      "m008",
+      "m009",
+      "m014",
+      "m015",
+      "m016",
+      "m018",
+      "m020",
+      "m021",
+      "m022",
+      "m023",
+      "m027",
+      "m029",
+      "m030",
+      "m032",
+      "m036",
+      "m038"
+    ]
+  },
+  "eval_ms": null,
+  "partition_seed": 20260728
+}

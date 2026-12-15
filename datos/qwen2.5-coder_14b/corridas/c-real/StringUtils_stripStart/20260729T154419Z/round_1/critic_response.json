@@ -1,0 +1,19 @@
+{
+  "assessment": [
+    {
+      "dimension": "postcondition",
+      "issue": "The method promises to return the input string if stripChars is empty, but this is not explicitly tested.",
+      "new_or_revised_assertion": "assertEquals(\"abc\", StringUtils.stripStart(\"abc\", \"\"));"
+    },
+    {
+      "dimension": "edge_case",
+      "issue": "The method does not handle a case where the input string contains only characters to strip.",
+      "new_or_revised_assertion": "assertEquals(\"\", StringUtils.stripStart(\"xyz\", \"xyz\"));"
+    },
+    {
+      "dimension": "discriminative_strength",
+      "issue": "The assertion for null stripChars does not check if it correctly strips different types of whitespace characters.",
+      "new_or_revised_assertion": "assertEquals(\"abc\", StringUtils.stripStart(\"\\t\\n abc\", null));"
+    }
+  ]
+}

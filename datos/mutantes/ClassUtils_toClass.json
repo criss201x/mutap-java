@@ -1,0 +1,164 @@
+{
+  "subject": "commons-lang_3_8_1",
+  "focal_class": "org.apache.commons.lang3.ClassUtils",
+  "focal_method": "toClass(Object array)",
+  "mutator_version": "v1",
+  "total_generated": 21,
+  "total_stillborn": 8,
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "ROR",
+      "line": 1155,
+      "original": "array == null",
+      "mutated": "array != null",
+      "file": "mutant_m001.java",
+      "mutated_method_src": "/**\n * <p>Converts an array of {@code Object} in to an array of {@code Class} objects.\n * If any of these objects is null, a null element will be inserted into the array.</p>\n *\n * <p>This method returns {@code null} for a {@code null} input array.</p>\n *\n * @param array an {@code Object} array\n * @return a {@code Class} array, {@code null} if null array input\n * @since 2.4\n */\npublic static Class<?>[] toClass(final Object... array) {\n    if (array != null) {\n        return null;\n    } else if (array.length == 0) {\n        return ArrayUtils.EMPTY_CLASS_ARRAY;\n    }\n    final Class<?>[] classes = new Class[array.length];\n    for (int i = 0; i < array.length; i++) {\n        classes[i] = array[i] == null ? null : array[i].getClass();\n    }\n    return classes;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m006",
+      "operator": "ROR",
+      "line": 1157,
+      "original": "array.length == 0",
+      "mutated": "array.length != 0",
+      "file": "mutant_m006.java",
+      "mutated_method_src": "/**\n * <p>Converts an array of {@code Object} in to an array of {@code Class} objects.\n * If any of these objects is null, a null element will be inserted into the array.</p>\n *\n * <p>This method returns {@code null} for a {@code null} input array.</p>\n *\n * @param array an {@code Object} array\n * @return a {@code Class} array, {@code null} if null array input\n * @since 2.4\n */\npublic static Class<?>[] toClass(final Object... array) {\n    if (array == null) {\n        return null;\n    } else if (array.length != 0) {\n        return ArrayUtils.EMPTY_CLASS_ARRAY;\n    }\n    final Class<?>[] classes = new Class[array.length];\n    for (int i = 0; i < array.length; i++) {\n        classes[i] = array[i] == null ? null : array[i].getClass();\n    }\n    return classes;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m007",
+      "operator": "ROR",
+      "line": 1157,
+      "original": "array.length == 0",
+      "mutated": "array.length < 0",
+      "file": "mutant_m007.java",
+      "mutated_method_src": "/**\n * <p>Converts an array of {@code Object} in to an array of {@code Class} objects.\n * If any of these objects is null, a null element will be inserted into the array.</p>\n *\n * <p>This method returns {@code null} for a {@code null} input array.</p>\n *\n * @param array an {@code Object} array\n * @return a {@code Class} array, {@code null} if null array input\n * @since 2.4\n */\npublic static Class<?>[] toClass(final Object... array) {\n    if (array == null) {\n        return null;\n    } else if (array.length < 0) {\n        return ArrayUtils.EMPTY_CLASS_ARRAY;\n    }\n    final Class<?>[] classes = new Class[array.length];\n    for (int i = 0; i < array.length; i++) {\n        classes[i] = array[i] == null ? null : array[i].getClass();\n    }\n    return classes;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m008",
+      "operator": "ROR",
+      "line": 1157,
+      "original": "array.length == 0",
+      "mutated": "array.length <= 0",
+      "file": "mutant_m008.java",
+      "mutated_method_src": "/**\n * <p>Converts an array of {@code Object} in to an array of {@code Class} objects.\n * If any of these objects is null, a null element will be inserted into the array.</p>\n *\n * <p>This method returns {@code null} for a {@code null} input array.</p>\n *\n * @param array an {@code Object} array\n * @return a {@code Class} array, {@code null} if null array input\n * @since 2.4\n */\npublic static Class<?>[] toClass(final Object... array) {\n    if (array == null) {\n        return null;\n    } else if (array.length <= 0) {\n        return ArrayUtils.EMPTY_CLASS_ARRAY;\n    }\n    final Class<?>[] classes = new Class[array.length];\n    for (int i = 0; i < array.length; i++) {\n        classes[i] = array[i] == null ? null : array[i].getClass();\n    }\n    return classes;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m009",
+      "operator": "ROR",
+      "line": 1157,
+      "original": "array.length == 0",
+      "mutated": "array.length > 0",
+      "file": "mutant_m009.java",
+      "mutated_method_src": "/**\n * <p>Converts an array of {@code Object} in to an array of {@code Class} objects.\n * If any of these objects is null, a null element will be inserted into the array.</p>\n *\n * <p>This method returns {@code null} for a {@code null} input array.</p>\n *\n * @param array an {@code Object} array\n * @return a {@code Class} array, {@code null} if null array input\n * @since 2.4\n */\npublic static Class<?>[] toClass(final Object... array) {\n    if (array == null) {\n        return null;\n    } else if (array.length > 0) {\n        return ArrayUtils.EMPTY_CLASS_ARRAY;\n    }\n    final Class<?>[] classes = new Class[array.length];\n    for (int i = 0; i < array.length; i++) {\n        classes[i] = array[i] == null ? null : array[i].getClass();\n    }\n    return classes;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m010",
+      "operator": "ROR",
+      "line": 1157,
+      "original": "array.length == 0",
+      "mutated": "array.length >= 0",
+      "file": "mutant_m010.java",
+      "mutated_method_src": "/**\n * <p>Converts an array of {@code Object} in to an array of {@code Class} objects.\n * If any of these objects is null, a null element will be inserted into the array.</p>\n *\n * <p>This method returns {@code null} for a {@code null} input array.</p>\n *\n * @param array an {@code Object} array\n * @return a {@code Class} array, {@code null} if null array input\n * @since 2.4\n */\npublic static Class<?>[] toClass(final Object... array) {\n    if (array == null) {\n        return null;\n    } else if (array.length >= 0) {\n        return ArrayUtils.EMPTY_CLASS_ARRAY;\n    }\n    final Class<?>[] classes = new Class[array.length];\n    for (int i = 0; i < array.length; i++) {\n        classes[i] = array[i] == null ? null : array[i].getClass();\n    }\n    return classes;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m011",
+      "operator": "ROR",
+      "line": 1161,
+      "original": "i < array.length",
+      "mutated": "i == array.length",
+      "file": "mutant_m011.java",
+      "mutated_method_src": "/**\n * <p>Converts an array of {@code Object} in to an array of {@code Class} objects.\n * If any of these objects is null, a null element will be inserted into the array.</p>\n *\n * <p>This method returns {@code null} for a {@code null} input array.</p>\n *\n * @param array an {@code Object} array\n * @return a {@code Class} array, {@code null} if null array input\n * @since 2.4\n */\npublic static Class<?>[] toClass(final Object... array) {\n    if (array == null) {\n        return null;\n    } else if (array.length == 0) {\n        return ArrayUtils.EMPTY_CLASS_ARRAY;\n    }\n    final Class<?>[] classes = new Class[array.length];\n    for (int i = 0; i == array.length; i++) {\n        classes[i] = array[i] == null ? null : array[i].getClass();\n    }\n    return classes;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m012",
+      "operator": "ROR",
+      "line": 1161,
+      "original": "i < array.length",
+      "mutated": "i != array.length",
+      "file": "mutant_m012.java",
+      "mutated_method_src": "/**\n * <p>Converts an array of {@code Object} in to an array of {@code Class} objects.\n * If any of these objects is null, a null element will be inserted into the array.</p>\n *\n * <p>This method returns {@code null} for a {@code null} input array.</p>\n *\n * @param array an {@code Object} array\n * @return a {@code Class} array, {@code null} if null array input\n * @since 2.4\n */\npublic static Class<?>[] toClass(final Object... array) {\n    if (array == null) {\n        return null;\n    } else if (array.length == 0) {\n        return ArrayUtils.EMPTY_CLASS_ARRAY;\n    }\n    final Class<?>[] classes = new Class[array.length];\n    for (int i = 0; i != array.length; i++) {\n        classes[i] = array[i] == null ? null : array[i].getClass();\n    }\n    return classes;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m013",
+      "operator": "ROR",
+      "line": 1161,
+      "original": "i < array.length",
+      "mutated": "i <= array.length",
+      "file": "mutant_m013.java",
+      "mutated_method_src": "/**\n * <p>Converts an array of {@code Object} in to an array of {@code Class} objects.\n * If any of these objects is null, a null element will be inserted into the array.</p>\n *\n * <p>This method returns {@code null} for a {@code null} input array.</p>\n *\n * @param array an {@code Object} array\n * @return a {@code Class} array, {@code null} if null array input\n * @since 2.4\n */\npublic static Class<?>[] toClass(final Object... array) {\n    if (array == null) {\n        return null;\n    } else if (array.length == 0) {\n        return ArrayUtils.EMPTY_CLASS_ARRAY;\n    }\n    final Class<?>[] classes = new Class[array.length];\n    for (int i = 0; i <= array.length; i++) {\n        classes[i] = array[i] == null ? null : array[i].getClass();\n    }\n    return classes;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m014",
+      "operator": "ROR",
+      "line": 1161,
+      "original": "i < array.length",
+      "mutated": "i > array.length",
+      "file": "mutant_m014.java",
+      "mutated_method_src": "/**\n * <p>Converts an array of {@code Object} in to an array of {@code Class} objects.\n * If any of these objects is null, a null element will be inserted into the array.</p>\n *\n * <p>This method returns {@code null} for a {@code null} input array.</p>\n *\n * @param array an {@code Object} array\n * @return a {@code Class} array, {@code null} if null array input\n * @since 2.4\n */\npublic static Class<?>[] toClass(final Object... array) {\n    if (array == null) {\n        return null;\n    } else if (array.length == 0) {\n        return ArrayUtils.EMPTY_CLASS_ARRAY;\n    }\n    final Class<?>[] classes = new Class[array.length];\n    for (int i = 0; i > array.length; i++) {\n        classes[i] = array[i] == null ? null : array[i].getClass();\n    }\n    return classes;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m015",
+      "operator": "ROR",
+      "line": 1161,
+      "original": "i < array.length",
+      "mutated": "i >= array.length",
+      "file": "mutant_m015.java",
+      "mutated_method_src": "/**\n * <p>Converts an array of {@code Object} in to an array of {@code Class} objects.\n * If any of these objects is null, a null element will be inserted into the array.</p>\n *\n * <p>This method returns {@code null} for a {@code null} input array.</p>\n *\n * @param array an {@code Object} array\n * @return a {@code Class} array, {@code null} if null array input\n * @since 2.4\n */\npublic static Class<?>[] toClass(final Object... array) {\n    if (array == null) {\n        return null;\n    } else if (array.length == 0) {\n        return ArrayUtils.EMPTY_CLASS_ARRAY;\n    }\n    final Class<?>[] classes = new Class[array.length];\n    for (int i = 0; i >= array.length; i++) {\n        classes[i] = array[i] == null ? null : array[i].getClass();\n    }\n    return classes;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m016",
+      "operator": "ROR",
+      "line": 1162,
+      "original": "array[i] == null",
+      "mutated": "array[i] != null",
+      "file": "mutant_m016.java",
+      "mutated_method_src": "/**\n * <p>Converts an array of {@code Object} in to an array of {@code Class} objects.\n * If any of these objects is null, a null element will be inserted into the array.</p>\n *\n * <p>This method returns {@code null} for a {@code null} input array.</p>\n *\n * @param array an {@code Object} array\n * @return a {@code Class} array, {@code null} if null array input\n * @since 2.4\n */\npublic static Class<?>[] toClass(final Object... array) {\n    if (array == null) {\n        return null;\n    } else if (array.length == 0) {\n        return ArrayUtils.EMPTY_CLASS_ARRAY;\n    }\n    final Class<?>[] classes = new Class[array.length];\n    for (int i = 0; i < array.length; i++) {\n        classes[i] = array[i] != null ? null : array[i].getClass();\n    }\n    return classes;\n}",
+      "compiles": true
+    },
+    {
+      "id": "m021",
+      "operator": "INC",
+      "line": 1161,
+      "original": "i++",
+      "mutated": "i--",
+      "file": "mutant_m021.java",
+      "mutated_method_src": "/**\n * <p>Converts an array of {@code Object} in to an array of {@code Class} objects.\n * If any of these objects is null, a null element will be inserted into the array.</p>\n *\n * <p>This method returns {@code null} for a {@code null} input array.</p>\n *\n * @param array an {@code Object} array\n * @return a {@code Class} array, {@code null} if null array input\n * @since 2.4\n */\npublic static Class<?>[] toClass(final Object... array) {\n    if (array == null) {\n        return null;\n    } else if (array.length == 0) {\n        return ArrayUtils.EMPTY_CLASS_ARRAY;\n    }\n    final Class<?>[] classes = new Class[array.length];\n    for (int i = 0; i < array.length; i--) {\n        classes[i] = array[i] == null ? null : array[i].getClass();\n    }\n    return classes;\n}",
+      "compiles": true
+    }
+  ],
+  "partition": {
+    "seed": 20260728,
+    "eval_fraction": 0.5,
+    "signal_ids": [
+      "m021",
+      "m006",
+      "m010",
+      "m009",
+      "m014",
+      "m015",
+      "m016"
+    ],
+    "eval_ids": [
+      "m001",
+      "m007",
+      "m008",
+      "m011",
+      "m012",
+      "m013"
+    ],
+    "n_signal": 7,
+    "n_eval": 6,
+    "partitionable": true
+  }
+}

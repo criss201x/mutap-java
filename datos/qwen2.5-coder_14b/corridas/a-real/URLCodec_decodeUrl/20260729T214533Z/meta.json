@@ -1,0 +1,12 @@
+{
+  "condition": "A",
+  "subject": "commons-codec_1_11",
+  "class": "URLCodec",
+  "method": "decodeUrl",
+  "llm_provider": "local",
+  "llm_model": "qwen2.5-coder:14b",
+  "compile_attempts": 2,
+  "partition_seed": 20260728,
+  "timestamp": "2026-07-29T21:49:10.745862+00:00",
+  "hostname": "cristian"
+}

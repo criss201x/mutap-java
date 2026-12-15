@@ -1,0 +1,21 @@
+{
+  "ms": 0.6666666666666666,
+  "ms_unfiltered": null,
+  "per_mutant": {
+    "m002": "KILLED",
+    "m013": "KILLED",
+    "m014": "KILLED",
+    "m016": "SURVIVED",
+    "m017": "KILLED",
+    "m018": "SURVIVED"
+  },
+  "validity": {
+    "compiled": true,
+    "valid_methods": [
+      "test_condition_a"
+    ],
+    "invalid_methods": [],
+    "violation_rate": 0.0,
+    "infra_error": null
+  }
+}

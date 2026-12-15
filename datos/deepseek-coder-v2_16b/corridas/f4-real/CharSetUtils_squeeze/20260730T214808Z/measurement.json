@@ -1,0 +1,33 @@
+{
+  "ms": 0.3333333333333333,
+  "ms_unfiltered": null,
+  "per_mutant": {
+    "m001": "PROBLEMATIC",
+    "m003": "SURVIVED",
+    "m004": "PROBLEMATIC",
+    "m007": "KILLED",
+    "m008": "KILLED",
+    "m009": "KILLED",
+    "m018": "SURVIVED",
+    "m020": "SURVIVED",
+    "m022": "SURVIVED",
+    "m023": "PROBLEMATIC",
+    "m024": "PROBLEMATIC",
+    "m031": "SURVIVED",
+    "m032": "SURVIVED"
+  },
+  "validity": {
+    "compiled": true,
+    "valid_methods": [
+      "test_round_0",
+      "test_round_1",
+      "test_round_2",
+      "test_round_3",
+      "test_round_4",
+      "test_round_5"
+    ],
+    "invalid_methods": [],
+    "violation_rate": 0.0,
+    "infra_error": null
+  }
+}

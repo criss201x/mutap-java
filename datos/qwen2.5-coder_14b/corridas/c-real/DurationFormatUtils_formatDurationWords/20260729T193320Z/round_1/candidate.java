@@ -1,0 +1,6 @@
+@Test
+public void test_critic_round_1() {
+    assertEquals("1 day", DurationFormatUtils.formatDurationWords(86400000, false, false));
+    assertEquals("1 second", DurationFormatUtils.formatDurationWords(1000, false, false));
+    try { DurationFormatUtils.formatDurationWords(-1, false, false); fail("Expected IllegalArgumentException for negative duration"); } catch (IllegalArgumentException e) { assertEquals("durationMillis must be positive", e.getMessage()); };
+}
